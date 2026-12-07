@@ -43,17 +43,6 @@ export default function ClientLogos() {
       type: 'Sun Control & Glass Films'
     },
     {
-      name: 'SHREE KRISHNA INN',
-      sub: 'BEST HOTEL IN GORAKHPUR',
-      url: 'https://www.shreekrishnainn.com/',
-      icon: (
-        <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor">
-          <path d="M8 32V12L20 6L32 12V32H26V18H14V32H8ZM16 22H24V32H16V22Z" />
-        </svg>
-      ),
-      type: 'Luxury Hotel & Banquets'
-    },
-    {
       name: 'ERA OF EDUCATION',
       sub: 'LEARNING ECOSYSTEM',
       icon: (
