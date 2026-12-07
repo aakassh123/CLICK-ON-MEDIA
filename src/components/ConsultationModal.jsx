@@ -61,17 +61,18 @@ export default function ConsultationModal({ isOpen, onClose }) {
     }
   };
 
-  const whatsappFallbackUrl = `https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20I%20would%20like%20to%20request%20a%20Strategy%20Consultation.%20Name:%20${encodeURIComponent(formData.name || 'Client')}.%20Preferred%20Slot:%20${encodeURIComponent(formData.date)}%20at%20${encodeURIComponent(formData.time)}.%20Topic:%20${encodeURIComponent(formData.topic)}.%20Phone:%20${encodeURIComponent(formData.phone)}.%20Email:%20${encodeURIComponent(formData.email)}`;
+  const whatsappFallbackUrl = `https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I%20would%20like%20to%20request%20a%20Strategy%20Consultation.%20Name:%20${encodeURIComponent(formData.name || 'Client')}.%20Preferred%20Slot:%20${encodeURIComponent(formData.date)}%20at%20${encodeURIComponent(formData.time)}.%20Topic:%20${encodeURIComponent(formData.topic)}.%20Phone:%20${encodeURIComponent(formData.phone)}.%20Email:%20${encodeURIComponent(formData.email)}`;
 
   return (
     <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-start sm:items-center justify-center p-4 animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="consultation-modal-title"
+      onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden"
+        className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header with Exact Brand Palette */}

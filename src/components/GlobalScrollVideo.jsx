@@ -85,12 +85,18 @@ export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
     };
   }, [isVideoModalOpen]);
 
-  // Pause when full-screen video modal is open
+  // Pause when full-screen video modal is open, enforce Safari muted autoplay property
   useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.defaultMuted = true;
+    v.muted = true;
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', 'true');
     if (isVideoModalOpen) {
-      videoRef.current?.pause();
+      v.pause();
     } else {
-      videoRef.current?.play().catch(() => {});
+      v.play().catch(() => {});
     }
   }, [isVideoModalOpen]);
 
@@ -105,7 +111,7 @@ export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
 
   return (
     <div 
-      className="fixed inset-0 w-full h-full pointer-events-none z-0 overflow-hidden select-none"
+      className="fixed inset-0 w-full h-[100dvh] pointer-events-none z-0 overflow-hidden select-none"
       aria-hidden="true"
     >
       {/* 1. CINEMATIC SCROLL-RESPONSIVE VIDEO CANVAS (MAXIMUM CLARITY) */}
@@ -124,7 +130,7 @@ export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
           playsInline
           webkit-playsinline="true"
           preload="metadata"
-          poster="/hero-hand-showcase.jpg"
+          poster="/hero-hand-showcase.webp"
           disablePictureInPicture
           disableRemotePlayback
           className="w-full h-full object-cover filter brightness-100 contrast-112 saturate-115 transition-opacity duration-300 pointer-events-none"
@@ -139,27 +145,30 @@ export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
 
         {/* 2. AMBIENT BRAND WALL WATERMARK IN OFFICE BACKGROUND */}
         <div 
-          className="absolute top-1/3 right-4 sm:right-10 lg:right-16 -translate-y-1/2 pointer-events-none filter drop-shadow-[0_10px_25px_rgba(11,92,255,0.35)] transition-opacity duration-500"
+          className="absolute top-1/3 right-4 sm:right-10 lg:right-16 -translate-y-1/2 pointer-events-none filter drop-shadow-[0_10px_25px_rgba(16,45,101,0.22)] transition-opacity duration-500"
           style={{ opacity: watermarkOpacity }}
         >
-          <img 
-            src="/clickonmedia-logo-trans.png" 
-            alt="Click On Media Brand Watermark" 
-            className="w-48 sm:w-64 lg:w-80 object-contain"
-            decoding="async"
-            width="320"
-            height="80"
-          />
+          <picture>
+            <source srcSet="/medion-logo-trans.webp" type="image/webp" />
+            <img 
+              src="/medion-logo-trans.png" 
+              alt="Medion Digital Media Pvt. Ltd. Brand Watermark" 
+              className="w-48 sm:w-64 lg:w-80 object-contain"
+              decoding="async"
+              width="320"
+              height="106"
+            />
+          </picture>
         </div>
       </div>
 
       {/* 4. SUBTLE ACCENT BRAND LIGHT CORE */}
       <div 
-        className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] rounded-full bg-gradient-to-tr from-[var(--primary-blue)]/8 via-[var(--cyan-accent)]/6 to-transparent blur-3xl pointer-events-none animate-pulse-glow"
+        className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[700px] h-[500px] sm:h-[700px] rounded-full bg-gradient-to-tr from-[#102D65]/6 via-[#E9A52E]/5 to-transparent blur-3xl pointer-events-none animate-pulse-glow"
       />
 
       {/* 5. ARCHITECTURAL TECH STUDIO GRID (Subtle & Crisp) */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(11,92,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(11,92,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none z-[1] opacity-60" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(16,45,101,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,45,101,0.025)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none z-[1] opacity-60" />
 
       {/* 6. DIRECTIONAL SCRIM CONFINED TO LEFT TEXT COLUMN IN HERO */}
       <div 

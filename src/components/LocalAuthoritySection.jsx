@@ -25,40 +25,40 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
 
   const localFaqs = [
     {
-      q: 'Why is Click On Media considered the best digital marketing agency in Gorakhpur?',
-      a: 'Click On Media is headquartered in Mohaddipur, Gorakhpur, and delivers comprehensive 360-degree digital solutions: custom React/Next.js websites with sub-0.6s loading speeds, high-ROAS Google & Meta ad funnels, #1 Local SEO rankings, cinematic 4K viral reels shoot, and bespoke software development. With 150+ delivered projects and a 4.9/5 client rating, we combine global technical standards with deep local market insight.'
+      q: 'Which digital services does Medion Digital Media Pvt. Ltd. provide in Gorakhpur?',
+      a: 'Medion Digital Media Pvt. Ltd. in Mohaddipur, Gorakhpur offers website development, e-commerce websites, custom software and billing POS development, hotel and school ERP software, SEO and Google Business Profile optimization, social media and Instagram page management, Google and Meta ads, graphic design, WhatsApp Business API marketing, and professional video and reels editing.'
     },
     {
-      q: 'How does Click On Media help Gorakhpur businesses rank #1 on Google Search & Google Maps?',
-      a: 'We implement advanced localized SEO architectures: technical core web vitals hardening, local citation building, Google Business Profile (GBP) map pack domination, geo-tagged schema markup, and high-intent local commercial keyword ranking across Gorakhpur (Golghar, Civil Lines, Medical College Road, Taramandal, Mohaddipur) and neighboring Uttar Pradesh districts.'
+      q: 'How does Medion Digital Media help Gorakhpur businesses rank on Google Search and Google Maps?',
+      a: 'We combine technical on-page SEO, fast mobile-first website architecture, structured schema markup, local keyword targeting, and Google Business Profile optimization so shops, hotels, hospitals, schools, and real estate brands across Mohaddipur, Golghar, Taramandal, Medical Road, Basharatpur, Betiahata, Rustampur, GIDA, and Shahpur capture high-intent local search traffic.'
     },
     {
-      q: 'How much does website development or SEO services cost in Gorakhpur?',
-      a: 'Unlike agencies with hidden retainers, Click On Media operates on 100% transparent milestone pricing with zero surprise charges. We provide customized packages tailored to individual business goals — from high-converting local landing pages and business websites to enterprise cloud portals and monthly SEO growth sprints. All quotes include 100% intellectual property and source code ownership.'
+      q: 'Does Medion Digital Media build billing software, hotel software, and business websites in Gorakhpur?',
+      a: 'Yes. Our Gorakhpur engineering team develops custom business websites, e-commerce stores, hotel booking websites, billing and GST POS systems, hotel management software, and school or clinic management software with 100% client source code ownership and transparent milestone pricing.'
     },
     {
-      q: 'Do you offer on-site video shoots and Instagram reels production in Gorakhpur?',
-      a: 'Yes! Our in-house Gorakhpur production team visits your business premises, clinic, showroom, hotel, or factory with cinema 4K cameras, professional studio lighting, and wireless audio gear to shoot high-retention 9:16 vertical reels and brand commercials designed for viral organic reach.'
+      q: 'Do you offer on-site video shoots, promotional ads, and Instagram reels editing in Gorakhpur?',
+      a: 'Yes. Our Gorakhpur production team handles on-location shoots, 9:16 Instagram Reels editing, business advertisement video editing, and Instagram or Facebook page management for retail showrooms, restaurants, cafes, clinics, hotels, and real estate businesses.'
     },
     {
-      q: 'Where is your Gorakhpur office located and can we visit for a consultation?',
-      a: 'Our head office is conveniently located at Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008. You can visit us Monday through Saturday from 9:00 AM to 8:00 PM, or schedule a free 30-minute growth strategy consultation with our founders.'
+      q: 'Where is the Medion Digital Media Pvt. Ltd. head office located in Gorakhpur?',
+      a: 'Our office is located at Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008. Open Monday to Saturday from 9:00 AM to 8:00 PM. Call +91 83035 34063 or email info@clickonmedia.in.'
     }
   ];
 
   const localAreas = [
     'Mohaddipur',
     'Golghar',
-    'Civil Lines',
-    'Medical College Road',
     'Taramandal',
-    'Rapti Nagar',
+    'Medical Road',
+    'Basharatpur',
     'Betiahata',
-    'Asuran',
-    'Cantt',
-    'GIDA Industrial Area',
-    'Transport Nagar',
-    'Shahpur'
+    'Rustampur',
+    'GIDA',
+    'Shahpur',
+    'Civil Lines',
+    'Rapti Nagar',
+    'Transport Nagar'
   ];
 
   const regionalDistricts = [
@@ -91,21 +91,21 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
         {/* 1. SECTION HEADER (Clear Gorakhpur & UP Positioning)                  */}
         {/* ===================================================================== */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[var(--primary-blue)]/20 text-xs font-semibold text-[#0A1F6B] shadow-xs">
-            <MapPin className="w-4 h-4 text-[var(--brand-orange)]" />
-            <span className="text-[var(--brand-orange)] uppercase tracking-wider text-[11px] font-bold">Gorakhpur Headquarters</span>
-            <span className="text-slate-400">• Serving All of Uttar Pradesh</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#102D65]/20 text-xs font-semibold text-[#102D65] shadow-xs">
+            <MapPin className="w-4 h-4 text-[#F07813]" />
+            <span className="text-[#F07813] uppercase tracking-wider text-[11px] font-bold">Gorakhpur Headquarters</span>
+            <span className="text-[#64748B]">• Serving All of Uttar Pradesh</span>
           </div>
 
-          <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1F6B] tracking-tight leading-tight font-heading">
-            Gorakhpur&apos;s #1 Digital Agency &amp;{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5CFF] via-[#00C8FF] to-[#FF7A00]">
+          <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102D65] tracking-tight leading-tight font-heading">
+            Gorakhpur&apos;s Trusted Digital Agency &amp;{' '}
+            <span className="text-[#F07813]">
               Technology Partner
             </span>
           </RevealHeading>
 
-          <RevealHeading tag="p" delay={220} direction="up" className="text-sm sm:text-base text-[#071133] font-bold leading-relaxed drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
-            Headquartered in Mohaddipur, Gorakhpur, Click On Media engineers high-speed web solutions, ROI-focused ad campaigns, and dominant SEO architectures for premier businesses across Eastern and Central Uttar Pradesh.
+          <RevealHeading tag="p" delay={220} direction="up" className="text-sm sm:text-base text-[#17233B] font-semibold leading-relaxed drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+            Based in Mohaddipur, Gorakhpur, Medion Digital Media Pvt. Ltd. builds fast websites, billing &amp; business software, Google Maps SEO, and social media campaigns for local shops, hotels, hospitals, schools, real estate firms &amp; manufacturers across Uttar Pradesh.
           </RevealHeading>
         </div>
 
@@ -140,11 +140,11 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
 
                 {/* Office Title */}
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-heading font-black text-[#0A1F6B] tracking-tight">
+                  <h3 className="text-xl sm:text-2xl font-heading font-black text-[#102D65] tracking-tight">
                     Visit Our Gorakhpur Office
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-1 font-medium">
-                    Click On Media - Digital Marketing &amp; Website Development Agency
+                  <p className="text-xs sm:text-sm text-[#64748B] mt-1 font-medium">
+                    Medion Digital Media Pvt. Ltd. — Digital Media &amp; Technology Agency
                   </p>
                 </div>
 
@@ -189,7 +189,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
                   </a>
 
                   <a
-                    href="https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20I%20would%20like%20to%20visit%20your%20Gorakhpur%20office%20for%20a%20consultation."
+                    href="https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I%20would%20like%20to%20visit%20your%20Gorakhpur%20office%20for%20a%20consultation."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-emerald-800 flex items-center gap-2 transition-all font-semibold"
@@ -227,7 +227,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="strict-origin-when-cross-origin"
-                title="Click On Media - Digital Marketing Agency Office Location Map"
+                title="Medion Digital Media Pvt. Ltd. Office Location Map"
                 className="w-full h-full min-h-[360px] sm:min-h-[420px] lg:min-h-[480px]"
               />
 
@@ -252,7 +252,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
               <div className="w-10 h-10 rounded-2xl bg-[var(--brand-orange)]/10 text-[var(--brand-orange)] flex items-center justify-center">
                 <Globe2 className="w-5 h-5 text-[var(--brand-orange)]" />
               </div>
-              <h3 className="text-lg sm:text-xl font-heading font-extrabold text-[#0A1F6B]">
+              <h3 className="text-lg sm:text-xl font-heading font-extrabold text-[#102D65]">
                 Gorakhpur Localities Served
               </h3>
               <p className="text-xs text-slate-500">
@@ -279,10 +279,10 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
           {/* Card 2: Regional Uttar Pradesh Footprint */}
           <div className="rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 p-6 sm:p-7 shadow-lg flex flex-col justify-between space-y-4 hover:shadow-xl transition-shadow">
             <div className="space-y-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#0B5CFF] to-[#FF7A00] text-white flex items-center justify-center">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#102D65] to-[#F07813] text-white flex items-center justify-center">
                 <TrendingUp className="w-5 h-5 text-white" />
               </div>
-              <h3 className="text-lg sm:text-xl font-heading font-extrabold text-[#0A1F6B]">
+              <h3 className="text-lg sm:text-xl font-heading font-extrabold text-[#102D65]">
                 Pan-UP Regional Scale
               </h3>
               <p className="text-xs text-slate-500">
@@ -301,9 +301,9 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
             </div>
 
             <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span className="font-bold text-[#0A1F6B]">150+ UP Projects Delivered</span>
-              <span className="flex items-center text-[var(--amber)] font-bold">
-                <Star className="w-3.5 h-3.5 fill-[var(--amber)]" /> 4.9/5 Rating
+              <span className="font-bold text-[#102D65]">150+ UP Projects Delivered</span>
+              <span className="flex items-center text-[#E9A52E] font-bold">
+                <Star className="w-3.5 h-3.5 fill-[#E9A52E]" /> 4.9/5 Rating
               </span>
             </div>
           </div>
@@ -317,11 +317,11 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
           
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/90 mb-6">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[var(--primary-blue)] uppercase tracking-wider mb-1">
-                <Sparkles className="w-3.5 h-3.5 text-[var(--brand-orange)]" />
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#102D65] uppercase tracking-wider mb-1">
+                <Sparkles className="w-3.5 h-3.5 text-[#F07813]" />
                 <span>Frequently Asked Questions</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#0A1F6B]">
+              <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#102D65]">
                 Questions About Digital Growth in Gorakhpur
               </h3>
             </div>
@@ -351,7 +351,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
                     className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-sm sm:text-base font-heading font-bold text-[#0A1F6B] leading-snug">
+                    <span className="text-sm sm:text-base font-heading font-bold text-[#102D65] leading-snug">
                       {faq.q}
                     </span>
                     <div className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-transform ${
@@ -380,9 +380,9 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
             <div className="flex items-center gap-3">
               <a 
                 href="tel:+918303534063"
-                className="flex items-center gap-1.5 font-mono font-bold text-[#0A1F6B] hover:text-[var(--brand-orange)] transition-colors"
+                className="flex items-center gap-1.5 font-mono font-bold text-[#102D65] hover:text-[#F07813] transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[var(--brand-orange)]" />
+                <Phone className="w-3.5 h-3.5 text-[#F07813]" />
                 <span>+91 83035 34063</span>
               </a>
               <span className="text-slate-300">•</span>

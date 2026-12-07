@@ -1,13 +1,11 @@
-# Robots.txt for Click On Media - Leading Digital Agency in Gorakhpur & India
+# Robots.txt for Medion Digital Media Pvt. Ltd. - Gorakhpur, Uttar Pradesh, India
 User-agent: *
 Allow: /
 
-# Disallow internal build artifacts
+# Disallow internal build and API artifacts
+Disallow: /api/
 Disallow: /scratch/
 Disallow: /node_modules/
-
-# Official Host
-Host: https://clickonmedia.in
 
 # Sitemaps
 Sitemap: https://clickonmedia.in/sitemap.xml

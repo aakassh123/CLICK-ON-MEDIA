@@ -12,12 +12,12 @@ export default function MobileQuickBar({ onOpenQuote }) {
         {/* 1. Big Thumb-Friendly Direct Call Button */}
         <a
           href="tel:+918303534063"
-          className="flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-[#0A1F6B] hover:bg-[#07164A] text-white flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer"
-          title="Call Click On Media"
+          className="flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-[#102D65] hover:bg-[#0A1E45] text-white flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer"
+          title="Call Medion Digital Media"
           aria-label="Call +91 83035 34063"
         >
           <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center flex-shrink-0">
-            <Phone className="w-3.5 h-3.5 text-[var(--brand-orange)]" />
+            <Phone className="w-3.5 h-3.5 text-[#F07813]" />
           </div>
           <div className="flex flex-col text-left leading-tight">
             <span className="text-[10px] text-slate-300 font-medium">Direct</span>
@@ -27,7 +27,7 @@ export default function MobileQuickBar({ onOpenQuote }) {
 
         {/* 2. Big Thumb-Friendly WhatsApp Button */}
         <a
-          href="https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20I%20would%20like%20to%20discuss%20a%20digital%20project."
+          href="https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I%20would%20like%20to%20discuss%20a%20digital%20project."
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 min-h-[46px] px-3 py-2 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-white flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(37,211,102,0.35)] active:scale-95 transition-all cursor-pointer"

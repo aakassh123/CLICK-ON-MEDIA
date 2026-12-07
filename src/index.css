@@ -3,40 +3,44 @@
 @tailwind utilities;
 
 /* ========================================================================= */
-/* BRAND PALETTE CSS VARIABLES (Click On Media - Exact Official Palette)     */
+/* BRAND PALETTE CSS VARIABLES (Medion Digital Media Pvt. Ltd. Official)     */
 /* ========================================================================= */
 :root {
-  --primary-blue: #0B5CFF;      /* bright logo blue */
-  --deep-navy: #0A1F6B;         /* dark navy from logo C and cursor */
-  --cyan-accent: #00C8FF;       /* light cyan highlight on logo */
-  --brand-orange: #FF7A00;      /* arrow orange */
-  --amber: #FFB400;             /* arrow gradient yellow-orange */
+  --medion-navy: #102D65;       /* Primary Navy Blue */
+  --medion-orange: #F07813;     /* Vibrant Orange */
+  --medion-amber: #E9A52E;      /* Golden Amber */
+  --primary-blue: #102D65;      /* Primary Navy Blue */
+  --deep-navy: #102D65;         /* Deep Navy Blue */
+  --navy-dark: #0A1E45;         /* Darker Navy Surface */
+  --cyan-accent: #E9A52E;       /* Golden Amber Premium Accent */
+  --brand-orange: #F07813;      /* Vibrant Action Orange */
+  --amber: #E9A52E;             /* Golden Amber Accent */
   --bg-light: #FFFFFF;
-  --bg-soft: #F4F7FF;           /* section alternate background */
-  --text-dark: #0B1230;
-  --text-muted: #5A6485;
+  --bg-soft: #F7F8FC;           /* Subtle Cool Slate Alternate Background */
+  --text-dark: #17233B;         /* Primary Text */
+  --text-muted: #64748B;        /* Secondary Slate Text */
 
-  /* Gradients (match logo) */
-  --grad-blue: linear-gradient(135deg, #00C8FF 0%, #0B5CFF 45%, #0A1F6B 100%);
-  --grad-orange: linear-gradient(135deg, #FFB400 0%, #FF7A00 100%);
-  --grad-brand: linear-gradient(90deg, #0B5CFF 0%, #7A3CFF 50%, #FF7A00 100%); /* headline gradient like "Click On" text */
+  /* Subtle Value-Add Brand Gradients */
+  --grad-blue: linear-gradient(135deg, #102D65 0%, #193E85 100%);
+  --grad-orange: linear-gradient(135deg, #F07813 0%, #DF6A08 100%);
+  --grad-brand: linear-gradient(115deg, #102D65 0%, #F07813 78%, #E9A52E 100%);
 
-  /* Award-Winning Sticky Reveal Footer Design Tokens */
-  --color-ink: #000000;
-  --color-ink-soft: #0a0b10;
-  --color-body: #333333;
-  --color-muted: #838383;
-  --color-faint: #d4d8dd;
-  --color-line: rgba(255, 255, 255, 0.1);
-  --color-paper: #ffffff;
-  --color-brand: #ff6428;
-  --color-rainbow-cyan: #01d5f2;
-  --color-rainbow-yellow: #fde325;
-  --color-rainbow-pink: #efb9e2;
-  --color-rainbow-green: #43ef18;
-  --color-rainbow-orange: #fe6427;
-  --font-sora: "Sora", sans-serif;
-  --font-montserrat: "Montserrat", sans-serif;
+  /* Surface & Theme Tokens */
+  --color-ink: #102D65;
+  --color-ink-soft: #17233B;
+  --color-body: #17233B;
+  --color-muted: #64748B;
+  --color-faint: #E2E8F0;
+  --color-line: rgba(16, 45, 101, 0.1);
+  --color-paper: #FFFFFF;
+  --color-brand: #F07813;
+  --color-rainbow-cyan: #102D65;
+  --color-rainbow-yellow: #E9A52E;
+  --color-rainbow-pink: #F07813;
+  --color-rainbow-green: #102D65;
+  --color-rainbow-orange: #F07813;
+  --font-sora: "Plus Jakarta Sans", sans-serif;
+  --font-montserrat: "Manrope", sans-serif;
   --radius-section: 3.125rem;
   --radius-section-sm: 2rem;
 }
@@ -44,22 +48,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
     background-color: #FFFFFF;
-    color: var(--text-dark);
+    color: #17233B;
     margin: 0;
     padding: 0;
     height: auto;
     min-height: 100%;
     overflow-x: clip;
     -webkit-text-size-adjust: 100%;
-    touch-action: pan-y;
   }
 
   body {
     background-color: #FFFFFF;
-    color: var(--text-dark);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #17233B;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
     overflow-x: clip;
     margin: 0;
     padding: 0;
@@ -79,28 +83,33 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-    color: #0A1F6B; /* Deep Logo Blue matching official emblem */
+    font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, sans-serif;
+    color: #102D65;
     letter-spacing: -0.02em;
   }
 
-  /* Custom scrollbar branded to Click On Media */
+  p {
+    color: #17233B;
+    line-height: 1.65;
+  }
+
+  /* Custom scrollbar branded to Medion Digital Media */
   ::-webkit-scrollbar {
     width: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--bg-soft);
+    background: #F7F8FC;
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--primary-blue);
+    background: #102D65;
     border-radius: 6px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--brand-orange);
+    background: #F07813;
   }
 
   ::selection {
-    background-color: var(--brand-orange);
+    background-color: #F07813;
     color: #FFFFFF;
   }
 }
@@ -109,9 +118,9 @@
 /* BUTTONS & CORE INTERACTIVE HELPERS                                        */
 /* ========================================================================= */
 .btn-primary {
-  background: var(--grad-orange);
+  background: linear-gradient(135deg, #F07813 0%, #DF6A08 100%);
   color: #FFFFFF;
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
   font-weight: 700;
   border-radius: 9999px;
   padding: 0.75rem 1.75rem;
@@ -121,25 +130,25 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 4px 18px rgba(255, 122, 0, 0.35);
+  box-shadow: 0 6px 20px rgba(240, 120, 19, 0.28);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
 }
 .btn-primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.06);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 122, 0, 0.45);
+  box-shadow: 0 10px 26px rgba(240, 120, 19, 0.38);
 }
 .btn-primary:active {
   transform: translateY(0);
 }
 
 .btn-secondary {
-  background: transparent;
-  color: var(--primary-blue);
-  border: 1.5px solid var(--primary-blue);
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600;
+  background: #FFFFFF;
+  color: #102D65;
+  border: 1.5px solid #102D65;
+  font-family: 'Plus Jakarta Sans', 'Manrope', sans-serif;
+  font-weight: 700;
   border-radius: 9999px;
   padding: 0.75rem 1.5rem;
   min-height: 44px;
@@ -152,17 +161,18 @@
   cursor: pointer;
 }
 .btn-secondary:hover {
-  background: rgba(11, 92, 255, 0.08);
-  border-color: var(--cyan-accent);
-  color: var(--deep-navy);
+  background: #102D65;
+  border-color: #102D65;
+  color: #FFFFFF;
   transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(16, 45, 101, 0.18);
 }
 .btn-secondary:active {
   transform: translateY(0);
 }
 
 /* ========================================================================= */
-/* TYPOGRAPHY GRADIENTS (Match logo "Click On" & "Media")                   */
+/* TYPOGRAPHY GRADIENTS (Medion Navy -> Orange -> Amber)                     */
 /* ========================================================================= */
 .text-gradient-brand {
   background: var(--grad-brand);
@@ -183,24 +193,24 @@
 }
 
 /* ========================================================================= */
-/* CARD & SURFACE THEMING (12-16px rounded corners, soft blue-tinted shadow) */
+/* CARD & SURFACE THEMING (12-16px rounded corners, refined navy shadow)     */
 /* ========================================================================= */
 .card-theme {
-  background: var(--bg-light);
-  border: 1px solid rgba(11, 92, 255, 0.1);
+  background: #FFFFFF;
+  border: 1px solid rgba(16, 45, 101, 0.1);
   border-radius: 16px;
-  box-shadow: 0 10px 30px -10px rgba(11, 92, 255, 0.08);
+  box-shadow: 0 10px 30px -10px rgba(16, 45, 101, 0.08);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card-theme:hover {
-  border-color: rgba(11, 92, 255, 0.28);
-  box-shadow: 0 20px 40px -15px rgba(11, 92, 255, 0.16);
+  border-color: rgba(240, 120, 19, 0.35);
+  box-shadow: 0 20px 40px -15px rgba(16, 45, 101, 0.14);
   transform: translateY(-4px);
 }
 
 .card-soft {
-  background: var(--bg-soft);
-  border: 1px solid rgba(11, 92, 255, 0.08);
+  background: #F7F8FC;
+  border: 1px solid rgba(16, 45, 101, 0.08);
   border-radius: 16px;
 }
 
@@ -231,19 +241,19 @@
 /* 3D LAPTOP SHADERS (HERO EXPERIENCE)                                       */
 /* ========================================================================= */
 .laptop-chassis {
-  background: linear-gradient(135deg, #0A1F6B 0%, #061448 55%, #040E32 100%);
+  background: linear-gradient(135deg, #102D65 0%, #0A1E45 55%, #071532 100%);
   box-shadow: 
-    inset 0 1px 1px rgba(0, 200, 255, 0.25),
+    inset 0 1px 1px rgba(233, 165, 46, 0.25),
     inset 0 -1px 2px rgba(0, 0, 0, 0.8),
-    0 25px 50px -12px rgba(10, 31, 107, 0.85);
+    0 25px 50px -12px rgba(16, 45, 101, 0.75);
 }
 
 .laptop-lid-exterior {
-  background: linear-gradient(145deg, #0D2680 0%, #0A1F6B 45%, #05123E 100%);
+  background: linear-gradient(145deg, #16397D 0%, #102D65 45%, #0A1E45 100%);
   box-shadow: 
-    inset 0 1.5px 1px rgba(0, 200, 255, 0.35),
+    inset 0 1.5px 1px rgba(233, 165, 46, 0.3),
     inset 0 -1px 1px rgba(0, 0, 0, 0.85),
-    0 30px 60px rgba(10, 31, 107, 0.9);
+    0 30px 60px rgba(16, 45, 101, 0.8);
 }
 
 /* Subtle Ambient Animations */
@@ -315,7 +325,7 @@
     opacity: 1;
   }
   20% {
-    filter: brightness(1.3) drop-shadow(0 0 15px rgba(0, 200, 255, 0.9));
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(233, 165, 46, 0.85));
   }
   100% {
     transform: translate3d(-130px, -90px, 90px) rotate(-22deg) scale(0.85);
@@ -329,7 +339,7 @@
     opacity: 1;
   }
   20% {
-    filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 122, 0, 0.9));
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(240, 120, 19, 0.9));
   }
   100% {
     transform: translate3d(130px, -100px, 110px) rotate(20deg) scale(0.85);
@@ -343,7 +353,7 @@
     opacity: 1;
   }
   25% {
-    filter: brightness(1.5) drop-shadow(0 0 25px rgba(0, 200, 255, 1));
+    filter: brightness(1.4) drop-shadow(0 0 22px rgba(233, 165, 46, 0.9));
   }
   100% {
     transform: translate3d(20px, -20px, 180px) rotate(26deg) scale(1.15);
@@ -357,7 +367,7 @@
     opacity: 1;
   }
   20% {
-    filter: brightness(1.25) drop-shadow(0 0 15px rgba(11, 92, 255, 0.9));
+    filter: brightness(1.25) drop-shadow(0 0 15px rgba(16, 45, 101, 0.9));
   }
   100% {
     transform: translate3d(-120px, 100px, 75px) rotate(-18deg) scale(0.85);
@@ -371,7 +381,7 @@
     opacity: 1;
   }
   20% {
-    filter: brightness(1.25) drop-shadow(0 0 15px rgba(255, 180, 0, 0.9));
+    filter: brightness(1.25) drop-shadow(0 0 15px rgba(233, 165, 46, 0.9));
   }
   100% {
     transform: translate3d(120px, 100px, 85px) rotate(18deg) scale(0.85);
@@ -385,7 +395,7 @@
     opacity: 1;
   }
   20% {
-    filter: brightness(1.35) drop-shadow(0 0 20px rgba(0, 200, 255, 0.9));
+    filter: brightness(1.3) drop-shadow(0 0 18px rgba(16, 45, 101, 0.85));
   }
   100% {
     transform: translate3d(85px, 20px, 130px) rotate(-15deg) scale(0.9);
@@ -489,13 +499,10 @@
 
 @keyframes footerRainbowGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 25px rgba(254, 100, 39, 0.45));
+    filter: drop-shadow(0 0 22px rgba(240, 120, 19, 0.38));
   }
-  33% {
-    filter: drop-shadow(0 0 25px rgba(1, 213, 242, 0.55));
-  }
-  66% {
-    filter: drop-shadow(0 0 25px rgba(253, 227, 37, 0.45));
+  50% {
+    filter: drop-shadow(0 0 22px rgba(16, 45, 101, 0.42));
   }
 }
 
@@ -535,22 +542,21 @@
 .animate-footer-shimmer {
   background: linear-gradient(
     90deg,
-    #ff6428 0%,
-    #fe6427 25%,
-    #fde325 50%,
-    #01d5f2 75%,
-    #ff6428 100%
+    #102D65 0%,
+    #F07813 45%,
+    #E9A52E 70%,
+    #102D65 100%
   );
   background-size: 200% auto;
   animation: footerShimmer 4s linear infinite;
 }
 
 .font-sora {
-  font-family: var(--font-sora), 'Poppins', sans-serif;
+  font-family: var(--font-sora), 'Plus Jakarta Sans', sans-serif;
 }
 
 .font-montserrat {
-  font-family: var(--font-montserrat), 'Poppins', sans-serif;
+  font-family: var(--font-montserrat), 'Manrope', sans-serif;
 }
 
 /* Reduced Motion Support */

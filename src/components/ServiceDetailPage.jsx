@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import Logo from './Logo';
 import { SERVICES_CATALOG } from '../data/servicesCatalog';
+import { toWebpUrl, applyImageFallback } from '../utils/seo';
 
 const SERVICE_ICONS = {
   'social-media': Users,
@@ -148,7 +149,7 @@ export default function ServiceDetailPage({
           <button 
             onClick={onBack}
             className="flex items-center gap-2 cursor-pointer transition-transform hover:scale-105 flex-shrink-0"
-            title="Click On Media Home"
+            title="Medion Digital Media Home"
           >
             <Logo variant="light" size="sm" />
           </button>
@@ -158,7 +159,7 @@ export default function ServiceDetailPage({
             <a
               href="tel:+918303534063"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-800 transition-colors"
-              title="Call Click On Media"
+              title="Call Medion Digital Media"
             >
               <Phone className="w-3.5 h-3.5 text-[var(--brand-orange)]" />
               <span>+91 83035 34063</span>
@@ -188,21 +189,23 @@ export default function ServiceDetailPage({
             const Icon = SERVICE_ICONS[key] || Globe;
             const isSelected = normalizedKey === key;
             return (
-              <button
+              <a
                 key={key}
-                onClick={() => {
+                href={`/services/${key}`}
+                onClick={(e) => {
+                  e.preventDefault();
                   setExpandedCardId(null);
                   if (onSelectService) onSelectService(key);
                 }}
                 className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-heading font-bold transition-all cursor-pointer whitespace-nowrap flex-shrink-0 ${
                   isSelected
-                    ? 'bg-[#0A1F6B] text-white shadow-md ring-2 ring-[var(--brand-orange)]/60 scale-[1.02]'
-                    : 'bg-white text-slate-600 hover:text-[#0A1F6B] hover:bg-slate-200/70 border border-slate-200'
+                    ? 'bg-[#102D65] text-white shadow-md ring-2 ring-[var(--brand-orange)]/60 scale-[1.02]'
+                    : 'bg-white text-slate-600 hover:text-[#102D65] hover:bg-slate-200/70 border border-slate-200'
                 }`}
               >
                 <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[var(--brand-orange)]' : 'text-slate-400'}`} />
                 <span>{item.title}</span>
-              </button>
+              </a>
             );
           })}
         </div>
@@ -213,7 +216,7 @@ export default function ServiceDetailPage({
         {/* ======================================================================= */}
         {/* 3. HERO INTRO BANNER (Clean, Non-Technical & Authoritative)             */}
         {/* ======================================================================= */}
-        <section className="relative pt-6 pb-8 sm:pt-12 sm:pb-12 bg-gradient-to-b from-[#FAFBFF] via-white to-slate-50/60 border-b border-slate-200/80 overflow-hidden">
+        <section className="relative pt-6 pb-8 sm:pt-12 sm:pb-12 bg-gradient-to-b from-[#F7F8FC] via-white to-slate-50/60 border-b border-slate-200/80 overflow-hidden">
           {/* Subtle Ambient Brand Glow */}
           <div className="absolute top-0 left-1/4 w-80 h-80 bg-[var(--primary-blue)]/5 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute top-10 right-1/4 w-80 h-80 bg-[var(--brand-orange)]/5 rounded-full blur-3xl pointer-events-none" />
@@ -226,11 +229,11 @@ export default function ServiceDetailPage({
                   <Sparkles className="w-3.5 h-3.5 text-[var(--brand-orange)] flex-shrink-0" />
                   <span>{currentService.badge}</span>
                   <span className="text-slate-300">•</span>
-                  <span className="text-[#0A1F6B]">Click On Media Flagship Solution</span>
+                  <span className="text-[#102D65]">Medion Digital Media Flagship Solution</span>
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#0A1F6B] tracking-tight break-words">
-                  {currentService.title}
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#102D65] tracking-tight break-words">
+                  {currentService.title} in <span className="text-[#F07813]">Gorakhpur</span>
                 </h1>
 
                 <p className="text-xs sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed">
@@ -241,7 +244,7 @@ export default function ServiceDetailPage({
               {/* Direct Fast Action Box */}
               <div className="flex-shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-2 sm:pt-0 w-full sm:w-auto">
                 <a
-                  href={`https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20I'm%20interested%20in%20${encodeURIComponent(currentService.title)}.`}
+                  href={`https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I'm%20interested%20in%20${encodeURIComponent(currentService.title)}.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-heading font-bold shadow-sm transition-all hover:scale-102 min-h-[44px]"
@@ -287,7 +290,7 @@ export default function ServiceDetailPage({
                     </button>
 
                     <span className="hidden md:inline-block text-xs font-heading font-semibold text-slate-500 pl-2">
-                      {currentService.title} <span className="text-slate-300">•</span> <strong className="text-[#0A1F6B]">{activeCat.title}</strong>
+                      {currentService.title} <span className="text-slate-300">•</span> <strong className="text-[#102D65]">{activeCat.title}</strong>
                     </span>
                   </div>
 
@@ -310,15 +313,19 @@ export default function ServiceDetailPage({
                     {/* Left Column (5 cols): Large Image with rounded corners */}
                     <div className="lg:col-span-5 w-full">
                       <div className="relative rounded-2xl overflow-hidden aspect-[4/3] shadow-sm border border-slate-200/70 bg-slate-100">
-                        <img
-                          src={activeCat.image}
-                          alt={`${activeCat.title} - ${currentService.title} by Click On Media`}
-                          onError={(e) => {
-                            e.currentTarget.src = currentService.fallbackImage;
-                          }}
-                          className="w-full h-full object-cover object-center"
-                          loading="eager"
-                        />
+                        <picture className="w-full h-full block">
+                          <source srcSet={toWebpUrl(activeCat.image)} type="image/webp" />
+                          <img
+                            src={activeCat.image}
+                            alt={`${activeCat.title} - ${currentService.title} in Gorakhpur by Medion Digital Media Pvt. Ltd.`}
+                            onError={(e) => applyImageFallback(e, currentService.fallbackImage)}
+                            className="w-full h-full object-cover object-center"
+                            loading="eager"
+                            decoding="async"
+                            width="800"
+                            height="600"
+                          />
+                        </picture>
                       </div>
                     </div>
 
@@ -332,7 +339,7 @@ export default function ServiceDetailPage({
                       </div>
 
                       {/* Heading */}
-                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-[#0A1F6B] leading-tight tracking-tight">
+                      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-extrabold text-[#102D65] leading-tight tracking-tight">
                         {activeCat.title}
                       </h2>
 
@@ -342,7 +349,7 @@ export default function ServiceDetailPage({
                           {activeCat.explanation}
                         </p>
                         <p>
-                          Tailored specifically for businesses, clinics, showrooms, and digital brands in Gorakhpur and Uttar Pradesh. Click On Media delivers end-to-end execution with guaranteed performance, transparent timelines ({activeCat.timeline}), and 100% intellectual property ownership — engineered to turn inquiries into paying customers and give your business a sustained competitive advantage.
+                          Tailored specifically for businesses, clinics, showrooms, and digital brands in Gorakhpur and Uttar Pradesh. Medion Digital Media Pvt. Ltd. delivers end-to-end execution with guaranteed performance, transparent timelines ({activeCat.timeline}), and 100% intellectual property ownership — engineered to turn inquiries into paying customers and give your business a sustained competitive advantage.
                         </p>
                       </div>
 
@@ -357,7 +364,7 @@ export default function ServiceDetailPage({
                         </button>
 
                         <a
-                          href={`https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20I'm%20interested%20in%20${encodeURIComponent(currentService.title)}%20(${encodeURIComponent(activeCat.title)}).`}
+                          href={`https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I'm%20interested%20in%20${encodeURIComponent(currentService.title)}%20(${encodeURIComponent(activeCat.title)}).`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-700 font-heading font-bold text-xs sm:text-sm shadow-2xs transition-all min-h-[42px]"
@@ -407,12 +414,13 @@ export default function ServiceDetailPage({
                             <div className="w-20 sm:w-24 h-14 sm:h-16 rounded-xl overflow-hidden flex-shrink-0 bg-slate-100 border border-slate-200/70">
                               <img
                                 src={cat.image}
-                                alt={cat.title}
-                                onError={(e) => {
-                                  e.currentTarget.src = currentService.fallbackImage;
-                                }}
+                                alt={`${cat.title} - ${currentService.title} Gorakhpur`}
+                                onError={(e) => applyImageFallback(e, currentService.fallbackImage)}
                                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform"
                                 loading="lazy"
+                                decoding="async"
+                                width="96"
+                                height="64"
                               />
                             </div>
 
@@ -420,9 +428,9 @@ export default function ServiceDetailPage({
                               <span className="inline-block px-2 py-0.5 rounded text-[10px] font-heading font-bold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-100">
                                 {cat.badge}
                               </span>
-                              <h4 className="text-sm sm:text-base font-heading font-bold text-[#0A1F6B] group-hover:text-[var(--primary-blue)] transition-colors leading-snug">
+                              <h3 className="text-sm sm:text-base font-heading font-bold text-[#102D65] group-hover:text-[var(--primary-blue)] transition-colors leading-snug">
                                 {cat.title}
-                              </h4>
+                              </h3>
                               <p className="text-xs text-slate-500 line-clamp-1">
                                 {cat.tagline}
                               </p>
@@ -457,8 +465,8 @@ export default function ServiceDetailPage({
                     <span className="w-2 h-2 rounded-full bg-[var(--brand-orange)] animate-pulse" />
                     <span>SELECT YOUR SPECIFIC TYPE</span>
                   </div>
-                  <h2 className="text-xl sm:text-3xl font-heading font-extrabold text-[#0A1F6B] tracking-tight">
-                    Which type of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5CFF] to-[#FF7A00]">{currentService.title}</span> do you need?
+                  <h2 className="text-xl sm:text-3xl font-heading font-extrabold text-[#102D65] tracking-tight">
+                    Which type of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#102D65] to-[#F07813]">{currentService.title}</span> do you need?
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
                     Click any card below to expand its full details, features, timeline, and deliverables on this page.
@@ -476,25 +484,29 @@ export default function ServiceDetailPage({
                     >
                       {/* Top Visual Card Image with Fallback */}
                       <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
-                        <img
-                          src={cat.image}
-                          alt={`${cat.title} - Click On Media Gorakhpur`}
-                          onError={(e) => {
-                            e.currentTarget.src = currentService.fallbackImage;
-                          }}
-                          className="w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-500"
-                          loading="lazy"
-                        />
+                        <picture className="w-full h-full block">
+                          <source srcSet={toWebpUrl(cat.image)} type="image/webp" />
+                          <img
+                            src={cat.image}
+                            alt={`${cat.title} - ${currentService.title} in Gorakhpur by Medion Digital Media Pvt. Ltd.`}
+                            onError={(e) => applyImageFallback(e, currentService.fallbackImage)}
+                            className="w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-500"
+                            loading="lazy"
+                            decoding="async"
+                            width="600"
+                            height="375"
+                          />
+                        </picture>
                         {/* Gradient Vignette */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
 
                         {/* Top Badges */}
                         <div className="absolute top-2.5 left-2.5 right-2.5 sm:top-3 sm:left-3 sm:right-3 flex items-center justify-between">
-                          <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-heading font-extrabold text-[#0A1F6B] shadow-sm uppercase tracking-wide">
+                          <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-heading font-extrabold text-[#102D65] shadow-sm uppercase tracking-wide">
                             {cat.badge}
                           </span>
 
-                          <span className="px-2 py-0.5 rounded-full bg-[#0A1F6B]/80 backdrop-blur-md text-white text-[10px] font-mono font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-[#102D65]/80 backdrop-blur-md text-white text-[10px] font-mono font-bold">
                             0{idx + 1}
                           </span>
                         </div>
@@ -510,7 +522,7 @@ export default function ServiceDetailPage({
                       {/* Card Content Strip */}
                       <div className="p-3.5 sm:p-5 flex-grow flex flex-col justify-between space-y-2.5 sm:space-y-3">
                         <div>
-                          <h3 className="text-base sm:text-lg font-heading font-extrabold text-[#0A1F6B] group-hover:text-[var(--primary-blue)] transition-colors leading-snug">
+                          <h3 className="text-base sm:text-lg font-heading font-extrabold text-[#102D65] group-hover:text-[var(--primary-blue)] transition-colors leading-snug">
                             {cat.title}
                           </h3>
                           <p className="text-xs text-slate-500 mt-1 line-clamp-2">
@@ -523,10 +535,18 @@ export default function ServiceDetailPage({
                           <span className="text-[10px] sm:text-[11px] font-bold text-slate-400">
                             ⏱ {cat.timeline}
                           </span>
-                          <span className="font-heading font-bold text-xs flex items-center gap-1 transition-colors text-[var(--primary-blue)] group-hover:text-[var(--brand-orange)] group-hover:translate-x-0.5">
+                          <a
+                            href={`/services/${normalizedKey}/${cat.id}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleCardClick(cat);
+                            }}
+                            className="font-heading font-bold text-xs flex items-center gap-1 transition-colors text-[var(--primary-blue)] group-hover:text-[var(--brand-orange)] group-hover:translate-x-0.5"
+                          >
                             <span>Expand Details</span>
                             <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
-                          </span>
+                          </a>
                         </div>
                       </div>
                     </div>
@@ -543,9 +563,9 @@ export default function ServiceDetailPage({
         {/* ======================================================================= */}
         <section className="py-8 sm:py-12 bg-white border-t border-slate-200/80">
           <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8 text-center space-y-3 sm:space-y-4">
-            <h3 className="text-lg sm:text-2xl font-heading font-bold text-[#0A1F6B]">
-              Need Help Deciding Which Package Fits Your Budget?
-            </h3>
+            <h2 className="text-lg sm:text-2xl font-heading font-bold text-[#102D65]">
+              Need Help Deciding Which Package Fits Your Gorakhpur Business?
+            </h2>
             <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto leading-relaxed">
               Our Gorakhpur consultants can inspect your current business presence, recommend the best package, and provide a clear quote in under 30 minutes.
             </p>
@@ -573,11 +593,11 @@ export default function ServiceDetailPage({
       {/* ========================================================================= */}
       {/* 6. CLEAN FOOTER STRIP                                                     */}
       {/* ========================================================================= */}
-      <footer className="bg-slate-900 text-slate-400 py-6 sm:py-8 border-t border-slate-800 text-xs">
+      <footer className="bg-[#102D65] text-slate-300 py-6 sm:py-8 border-t border-white/10 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center justify-center sm:justify-start gap-3">
             <Logo variant="dark" size="sm" />
-            <span>&copy; {new Date().getFullYear()} Click On Media. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} Medion Digital Media Pvt. Ltd. All rights reserved.</span>
           </div>
 
           <div className="flex items-center justify-center gap-4">

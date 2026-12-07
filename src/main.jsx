@@ -14,7 +14,7 @@ class ErrorBoundary extends React.Component {
   }
 
   componentDidCatch(error, errorInfo) {
-    console.error('Click On Media App Error:', error, errorInfo);
+    console.error('Medion Digital Media App Error:', error, errorInfo);
   }
 
   render() {
@@ -40,8 +40,8 @@ class ErrorBoundary extends React.Component {
             padding: '32px',
             boxShadow: '0 20px 50px rgba(0,0,0,0.5)'
           }}>
-            <h1 style={{ fontSize: '24px', fontWeight: 800, marginBottom: '12px', color: '#FF7A00' }}>
-              Click On Media
+            <h1 style={{ fontSize: '24px', fontWeight: 800, marginBottom: '12px', color: '#F07813' }}>
+              Medion Digital Media Pvt. Ltd.
             </h1>
             <p style={{ fontSize: '15px', color: '#e2e8f0', marginBottom: '24px', lineHeight: 1.6 }}>
               A technical error occurred while loading this view.

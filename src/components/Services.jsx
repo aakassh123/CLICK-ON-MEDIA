@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import RevealHeading from './RevealHeading';
+import { toWebpUrl, applyImageFallback } from '../utils/seo';
 import {
   ArrowRight, 
   ArrowLeft,
@@ -24,7 +25,7 @@ import {
 
 } from 'lucide-react';
 
-// 10 Official Click On Media Services from Visiting Card & Brochure
+// 10 Official Medion Digital Media Pvt. Ltd. Services
 const SERVICES_DATA = [
   {
     id: 'social-media',
@@ -39,13 +40,13 @@ const SERVICES_DATA = [
       line4: 'GROWTH.',
       subline: 'BUILD AN ENGAGED AUDIENCE AND SCALE YOUR BRAND REACH ON INSTAGRAM, FACEBOOK AND LINKEDIN.'
     },
-    tagline: 'Build an engaged audience, grow brand authority, and turn casual followers into loyal paying customers across Instagram, Facebook & LinkedIn.',
+    tagline: 'Social media marketing Gorakhpur & Instagram management Gorakhpur to grow engaged local followers and customer inquiries across Instagram & Facebook.',
     description: 'We manage, grow, and monetize your social profiles with daily aesthetic content, engaging community interactions, viral trend capture, and organic follower growth.',
     accent: 'from-[var(--brand-orange)] to-[var(--amber)]',
     tagBg: 'bg-[var(--brand-orange)]/10 text-[var(--brand-orange)] border-[var(--brand-orange)]/20',
-    glowColor: 'rgba(255, 122, 0, 0.25)',
+    glowColor: 'rgba(240, 120, 19, 0.22)',
     icon: Users,
-    image: './services/service-social-media.jpg',
+    image: '/services/service-social-media.jpg',
     bottomTags: ['ORGANIC GROWTH', 'COMMUNITY', 'VIRAL REACH', 'DAILY CONTENT'],
     benefits: [
       'Consistent Aesthetic Feed & High-Engagement Visual Creatives',
@@ -70,13 +71,13 @@ const SERVICES_DATA = [
       line4: 'CONVERSIONS.',
       subline: 'WE CRAFT CUSTOM ENGAGING WEBSITES THAT SHOWCASE YOUR BRAND AND DRIVE MASSIVE BUSINESS GROWTH.'
     },
-    tagline: 'Crafting custom, engaging websites that showcase your brand and drive business growth with Click On Media in Gorakhpur.',
+    tagline: 'Website development company & website designing in Gorakhpur for business websites, hotel portals & e-commerce websites with Medion Digital Media.',
     description: 'We engineer custom React & Next.js websites built for lightning speed, sub-0.6s page loads, mobile-first UX, and seamless customer conversions.',
     accent: 'from-[var(--primary-blue)] to-[var(--deep-navy)]',
     tagBg: 'bg-[var(--primary-blue)]/10 text-[var(--primary-blue)] border-[var(--primary-blue)]/20',
-    glowColor: 'rgba(11, 92, 255, 0.25)',
+    glowColor: 'rgba(16, 45, 101, 0.22)',
     icon: Globe,
-    image: './services/service-web-dev.jpg',
+    image: '/services/service-web-dev.jpg',
     bottomTags: ['REACT & NEXT.JS', '0.6s SPEED', 'MOBILE FIRST', 'SEO READY'],
     benefits: [
       'Sub-0.6s Page Load Times (Zero bounce on mobile 4G/5G)',
@@ -105,9 +106,9 @@ const SERVICES_DATA = [
     description: 'Reach thousands of verified targeted customers across Gorakhpur and India with official WhatsApp Business API broadcasts, rich media catalogs, and automated chat flows.',
     accent: 'from-emerald-500 to-teal-600',
     tagBg: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20',
-    glowColor: 'rgba(16, 185, 129, 0.25)',
+    glowColor: 'rgba(16, 185, 129, 0.22)',
     icon: MessageCircle,
-    image: './services/service-whatsapp-bulk.jpg',
+    image: '/services/service-whatsapp-bulk.jpg',
     bottomTags: ['OFFICIAL API', '98% OPEN RATE', 'RICH MEDIA', 'AUTO CHATBOT'],
     benefits: [
       'Green Tick Official WhatsApp Business API Integration',
@@ -136,9 +137,9 @@ const SERVICES_DATA = [
     description: 'High-impact promotional posters, festival creative banners, hoardings, brochure designs, and trademark-ready 3D/2D logo suites designed to captivate your customers.',
     accent: 'from-[var(--primary-blue)] to-[var(--cyan-accent)]',
     tagBg: 'bg-[var(--primary-blue)]/10 text-[var(--primary-blue)] border-[var(--primary-blue)]/20',
-    glowColor: 'rgba(11, 92, 255, 0.25)',
+    glowColor: 'rgba(16, 45, 101, 0.22)',
     icon: Palette,
-    image: './services/service-graphics-logo.jpg',
+    image: '/services/service-graphics-logo.jpg',
     bottomTags: ['3D/2D LOGOS', 'PROMO POSTERS', 'FESTIVAL BANNERS', 'HD VECTORS'],
     benefits: [
       'Eye-Catching Social Media Posters & Festival Creatives',
@@ -163,13 +164,13 @@ const SERVICES_DATA = [
       line4: 'RETENTION.',
       subline: 'CAPTIVATE VIEWERS WITH HIGH-RETENTION 9:16 INSTAGRAM REELS AND 4K YOUTUBE VIDEO PRODUCTION.'
     },
-    tagline: 'End-to-end video editing for viral 9:16 Instagram Reels, YouTube 4K videos, podcasts, and high-impact corporate commercials.',
+    tagline: 'Professional video editing services Gorakhpur for viral 9:16 Instagram Reels, YouTube 4K videos, promotional ads & brand commercials.',
     description: 'We edit raw footage into thumb-stopping 9:16 Reels and 4K YouTube videos with seamless pacing, sound design, b-roll, trending music, and dynamic motion graphics.',
     accent: 'from-[var(--brand-orange)] to-[var(--amber)]',
     tagBg: 'bg-[var(--brand-orange)]/10 text-[var(--brand-orange)] border-[var(--brand-orange)]/20',
-    glowColor: 'rgba(255, 122, 0, 0.25)',
+    glowColor: 'rgba(240, 120, 19, 0.22)',
     icon: Film,
-    image: './services/service-youtube-videos.jpg',
+    image: '/services/service-youtube-videos.jpg',
     bottomTags: ['INSTAGRAM REELS', '4K YOUTUBE', 'SOUND FX', 'MOTION GRAPHICS'],
     benefits: [
       'Psychological 3-Second Scroll-Stopping Video Hooks',
@@ -194,13 +195,13 @@ const SERVICES_DATA = [
       line4: 'TOP RANK.',
       subline: 'DOMINATE GOOGLE SEARCH AND GOOGLE MAPS PACK IN GORAKHPUR AND ACROSS UTTAR PRADESH.'
     },
-    tagline: 'Dominate Google Search and Google Maps pack in Gorakhpur and UP. Drive consistent organic calls, high-intent traffic, and local footfall.',
+    tagline: 'Trusted SEO company in Gorakhpur to rank higher on Google Search and Google Maps for consistent organic calls and local footfall.',
     description: 'Complete search engine optimization combining on-page technical speed hardening, high-intent keyword ranking, and Google Business Profile (GMB) map pack domination.',
     accent: 'from-[var(--primary-blue)] to-[var(--deep-navy)]',
     tagBg: 'bg-[var(--primary-blue)]/10 text-[var(--primary-blue)] border-[var(--primary-blue)]/20',
-    glowColor: 'rgba(11, 92, 255, 0.25)',
+    glowColor: 'rgba(16, 45, 101, 0.22)',
     icon: Search,
-    image: './services/service-seo.jpg',
+    image: '/services/service-seo.jpg',
     bottomTags: ['MAP PACK #1', 'ON-PAGE SEO', 'LOCAL CITATIONS', 'ZERO AD SPEND'],
     benefits: [
       '#1 Google Maps Pack (GMB) Rankings for Daily Direct Calls',
@@ -229,9 +230,9 @@ const SERVICES_DATA = [
     description: 'Precision performance marketing combining Google Search & Maps PPC with Meta Facebook & Instagram direct-response ads and automated WhatsApp lead qualification.',
     accent: 'from-[var(--brand-orange)] to-rose-500',
     tagBg: 'bg-[var(--brand-orange)]/10 text-[var(--brand-orange)] border-[var(--brand-orange)]/20',
-    glowColor: 'rgba(255, 122, 0, 0.25)',
+    glowColor: 'rgba(240, 120, 19, 0.22)',
     icon: Target,
-    image: './services/service-ads.jpg',
+    image: '/services/service-ads.jpg',
     bottomTags: ['GOOGLE SEARCH', 'META FUNNELS', 'WHATSAPP LEADS', 'HIGH ROAS'],
     benefits: [
       'Immediate Top Google Search Placement for Buyer Keywords',
@@ -256,13 +257,13 @@ const SERVICES_DATA = [
       line4: 'EFFORTLESS.',
       subline: 'TAILOR-MADE CLOUD SOFTWARE AND CROSS-PLATFORM MOBILE APPS BUILT FOR SEAMLESS PERFORMANCE.'
     },
-    tagline: 'Tailor-made cloud software, web applications, and iOS/Android mobile apps engineered for speed, high security, and 99.98% uptime.',
+    tagline: 'Custom software development Gorakhpur for billing POS systems, hotel management software, cloud SaaS & iOS/Android mobile apps.',
     description: 'Custom enterprise software, business automation portals, and cross-platform mobile apps designed to streamline business operations and scale transactions securely.',
     accent: 'from-indigo-600 to-[var(--primary-blue)]',
     tagBg: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/20',
-    glowColor: 'rgba(99, 102, 241, 0.25)',
+    glowColor: 'rgba(16, 45, 101, 0.22)',
     icon: Code2,
-    image: './services/service-software-dev.jpg',
+    image: '/services/service-software-dev.jpg',
     bottomTags: ['IOS & ANDROID', 'CLOUD SAAS', '99.98% UPTIME', 'AUTOMATION'],
     benefits: [
       'Cross-Platform iOS & Android Apps (Single codebase savings)',
@@ -291,9 +292,9 @@ const SERVICES_DATA = [
     description: 'We deploy and customize intuitive CRM platforms that centralize leads from WhatsApp, website forms, Google Ads, and calls into a single pipeline with automated alerts.',
     accent: 'from-[var(--primary-blue)] to-violet-600',
     tagBg: 'bg-[var(--primary-blue)]/10 text-[var(--primary-blue)] border-[var(--primary-blue)]/20',
-    glowColor: 'rgba(11, 92, 255, 0.25)',
+    glowColor: 'rgba(16, 45, 101, 0.22)',
     icon: Layout,
-    image: './services/service-crm.jpg',
+    image: '/services/service-crm.jpg',
     bottomTags: ['LEAD PIPELINE', 'AUTO FOLLOW-UPS', 'WHATSAPP SYNC', 'TEAM METRICS'],
     benefits: [
       'Instant Lead Capture from Website, WhatsApp & Social Ads',
@@ -322,9 +323,9 @@ const SERVICES_DATA = [
     description: 'Strategic monetization architectures for content creators, publishers, and brands to unlock high-RPM YouTube revenue, Facebook reels monetization, and sponsored deal flow.',
     accent: 'from-amber-500 to-[var(--brand-orange)]',
     tagBg: 'bg-amber-500/10 text-amber-600 border-amber-500/20',
-    glowColor: 'rgba(245, 158, 11, 0.25)',
+    glowColor: 'rgba(233, 165, 46, 0.25)',
     icon: TrendingUp,
-    image: './services/service-monetization.jpg',
+    image: '/services/service-monetization.jpg',
     bottomTags: ['YOUTUBE ADSENSE', 'META BONUSES', 'SPONSOR FUNNELS', 'HIGH RPM'],
     benefits: [
       'YouTube Partner Program (YPP) Fast-Track Compliance',
@@ -351,7 +352,10 @@ export default function Services({ onSelectService, onOpenQuote }) {
   const autoPlayTimerRef = useRef(null);
   const sectionRef = useRef(null);
   const touchStartXRef = useRef(0);
+  const touchStartYRef = useRef(0);
   const touchEndXRef = useRef(0);
+  const touchEndYRef = useRef(0);
+  const wheelLockRef = useRef(0);
 
   // Scroll-driven automatic card rotation: as the user scrolls the website,
   // the cards rotate and progress smoothly in 3D!
@@ -463,14 +467,18 @@ export default function Services({ onSelectService, onOpenQuote }) {
     setActiveCardIndex((prev) => (prev - 1 + totalCards) % totalCards);
   };
 
-  // Direct mouse wheel on cards to rotate instantly
+  // Throttled wheel navigation (prevents MacBook trackpads from over-spinning)
   const handleWheel = (e) => {
-    if (Math.abs(e.deltaY) > 15) {
-      if (e.deltaY > 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
+    const now = Date.now();
+    if (now - wheelLockRef.current < 260) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 15) {
+      wheelLockRef.current = now;
+      if (e.deltaX > 0) handleNext();
+      else handlePrev();
+    } else if (Math.abs(e.deltaY) > 25) {
+      wheelLockRef.current = now;
+      if (e.deltaY > 0) handleNext();
+      else handlePrev();
     }
   };
 
@@ -488,20 +496,24 @@ export default function Services({ onSelectService, onOpenQuote }) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  // Touch swipe support for mobile
+  // Touch swipe support for mobile (only triggers on predominantly horizontal swipes)
   const handleTouchStart = (e) => {
     touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
     touchEndXRef.current = e.touches[0].clientX;
+    touchEndYRef.current = e.touches[0].clientY;
   };
 
   const handleTouchMove = (e) => {
     touchEndXRef.current = e.touches[0].clientX;
+    touchEndYRef.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = () => {
-    const diff = touchStartXRef.current - touchEndXRef.current;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
+    const diffX = touchStartXRef.current - touchEndXRef.current;
+    const diffY = touchStartYRef.current - touchEndYRef.current;
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+      if (diffX > 0) {
         handleNext();
       } else {
         handlePrev();
@@ -513,10 +525,10 @@ export default function Services({ onSelectService, onOpenQuote }) {
   const renderGlassCard = (service, isFrontActive = true) => (
     <div 
       onClick={() => onSelectService && onSelectService(service.id)}
-      className={`relative rounded-[26px] sm:rounded-[30px] bg-white p-5 sm:p-6 border transition-all duration-500 overflow-hidden flex flex-col justify-between shadow-[0_15px_40px_-12px_rgba(10,31,107,0.10)] group cursor-pointer ${
+      className={`relative rounded-[26px] sm:rounded-[30px] bg-white p-5 sm:p-6 border transition-all duration-500 overflow-hidden flex flex-col justify-between shadow-[0_15px_40px_-12px_rgba(16,45,101,0.10)] group cursor-pointer ${
         isFrontActive 
-          ? 'border-white ring-2 ring-[var(--brand-orange)]/60 shadow-[0_22px_55px_-10px_rgba(255,122,0,0.24)]' 
-          : 'border-slate-200/80 hover:border-[var(--brand-orange)]/40 hover:shadow-xl'
+          ? 'border-white ring-2 ring-[#F07813]/60 shadow-[0_22px_55px_-10px_rgba(240,120,19,0.22)]' 
+          : 'border-slate-200/80 hover:border-[#F07813]/40 hover:shadow-xl'
       }`}
     >
       {/* Top subtle highlight */}
@@ -526,50 +538,63 @@ export default function Services({ onSelectService, onOpenQuote }) {
       {/* 1. TOP SECTION: Title & Category Badge */}
       <div className="mb-2.5 relative z-10">
         <div className="space-y-0.5">
-          <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--brand-orange)]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-orange)] animate-pulse" />
+          <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider text-[#F07813]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F07813] animate-pulse" />
             <span>{service.number} • {service.badge}</span>
           </div>
-          <h3 className="text-lg sm:text-[21px] font-heading font-extrabold text-[#0A1F6B] tracking-tight leading-snug group-hover:text-[var(--primary-blue)] transition-colors">
+          <h3 className="text-lg sm:text-[21px] font-heading font-extrabold text-[#102D65] tracking-tight leading-snug group-hover:text-[#F07813] transition-colors">
             {service.title}
           </h3>
         </div>
       </div>
 
-      {/* 2. MIDDLE SECTION: Clean Short Description (From Reference) */}
+      {/* 2. MIDDLE SECTION: Clean Short Description */}
       <div className="relative z-10 mb-3 sm:mb-4">
-        <p className="text-xs sm:text-[13px] text-slate-500 font-normal leading-relaxed line-clamp-3">
+        <p className="text-xs sm:text-[13px] text-[#64748B] font-normal leading-relaxed line-clamp-3">
           {service.tagline}
         </p>
       </div>
 
-      {/* 3. BOTTOM SECTION: Large High-Resolution Rounded Image (Exact Reference Match) */}
-      <div className="relative w-full aspect-[16/10] sm:aspect-[16/10.5] rounded-2xl sm:rounded-[22px] overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm mt-auto flex-shrink-0">
-        <img
-          src={service.image}
-          alt={`${service.title} - Click On Media Digital Services in Gorakhpur`}
-          className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-106"
-          loading="lazy"
-          decoding="async"
-          width="600"
-          height="375"
-        />
+      {/* 3. BOTTOM SECTION: Large High-Resolution Rounded Image */}
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/10.5] rounded-2xl sm:rounded-[22px] overflow-hidden bg-[#F7F8FC] border border-slate-200/80 shadow-sm mt-auto flex-shrink-0">
+        <picture className="w-full h-full block">
+          <source srcSet={toWebpUrl(service.image)} type="image/webp" />
+          <img
+            src={service.image}
+            alt={`${service.title} in Gorakhpur - Medion Digital Media Pvt. Ltd.`}
+            onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
+            className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-106"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="375"
+          />
+        </picture>
         {/* Soft Vignette Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
 
         {/* Subtle Category Pill Tag on Image Bottom */}
-        <div className="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[9px] font-heading font-bold text-[#0A1F6B] shadow-sm flex items-center gap-1.5">
-          <service.icon className="w-3 h-3 text-[var(--brand-orange)]" />
+        <div className="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[9px] font-heading font-bold text-[#102D65] shadow-sm flex items-center gap-1.5">
+          <service.icon className="w-3 h-3 text-[#F07813]" />
           <span>{service.badge}</span>
         </div>
       </div>
 
       {/* 4. BOTTOM ACTION STRIP (Get Quote / Explore Link) */}
       <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs relative z-10">
-        <span className="text-[11px] font-bold text-[var(--primary-blue)] group-hover:text-[var(--brand-orange)] flex items-center gap-1 transition-colors">
+        <a
+          href={`/services/${service.id}`}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            onSelectService && onSelectService(service.id);
+          }}
+          aria-label={`View ${service.title} details in Gorakhpur`}
+          className="text-[11px] font-bold text-[#102D65] group-hover:text-[#F07813] flex items-center gap-1 transition-colors"
+        >
           <span>View Details</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-        </span>
+        </a>
 
         <button
           type="button"
@@ -577,7 +602,7 @@ export default function Services({ onSelectService, onOpenQuote }) {
             e.stopPropagation();
             onOpenQuote && onOpenQuote(service.title);
           }}
-          className="px-3.5 py-1 rounded-full text-[11px] font-heading font-bold text-white bg-[var(--brand-orange)] hover:bg-[#e06900] shadow-xs hover:shadow-md transition-all cursor-pointer"
+          className="px-3.5 py-1 rounded-full text-[11px] font-heading font-bold text-white bg-[#F07813] hover:bg-[#d9670b] shadow-xs hover:shadow-md transition-all cursor-pointer"
         >
           Get Quote
         </button>
@@ -607,33 +632,33 @@ export default function Services({ onSelectService, onOpenQuote }) {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 max-w-2xl h-24 bg-gradient-to-r from-[var(--primary-blue)]/15 via-[var(--cyan-accent)]/15 to-[var(--brand-orange)]/15 rounded-full blur-3xl pointer-events-none -z-10" />
 
         {/* Premium Pill Badge */}
-        <div className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-[var(--primary-blue)]/25 text-xs sm:text-sm font-semibold text-[#0A1F6B] shadow-[0_4px_20px_rgba(10,31,107,0.08)] mb-3 sm:mb-4 transition-transform hover:scale-105">
-          <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-orange)] shadow-[0_0_10px_#FF7A00] animate-pulse" />
-          <span className="text-[var(--brand-orange)] uppercase tracking-widest text-[11px] sm:text-xs font-heading font-extrabold">
+        <div className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-white/95 backdrop-blur-xl border border-[#102D65]/20 text-xs sm:text-sm font-semibold text-[#102D65] shadow-[0_4px_20px_rgba(16,45,101,0.08)] mb-3 sm:mb-4 transition-transform hover:scale-105">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#F07813] shadow-[0_0_8px_rgba(240,120,19,0.7)] animate-pulse" />
+          <span className="text-[#F07813] uppercase tracking-widest text-[11px] sm:text-xs font-heading font-extrabold">
             Our Services
           </span>
           <span className="text-slate-300">•</span>
-          <span className="text-[#071133] font-bold text-[11px] sm:text-xs flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[var(--cyan-accent)]" />
-            <span>Click On Media Flagship Solutions</span>
+          <span className="text-[#17233B] font-bold text-[11px] sm:text-xs flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-[#E9A52E]" />
+            <span>Medion Digital Media Flagship Solutions</span>
           </span>
         </div>
 
-        {/* Grand Headline: Big, Punchy, Authoritative & Radiant */}
-        <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-5xl md:text-6xl font-black text-[#0A1F6B] tracking-tight leading-[1.12] font-heading max-w-4xl mx-auto drop-shadow-xs">
-          End-to-End Digital Solutions for{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5CFF] via-[#00C8FF] via-50% to-[#FF7A00] drop-shadow-sm">
-            Modern Businesses
+        {/* Grand Headline: Authoritative Navy Blue with Selective Orange Accent */}
+        <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-5xl md:text-6xl font-black text-[#102D65] tracking-tight leading-[1.12] font-heading max-w-4xl mx-auto">
+          Digital Marketing, Web &amp; Software for{' '}
+          <span className="text-[#F07813]">
+            Gorakhpur Businesses
           </span>
         </RevealHeading>
 
-        {/* Attractive Subtitle with High Legibility & Rich Dark Text */}
-        <RevealHeading tag="p" delay={220} direction="up" className="text-sm sm:text-base md:text-lg text-[#071133] font-bold max-w-2xl mx-auto mt-3 sm:mt-4 leading-relaxed drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
-          Crafting custom digital ecosystems engineered to dominate search results, capture consumer attention, and accelerate real business revenue.
+        {/* Attractive Subtitle with High Legibility */}
+        <RevealHeading tag="p" delay={220} direction="up" className="text-sm sm:text-base md:text-lg text-[#17233B] font-semibold max-w-2xl mx-auto mt-3 sm:mt-4 leading-relaxed drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+          Website design, billing &amp; hotel software, SEO, Instagram management, Google Ads, and reels editing tailored for retail shops, hotels, hospitals, schools, real estate &amp; brands in Gorakhpur.
         </RevealHeading>
 
-        {/* Radiant Gradient Accent Line */}
-        <div className="w-24 sm:w-32 h-1 bg-gradient-to-r from-[#0B5CFF] via-[#00C8FF] to-[#FF7A00] rounded-full mx-auto mt-4 sm:mt-5 shadow-sm" />
+        {/* Subtle Navy-to-Orange Accent Line */}
+        <div className="w-24 sm:w-32 h-1 bg-gradient-to-r from-[#102D65] via-[#F07813] to-[#E9A52E] rounded-full mx-auto mt-4 sm:mt-5 shadow-sm" />
 
       </div>
 
@@ -666,8 +691,8 @@ export default function Services({ onSelectService, onOpenQuote }) {
                   width: `${orbitRadius * 2.1}px`,
                   height: `${orbitRadius * 2.1}px`,
                   transform: 'rotateX(78deg) translateZ(-35px)',
-                  border: '1.5px dashed rgba(11, 92, 255, 0.25)',
-                  boxShadow: '0 0 45px rgba(11, 92, 255, 0.08), inset 0 0 35px rgba(255, 122, 0, 0.05)'
+                  border: '1.5px dashed rgba(16, 45, 101, 0.22)',
+                  boxShadow: '0 0 45px rgba(16, 45, 101, 0.06), inset 0 0 35px rgba(240, 120, 19, 0.04)'
                 }}
               >
                 <div className="absolute inset-0 m-auto w-24 h-24 rounded-full bg-[var(--primary-blue)]/10 blur-xl" />
@@ -717,12 +742,12 @@ export default function Services({ onSelectService, onOpenQuote }) {
             </div>
 
             {/* Left & Right Stage Navigation Arrows */}
-            <div className="absolute inset-x-2 sm:inset-x-8 top-1/2 -translate-y-1/2 z-30 flex justify-between pointer-events-none">
+            <div className="absolute inset-x-1 sm:inset-x-6 top-1/2 -translate-y-1/2 z-30 flex justify-between pointer-events-none">
               <button
                 onClick={handlePrev}
                 title="Previous Service"
                 aria-label="Previous Service"
-                className="w-10 h-10 rounded-full bg-white/95 hover:bg-[var(--brand-orange)] hover:text-white border border-[var(--primary-blue)]/20 text-[#0A1F6B] flex items-center justify-center shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer pointer-events-auto min-w-[44px] min-h-[44px]"
+                className="w-10 h-10 rounded-full bg-white/95 hover:bg-[#F07813] hover:text-white border border-[#102D65]/20 text-[#102D65] flex items-center justify-center shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer pointer-events-auto min-w-[44px] min-h-[44px]"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -731,7 +756,7 @@ export default function Services({ onSelectService, onOpenQuote }) {
                 onClick={handleNext}
                 title="Next Service"
                 aria-label="Next Service"
-                className="w-10 h-10 rounded-full bg-white/95 hover:bg-[var(--brand-orange)] hover:text-white border border-[var(--primary-blue)]/20 text-[#0A1F6B] flex items-center justify-center shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer pointer-events-auto min-w-[44px] min-h-[44px]"
+                className="w-10 h-10 rounded-full bg-white/95 hover:bg-[#F07813] hover:text-white border border-[#102D65]/20 text-[#102D65] flex items-center justify-center shadow-lg transition-all hover:scale-110 active:scale-95 cursor-pointer pointer-events-auto min-w-[44px] min-h-[44px]"
               >
                 <ArrowRight className="w-4 h-4" />
               </button>

@@ -5,7 +5,7 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(self)
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-XSS-Protection: 1; mode=block
-  Content-Security-Policy: default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-src https://www.google.com https://maps.google.com; media-src 'self' data: blob:; img-src 'self' data: https: blob:; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https: wss:;
+  Content-Security-Policy: default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com; frame-src https://www.google.com https://maps.google.com; media-src 'self' data: blob:; img-src 'self' data: https: blob: https://www.google-analytics.com https://www.googletagmanager.com; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; connect-src 'self' https: wss: https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com;
 
 # Cache static hashed bundle assets for 1 year immutable
 /assets/*
@@ -19,6 +19,8 @@
 /*.jpeg
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /*.svg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /*.mp4
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

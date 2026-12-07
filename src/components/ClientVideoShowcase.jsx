@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import RevealHeading from './RevealHeading';
+import { toWebpUrl } from '../utils/seo';
 import { 
   Play, 
   Pause, 
@@ -8,7 +9,9 @@ import {
   CheckCircle2, 
   Video,
   Loader2,
-  ExternalLink
+  ExternalLink,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 
 const CLIENT_STORIES = [
@@ -106,6 +109,7 @@ const CLIENT_STORIES = [
 export default function ClientVideoShowcase() {
   const [playingCardId, setPlayingCardId] = useState(null);
   const [bufferingCardId, setBufferingCardId] = useState(null);
+  const [mutedCards, setMutedCards] = useState({});
   const [cardProgress, setCardProgress] = useState({});
 
   const carouselRef = useRef(null);
@@ -118,7 +122,16 @@ export default function ClientVideoShowcase() {
     carouselRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
   };
 
-  // Toggle card playback inline with sound enabled
+  // Toggle audio mute state on active reel
+  const toggleCardMute = (e, storyId) => {
+    e.stopPropagation();
+    const v = cardVideoRefs.current[storyId];
+    if (!v) return;
+    v.muted = !v.muted;
+    setMutedCards((prev) => ({ ...prev, [storyId]: v.muted }));
+  };
+
+  // Toggle card playback inline (Safari & Mobile compatible)
   const toggleCardPlay = (storyId) => {
     // Pause other playing cards
     Object.keys(cardVideoRefs.current).forEach((id) => {
@@ -136,26 +149,36 @@ export default function ClientVideoShowcase() {
       setBufferingCardId(null);
     } else {
       v.playsInline = true;
-      v.muted = false; // Audio plays directly without mute button
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', 'true');
+      v.muted = false;
+      setMutedCards((prev) => ({ ...prev, [storyId]: false }));
       setBufferingCardId(storyId);
 
-      v.play()
-        .then(() => {
-          setPlayingCardId(storyId);
-          setBufferingCardId(null);
-        })
-        .catch(() => {
-          // If unmuted autoplay blocked by browser, try muted then immediately enable on interaction
-          v.muted = true;
-          v.play()
-            .then(() => {
-              setPlayingCardId(storyId);
-              setBufferingCardId(null);
-            })
-            .catch(() => {
-              setBufferingCardId(null);
-            });
-        });
+      const playPromise = v.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            setPlayingCardId(storyId);
+            setBufferingCardId(null);
+          })
+          .catch(() => {
+            // Safari / Mobile fallback when unmuted playback is blocked
+            v.muted = true;
+            setMutedCards((prev) => ({ ...prev, [storyId]: true }));
+            v.play()
+              .then(() => {
+                setPlayingCardId(storyId);
+                setBufferingCardId(null);
+              })
+              .catch(() => {
+                setBufferingCardId(null);
+              });
+          });
+      } else {
+        setPlayingCardId(storyId);
+        setBufferingCardId(null);
+      }
     }
   };
 
@@ -171,11 +194,11 @@ export default function ClientVideoShowcase() {
   return (
     <section 
       id="client-videos" 
-      className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-slate-50/60 to-white text-slate-800 relative overflow-hidden border-t border-slate-200/60"
+      className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-white via-[#F7F8FC] to-white text-[#17233B] relative overflow-hidden border-t border-slate-200/60"
     >
       {/* Background Soft Glow Accents */}
-      <div className="absolute top-1/4 left-10 w-96 h-96 bg-[var(--primary-blue)]/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-[var(--brand-orange)]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-10 w-96 h-96 bg-[#102D65]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-[#F07813]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
@@ -185,29 +208,29 @@ export default function ClientVideoShowcase() {
         <div className="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3.5 mb-10 sm:mb-14">
           
           {/* Top Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white border border-[var(--primary-blue)]/20 text-xs font-semibold text-[#0A1F6B] shadow-xs">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-orange)] shadow-[0_0_10px_#FF7A00] animate-pulse flex-shrink-0" />
-            <span className="text-[var(--brand-orange)] uppercase tracking-wider text-[11px] font-bold font-heading">
+          <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white border border-[#102D65]/20 text-xs font-semibold text-[#102D65] shadow-xs">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F07813] shadow-[0_0_8px_rgba(240,120,19,0.7)] animate-pulse flex-shrink-0" />
+            <span className="text-[#F07813] uppercase tracking-wider text-[11px] font-bold font-heading">
               Featured Client Video
             </span>
             <span className="text-slate-300">•</span>
-            <span className="text-[#071133] font-bold text-[11px] sm:text-xs flex items-center gap-1">
-              <Video className="w-3.5 h-3.5 text-[var(--cyan-accent)] flex-shrink-0" />
+            <span className="text-[#17233B] font-bold text-[11px] sm:text-xs flex items-center gap-1">
+              <Video className="w-3.5 h-3.5 text-[#E9A52E] flex-shrink-0" />
               <span>Real Work &amp; Measurable Growth</span>
             </span>
           </div>
 
           {/* Main Heading */}
-          <RevealHeading tag="h2" delay={100} direction="up" blur={true} className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1F6B] tracking-tight leading-tight font-heading">
-            Real Stories.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5CFF] via-[#00C8FF] to-[#FF7A00]">
-              Real Proof.
+          <RevealHeading tag="h2" delay={100} direction="up" blur={true} className="text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-black text-[#102D65] tracking-tight leading-tight font-heading">
+            Reels &amp; Video Production in{' '}
+            <span className="text-[#F07813]">
+              Gorakhpur.
             </span>
           </RevealHeading>
 
           {/* Subtitle */}
-          <RevealHeading tag="p" delay={180} direction="up" className="text-xs xs:text-sm sm:text-base text-[#071133] font-bold leading-relaxed max-w-2xl mx-auto drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)] px-2 sm:px-0">
-            Watch how Gorakhpur and India’s leading businesses scale revenue, direct customer orders, and local search dominance with Click On Media.
+          <RevealHeading tag="p" delay={180} direction="up" className="text-xs xs:text-sm sm:text-base text-[#17233B] font-semibold leading-relaxed max-w-2xl mx-auto drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)] px-2 sm:px-0">
+            Promotional video editing, 9:16 Instagram Reels, and local ad shoots produced by Medion Digital Media Pvt. Ltd. for Gorakhpur showrooms, hotels, restaurants, schools &amp; brands.
           </RevealHeading>
         </div>
 
@@ -219,7 +242,7 @@ export default function ClientVideoShowcase() {
           {/* Desktop Navigation Arrow: Left */}
           <button
             onClick={() => scrollCarousel('left')}
-            className="hidden md:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 hover:bg-white text-[#0A1F6B] shadow-xl border border-slate-200/80 items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer z-20 group-hover/carousel:opacity-100 opacity-80"
+            className="hidden md:flex absolute -left-4 lg:-left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 hover:bg-white text-[#102D65] shadow-xl border border-slate-200/80 items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer z-20 group-hover/carousel:opacity-100 opacity-80"
             aria-label="Scroll left"
           >
             <ChevronLeft className="w-6 h-6 stroke-[2.5]" />
@@ -228,7 +251,7 @@ export default function ClientVideoShowcase() {
           {/* Desktop Navigation Arrow: Right */}
           <button
             onClick={() => scrollCarousel('right')}
-            className="hidden md:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 hover:bg-white text-[#0A1F6B] shadow-xl border border-slate-200/80 items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer z-20 group-hover/carousel:opacity-100 opacity-80"
+            className="hidden md:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 hover:bg-white text-[#102D65] shadow-xl border border-slate-200/80 items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer z-20 group-hover/carousel:opacity-100 opacity-80"
             aria-label="Scroll right"
           >
             <ChevronRight className="w-6 h-6 stroke-[2.5]" />
@@ -251,12 +274,17 @@ export default function ClientVideoShowcase() {
                   onClick={() => toggleCardPlay(story.id)}
                   className="flex-shrink-0 w-[78vw] xs:w-[260px] sm:w-[270px] lg:w-[285px] max-w-[290px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden relative group cursor-pointer bg-slate-950 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 snap-center sm:snap-start border border-slate-200/70 select-none"
                 >
-                  {/* Video Element with High-Quality Video-Specific Thumbnail Poster */}
+                  {/* Video Element with High-Quality WebP Thumbnail Poster */}
                   <video
                     ref={(el) => (cardVideoRefs.current[story.id] = el)}
                     src={story.videoSrc}
-                    poster={story.poster}
+                    poster={toWebpUrl(story.poster)}
+                    width="360"
+                    height="640"
+                    title={`${story.fullName} — ${story.subtitle} (${story.location})`}
+                    aria-label={`${story.fullName} — ${story.subtitle} video reel produced by Medion Digital Media in ${story.location}`}
                     playsInline
+                    webkit-playsinline="true"
                     loop
                     preload="metadata"
                     onTimeUpdate={() => handleTimeUpdate(story.id)}
@@ -264,6 +292,10 @@ export default function ClientVideoShowcase() {
                     onPlaying={() => setBufferingCardId(null)}
                     onCanPlay={() => {
                       if (bufferingCardId === story.id) setBufferingCardId(null);
+                    }}
+                    onError={() => {
+                      setBufferingCardId(null);
+                      setPlayingCardId((prev) => (prev === story.id ? null : prev));
                     }}
                     onEnded={() => {
                       setPlayingCardId(null);
@@ -275,9 +307,24 @@ export default function ClientVideoShowcase() {
                   {/* Gradient Overlays for Readability */}
                   <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 pointer-events-none transition-opacity duration-300 ${isPlayingThis ? 'opacity-40 hover:opacity-60' : 'opacity-80'}`} />
 
-                  {/* Top-Right Play / Pause Button (Exact Match to Reference - No Mute Button) */}
-                  <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10">
+                  {/* Top-Right Play / Pause & Sound Toggle Controls */}
+                  <div className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 flex items-center gap-1.5">
+                    {isPlayingThis && (
+                      <button
+                        type="button"
+                        onClick={(e) => toggleCardMute(e, story.id)}
+                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-black/80 text-white backdrop-blur-md border border-white/20 shadow-md flex items-center justify-center transition-all duration-200 hover:scale-110 cursor-pointer"
+                        aria-label={mutedCards[story.id] ? 'Unmute video' : 'Mute video'}
+                      >
+                        {mutedCards[story.id] ? (
+                          <VolumeX className="w-4 h-4 text-[#F07813]" />
+                        ) : (
+                          <Volume2 className="w-4 h-4 text-white" />
+                        )}
+                      </button>
+                    )}
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         toggleCardPlay(story.id);
@@ -338,9 +385,9 @@ export default function ClientVideoShowcase() {
                       {story.subtitle}
                     </p>
 
-                    {/* Golden / Amber Pill Badge with Client Name & Optional Live Website Link */}
+                    {/* Amber / Brand Pill Badge with Client Name & Optional Live Website Link */}
                     <div className="flex items-center gap-1.5 flex-wrap justify-center">
-                      <div className="px-3.5 sm:px-4 py-1.5 rounded-full bg-[#F59E0B] text-slate-950 font-heading font-black text-xs sm:text-[13px] tracking-wide shadow-lg group-hover:scale-105 transition-transform flex items-center gap-1.5">
+                      <div className="px-3.5 sm:px-4 py-1.5 rounded-full bg-[#E9A52E] text-[#17233B] font-heading font-black text-xs sm:text-[13px] tracking-wide shadow-lg group-hover:scale-105 transition-transform flex items-center gap-1.5">
                         <span>{story.name}</span>
                       </div>
                       {story.websiteUrl && (
@@ -349,7 +396,7 @@ export default function ClientVideoShowcase() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="px-2.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#0A1F6B] hover:text-[var(--brand-orange)] shadow-md transition-transform hover:scale-110 flex items-center gap-1 text-[11px] font-bold font-heading cursor-pointer"
+                          className="px-2.5 py-1.5 rounded-full bg-white/95 hover:bg-white text-[#102D65] hover:text-[#F07813] shadow-md transition-transform hover:scale-110 flex items-center gap-1 text-[11px] font-bold font-heading cursor-pointer"
                           title={`Visit ${story.name} Official Website`}
                         >
                           <span>Visit Site</span>

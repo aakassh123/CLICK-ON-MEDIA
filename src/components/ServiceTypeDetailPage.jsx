@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import Logo from './Logo';
 import { SERVICES_CATALOG } from '../data/servicesCatalog';
+import { toWebpUrl, applyImageFallback } from '../utils/seo';
 
 /**
  * ServiceTypeDetailPage
@@ -67,7 +68,7 @@ export default function ServiceTypeDetailPage({
   };
 
   // WhatsApp prefilled URL
-  const whatsappUrl = `https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20I'm%20interested%20in%20${encodeURIComponent(currentType.title)}%20(${encodeURIComponent(service.title)}).%20Please%20share%20details%20and%20pricing.`;
+  const whatsappUrl = `https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I'm%20interested%20in%20${encodeURIComponent(currentType.title)}%20(${encodeURIComponent(service.title)}).%20Please%20share%20details%20and%20pricing.`;
 
   return (
     <div className="min-h-screen bg-white text-slate-900 font-sans flex flex-col selection:bg-[var(--brand-orange)] selection:text-white">
@@ -93,7 +94,7 @@ export default function ServiceTypeDetailPage({
           <button 
             onClick={onBackToAllServices}
             className="flex items-center gap-2 cursor-pointer transition-transform hover:scale-105"
-            title="Click On Media Home"
+            title="Medion Digital Media Home"
           >
             <Logo variant="light" size="sm" />
           </button>
@@ -160,7 +161,7 @@ export default function ServiceTypeDetailPage({
             {service.title}
           </button>
           <ChevronRight className="w-3.5 h-3.5 text-slate-300 flex-shrink-0" />
-          <span className="font-heading font-bold text-[#0A1F6B] truncate">
+          <span className="font-heading font-bold text-[#102D65] truncate">
             {currentType.title}
           </span>
         </div>
@@ -171,7 +172,7 @@ export default function ServiceTypeDetailPage({
         {/* ======================================================================= */}
         {/* 3. HERO SECTION WITH IMAGE & ACTION BADGES                              */}
         {/* ======================================================================= */}
-        <section className="relative pt-8 pb-12 sm:pt-14 sm:pb-16 bg-gradient-to-b from-[#FAFBFF] via-white to-slate-50/70 border-b border-slate-200/80 overflow-hidden">
+        <section className="relative pt-8 pb-12 sm:pt-14 sm:pb-16 bg-gradient-to-b from-[#F7F8FC] via-white to-slate-50/70 border-b border-slate-200/80 overflow-hidden">
           
           {/* Ambient Glow Accents */}
           <div className="absolute top-0 right-1/4 w-96 h-96 bg-[var(--brand-orange)]/5 rounded-full blur-3xl pointer-events-none" />
@@ -201,7 +202,7 @@ export default function ServiceTypeDetailPage({
                 </div>
 
                 {/* Main Heading */}
-                <h1 className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#0A1F6B] tracking-tight leading-tight">
+                <h1 className="text-2xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#102D65] tracking-tight leading-tight">
                   {currentType.title}
                 </h1>
 
@@ -216,7 +217,7 @@ export default function ServiceTypeDetailPage({
                     <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
                       <Clock className="w-3 h-3 text-[var(--brand-orange)]" /> Timeline
                     </div>
-                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#0A1F6B] mt-0.5">
+                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#102D65] mt-0.5">
                       {currentType.timeline}
                     </div>
                   </div>
@@ -225,7 +226,7 @@ export default function ServiceTypeDetailPage({
                     <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
                       <ShieldCheck className="w-3 h-3 text-emerald-600" /> Ownership
                     </div>
-                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#0A1F6B] mt-0.5">
+                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#102D65] mt-0.5">
                       100% Client
                     </div>
                   </div>
@@ -234,7 +235,7 @@ export default function ServiceTypeDetailPage({
                     <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
                       <Zap className="w-3 h-3 text-amber-500" /> Support
                     </div>
-                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#0A1F6B] mt-0.5">
+                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#102D65] mt-0.5">
                       30-Day Free
                     </div>
                   </div>
@@ -243,7 +244,7 @@ export default function ServiceTypeDetailPage({
                     <div className="flex items-center gap-1 text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">
                       <Award className="w-3 h-3 text-[var(--primary-blue)]" /> Quality
                     </div>
-                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#0A1F6B] mt-0.5">
+                    <div className="text-xs sm:text-sm font-heading font-extrabold text-[#102D65] mt-0.5">
                       Guaranteed
                     </div>
                   </div>
@@ -292,22 +293,26 @@ export default function ServiceTypeDetailPage({
                   
                   {/* High Quality Image with Fallback */}
                   <div className="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden">
-                    <img
-                      src={currentType.image}
-                      alt={`${currentType.title} - ${service.title} by Click On Media`}
-                      onError={(e) => {
-                        e.currentTarget.src = service.fallbackImage;
-                      }}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                      loading="eager"
-                    />
+                    <picture className="w-full h-full block">
+                      <source srcSet={toWebpUrl(currentType.image)} type="image/webp" />
+                      <img
+                        src={currentType.image}
+                        alt={`${currentType.title} - ${service.title} in Gorakhpur by Medion Digital Media Pvt. Ltd.`}
+                        onError={(e) => applyImageFallback(e, service.fallbackImage)}
+                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                        loading="eager"
+                        decoding="async"
+                        width="800"
+                        height="550"
+                      />
+                    </picture>
 
                     {/* Gradient Overlay for Depth */}
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
 
                     {/* Badge on Top-Right */}
                     <div className="absolute top-4 right-4">
-                      <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-xs font-heading font-extrabold text-[#0A1F6B] shadow-md uppercase tracking-wide">
+                      <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-xs font-heading font-extrabold text-[#102D65] shadow-md uppercase tracking-wide">
                         {currentType.badge}
                       </span>
                     </div>
@@ -324,7 +329,7 @@ export default function ServiceTypeDetailPage({
                   </div>
 
                   {/* Bottom Assurance Strip */}
-                  <div className="p-3.5 bg-slate-900 text-white flex items-center justify-between text-xs border-t border-slate-800">
+                  <div className="p-3.5 bg-slate-900 text-white flex items-center justify-between text-xs border-t border-white/10">
                     <span className="flex items-center gap-1.5 text-slate-300">
                       <ShieldCheck className="w-4 h-4 text-emerald-400" />
                       <span>100% Quality &amp; On-Time Delivery</span>
@@ -351,7 +356,7 @@ export default function ServiceTypeDetailPage({
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--primary-blue)]/10 text-[var(--primary-blue)] font-bold text-xs font-heading">
                 <span>WHAT THIS SERVICE IS</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-extrabold text-[#0A1F6B] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-extrabold text-[#102D65] tracking-tight">
                 Simple Explanation of {currentType.title}
               </h2>
             </div>
@@ -389,7 +394,7 @@ export default function ServiceTypeDetailPage({
         {/* ======================================================================= */}
         {/* 9. HIGH-CONVERTING BOTTOM CALL TO ACTION                                */}
         {/* ======================================================================= */}
-        <section className="py-16 md:py-20 bg-gradient-to-r from-[#0A1F6B] via-[#081855] to-[#060F34] text-white relative overflow-hidden">
+        <section className="py-16 md:py-20 bg-gradient-to-r from-[#102D65] via-[#081855] to-[#060F34] text-white relative overflow-hidden">
           
           <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--brand-orange)]/20 rounded-full blur-[140px] pointer-events-none" />
           
@@ -451,14 +456,14 @@ export default function ServiceTypeDetailPage({
                   <span className="text-xs font-mono font-bold text-[var(--brand-orange)] uppercase tracking-wider block mb-1">
                     More Options in {service.title}
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-heading font-extrabold text-[#0A1F6B]">
+                  <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#102D65]">
                     Explore Other {service.title} Packages
-                  </h3>
+                  </h2>
                 </div>
 
                 <button
                   onClick={handleBackToServiceClick}
-                  className="text-xs font-heading font-bold text-[var(--primary-blue)] hover:text-[#0A1F6B] flex items-center gap-1 cursor-pointer transition-colors"
+                  className="text-xs font-heading font-bold text-[var(--primary-blue)] hover:text-[#102D65] flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>View All {service.categories.length} Types</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -475,24 +480,28 @@ export default function ServiceTypeDetailPage({
                   >
                     <div className="space-y-3">
                       <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-slate-200">
-                        <img
-                          src={item.image}
-                          alt={item.title}
-                          onError={(e) => {
-                            e.currentTarget.src = service.fallbackImage;
-                          }}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                          loading="lazy"
-                        />
-                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-heading font-extrabold text-[#0A1F6B] shadow-2xs uppercase">
+                        <picture className="w-full h-full block">
+                          <source srcSet={toWebpUrl(item.image)} type="image/webp" />
+                          <img
+                            src={item.image}
+                            alt={`${item.title} in Gorakhpur - Medion Digital Media Pvt. Ltd.`}
+                            onError={(e) => applyImageFallback(e, service.fallbackImage)}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy"
+                            decoding="async"
+                            width="600"
+                            height="375"
+                          />
+                        </picture>
+                        <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-white/95 text-[10px] font-heading font-extrabold text-[#102D65] shadow-2xs uppercase">
                           {item.badge}
                         </span>
                       </div>
 
                       <div>
-                        <h4 className="text-base font-heading font-extrabold text-[#0A1F6B] group-hover:text-[var(--primary-blue)] transition-colors">
+                        <h3 className="text-base font-heading font-extrabold text-[#102D65] group-hover:text-[var(--primary-blue)] transition-colors">
                           {item.title}
-                        </h4>
+                        </h3>
                         <p className="text-xs text-slate-500 mt-1 line-clamp-2">
                           {item.tagline}
                         </p>
@@ -501,10 +510,18 @@ export default function ServiceTypeDetailPage({
 
                     <div className="pt-3 mt-3 border-t border-slate-200/70 flex items-center justify-between text-xs font-heading font-bold text-[var(--primary-blue)]">
                       <span className="text-slate-400 font-normal">⏱ {item.timeline}</span>
-                      <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                      <a
+                        href={`/services/${service.id}/${item.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onSelectType && onSelectType(service.id, item.id);
+                        }}
+                        className="flex items-center gap-1 group-hover:translate-x-1 transition-transform"
+                      >
                         <span>View Details</span>
                         <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
+                      </a>
                     </div>
                   </div>
                 ))}
@@ -519,11 +536,11 @@ export default function ServiceTypeDetailPage({
       {/* ========================================================================= */}
       {/* 11. CLEAN FOOTER STRIP                                                    */}
       {/* ========================================================================= */}
-      <footer className="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs">
+      <footer className="bg-[#102D65] text-slate-300 py-8 border-t border-white/10 text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <Logo variant="dark" size="sm" />
-            <span>&copy; {new Date().getFullYear()} Click On Media. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} Medion Digital Media Pvt. Ltd. All rights reserved.</span>
           </div>
 
           <div className="flex items-center gap-4">

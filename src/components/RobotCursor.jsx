@@ -91,14 +91,14 @@ export default function RobotCursor() {
         left.style.borderRadius = '9999px';
         left.style.background = 'transparent';
         left.style.borderTop = '3px solid var(--brand-orange)';
-        left.style.boxShadow = '0 0 10px rgba(255,122,0,0.6)';
+        left.style.boxShadow = '0 0 10px rgba(240,120,19,0.55)';
 
         right.style.height = '9px';
         right.style.width = '9px';
         right.style.borderRadius = '9999px';
         right.style.background = 'transparent';
         right.style.borderTop = '3px solid var(--brand-orange)';
-        right.style.boxShadow = '0 0 10px rgba(255,122,0,0.6)';
+        right.style.boxShadow = '0 0 10px rgba(240,120,19,0.55)';
 
         if (antenna) {
           antenna.style.backgroundColor = 'var(--brand-orange)';
@@ -276,7 +276,7 @@ export default function RobotCursor() {
       className="select-none hidden md:block pointer-fine:block"
     >
       {/* Robot Chassis Structure (48px x 56px) */}
-      <div className="relative w-12 h-14 flex flex-col items-center justify-center filter drop-shadow-[0_6px_14px_rgba(10,31,107,0.4)]">
+      <div className="relative w-12 h-14 flex flex-col items-center justify-center filter drop-shadow-[0_6px_14px_rgba(16,45,101,0.35)]">
         
         {/* Antenna with Pulsing Glow Beacon */}
         <div className="relative flex flex-col items-center -mb-1 z-20">

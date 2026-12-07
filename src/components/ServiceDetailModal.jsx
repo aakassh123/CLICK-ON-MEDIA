@@ -17,7 +17,7 @@ export default function ServiceDetailModal({ serviceId, onClose, onOpenQuoteWith
       title: 'Website Development',
       badge: 'High Performance & Conversion',
       tagline: 'Modern, responsive and high-performing websites.',
-      overview: 'Your website is the single most critical asset of your digital presence. At Click On Media, we build fast, scalable, conversion-focused websites engineered with modern web technologies that rank higher, load in sub-second times, and transform visitors into paying customers.',
+      overview: 'Your website is the single most critical asset of your digital presence. At Medion Digital Media Pvt. Ltd. in Gorakhpur, we build fast, scalable, conversion-focused websites engineered with modern web technologies that rank higher, load in sub-second times, and transform visitors into paying customers.',
       deliverables: [
         'Custom UX/UI Responsive Layouts',
         'Headless CMS or WordPress Architecture',

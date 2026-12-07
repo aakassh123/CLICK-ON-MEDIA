@@ -21,12 +21,15 @@ import {
   CreditCard 
 } from 'lucide-react';
 import Logo from './Logo';
+import { applyImageFallback } from '../utils/seo';
 
 export default function AboutUs({ onOpenConsultation }) {
   const [activeStoryIndex, setActiveStoryIndex] = useState(0);
   const [windowWidth, setWindowWidth] = useState(typeof window !== 'undefined' ? window.innerWidth : 1200);
   const touchStartXRef = useRef(0);
+  const touchStartYRef = useRef(0);
   const touchEndXRef = useRef(0);
+  const touchEndYRef = useRef(0);
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
@@ -49,29 +52,29 @@ export default function AboutUs({ onOpenConsultation }) {
       id: 1,
       badge: 'THE INCEPTION',
       badgeColor: 'bg-white/20 text-white',
-      cardBg: 'bg-[#0B5CFF]', // Royal Blue from logo
+      cardBg: 'bg-[#102D65]', // Primary Navy Blue from Medion logo
       textColor: 'text-white',
       title: 'A long time ago in a spare room...',
-      content: 'In 2019, Click On Media began with 2 laptops and an obsession: to eliminate generic agency bloat and engineer authentic, high-converting digital flagships for ambitious brands.',
+      content: 'In 2019, Medion Digital Media began with 2 laptops and an obsession: to eliminate generic agency bloat and engineer authentic, high-converting digital flagships for ambitious brands.',
       footerTag: '2 Laptops • 1 Relentless Vision'
     },
     {
       id: 2,
       badge: 'LEADERSHIP & MISSION',
       badgeColor: 'bg-white/25 text-white',
-      cardBg: 'bg-[#FF7A00]', // Brand Orange from logo
+      cardBg: 'bg-[#F07813]', // Vibrant Orange from Medion logo
       textColor: 'text-white',
       hasImage: true,
       imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
-      title: 'Why Click On Media was Founded',
-      content: 'Our leadership set up Click On Media after noticing a critical market gap: businesses were paying massive retainers for vanity impressions instead of real, measurable revenue.',
+      title: 'Why Medion Digital Media Was Founded',
+      content: 'Our leadership set up Medion Digital Media Pvt. Ltd. after noticing a critical market gap: businesses were paying massive retainers for vanity impressions instead of real, measurable revenue.',
       footerTag: 'Relationship-Centric Growth'
     },
     {
       id: 3,
       badge: 'CLIENT IMPACT',
-      badgeColor: 'bg-white/15 text-[var(--cyan-accent)]',
-      cardBg: 'bg-[#0A1A4A]', // Deep Navy from logo
+      badgeColor: 'bg-white/15 text-[#E9A52E]',
+      cardBg: 'bg-[#0A1E45]', // Deep Corporate Navy
       textColor: 'text-white',
       title: 'Early Clients & Lasting Alliances',
       content: 'Early clients included healthcare leaders, regional retail flagships, and national startups — 98% of whom continue to scale their digital growth with us today.',
@@ -80,8 +83,8 @@ export default function AboutUs({ onOpenConsultation }) {
     {
       id: 4,
       badge: 'TODAY & TOMORROW',
-      badgeColor: 'bg-[var(--deep-navy)]/20 text-[var(--deep-navy)]',
-      cardBg: 'bg-gradient-to-br from-[#00C8FF] to-[#0B5CFF]', // Cyan to Blue gradient
+      badgeColor: 'bg-[#102D65]/15 text-white',
+      cardBg: 'bg-gradient-to-br from-[#102D65] via-[#1B428C] to-[#F07813]', // Refined Navy to Orange accent
       textColor: 'text-white',
       title: 'A Full-Service Growth Machine',
       content: 'Today, our multidisciplinary squad of engineers, 3D brand designers, and performance marketers builds sub-second flagships and high-ROAS funnels across India.',
@@ -97,20 +100,24 @@ export default function AboutUs({ onOpenConsultation }) {
     setActiveStoryIndex((prev) => Math.max(0, prev - 1));
   };
 
-  // Touch swipe support for mobile devices
+  // Touch swipe support for mobile devices (horizontal swipe only)
   const handleTouchStart = (e) => {
     touchStartXRef.current = e.touches[0].clientX;
+    touchStartYRef.current = e.touches[0].clientY;
     touchEndXRef.current = e.touches[0].clientX;
+    touchEndYRef.current = e.touches[0].clientY;
   };
 
   const handleTouchMove = (e) => {
     touchEndXRef.current = e.touches[0].clientX;
+    touchEndYRef.current = e.touches[0].clientY;
   };
 
   const handleTouchEnd = () => {
-    const diff = touchStartXRef.current - touchEndXRef.current;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
+    const diffX = touchStartXRef.current - touchEndXRef.current;
+    const diffY = touchStartYRef.current - touchEndYRef.current;
+    if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
+      if (diffX > 0) {
         handleNext();
       } else {
         handlePrev();
@@ -150,37 +157,37 @@ export default function AboutUs({ onOpenConsultation }) {
         {/* SECTION HEADER & RECREATED EXECUTIVE OVERVIEW                             */}
         {/* ------------------------------------------------------------------------- */}
         <div className="text-center max-w-4xl mx-auto space-y-5">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-[var(--primary-blue)]/20 text-xs font-semibold text-[#0A1F6B] shadow-xs">
-            <Sparkles className="w-4 h-4 text-[var(--brand-orange)]" />
-            <span className="text-[var(--brand-orange)] uppercase tracking-wider text-[11px] font-bold">About Click On Media</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#102D65]/20 text-xs font-semibold text-[#102D65] shadow-xs">
+            <Sparkles className="w-4 h-4 text-[#F07813]" />
+            <span className="text-[#F07813] uppercase tracking-wider text-[11px] font-bold">About Medion Digital Media</span>
             <span className="text-slate-300">•</span>
-            <span className="text-slate-600 font-medium">Premier IT &amp; Digital Growth Company in Gorakhpur</span>
+            <span className="text-[#64748B] font-medium">Premier IT &amp; Digital Growth Company in Gorakhpur</span>
           </div>
 
-          <RevealHeading tag="h2" delay={100} direction="up" blur={true} className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0A1F6B] tracking-tight leading-[1.15] font-heading">
+          <RevealHeading tag="h2" delay={100} direction="up" blur={true} className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#102D65] tracking-tight leading-[1.15] font-heading">
             Engineering Custom Software &amp; High-Speed Websites —{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5CFF] via-[#00C8FF] to-[#FF7A00]">
-              Built for Measurable Business Growth
+            <span className="text-[#F07813]">
+              Built for Measurable Growth
             </span>
           </RevealHeading>
 
-          <RevealHeading tag="p" delay={200} direction="up" className="text-sm sm:text-base md:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl mx-auto">
-            Click On Media stands as Gorakhpur’s premier software development and full-stack digital marketing agency. We engineer custom cloud software, high-speed billing platforms, school ERPs, and SEO-engineered websites that streamline operations and accelerate qualified revenue. From bespoke cloud architecture to viral social campaigns and Google search domination, we deliver tailor-made technology with zero generic templates and 100% asset ownership.
+          <RevealHeading tag="p" delay={200} direction="up" className="text-sm sm:text-base md:text-lg text-[#17233B] font-normal leading-relaxed max-w-3xl mx-auto">
+            Medion Digital Media Pvt. Ltd. is a website development, custom software, and digital marketing company in Gorakhpur serving local shops, hotels, restaurants, hospitals, clinics, schools, colleges, real estate firms, startups, and distributors across Uttar Pradesh with custom billing software, hotel systems, SEO, Instagram management, and promotional video editing.
           </RevealHeading>
 
           {/* Highlighted Moving Box: Core Service Capability Marquee */}
           <div className="w-full max-w-5xl mx-auto pt-3">
-            <div className="relative rounded-2xl sm:rounded-3xl bg-gradient-to-r from-blue-50/95 via-white to-amber-50/90 p-2 sm:p-2.5 border border-blue-200/90 shadow-[0_8px_30px_rgba(11,92,255,0.08)] ring-1 ring-blue-500/15 overflow-hidden group/moving-box">
+            <div className="relative rounded-2xl sm:rounded-3xl bg-[#F7F8FC] p-2 sm:p-2.5 border border-[#102D65]/15 shadow-[0_8px_30px_rgba(16,45,101,0.08)] ring-1 ring-[#102D65]/10 overflow-hidden group/moving-box">
               
               {/* Subtle Ambient Glow inside Box */}
-              <div className="absolute -top-10 left-1/4 w-48 h-20 bg-[var(--primary-blue)]/10 rounded-full blur-2xl pointer-events-none" />
-              <div className="absolute -bottom-10 right-1/4 w-48 h-20 bg-[var(--brand-orange)]/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-10 left-1/4 w-48 h-20 bg-[#102D65]/8 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -bottom-10 right-1/4 w-48 h-20 bg-[#F07813]/8 rounded-full blur-2xl pointer-events-none" />
 
               <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3">
                 
                 {/* Left Highlight Pill Badge */}
-                <div className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#0A1F6B] via-[#0B5CFF] to-[#0A1F6B] text-white shadow-sm border border-white/20">
-                  <span className="w-2 h-2 rounded-full bg-[var(--brand-orange)] shadow-[0_0_8px_#FF7A00] animate-pulse flex-shrink-0" />
+                <div className="flex-shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#102D65] text-white shadow-sm border border-white/15">
+                  <span className="w-2 h-2 rounded-full bg-[#F07813] shadow-[0_0_8px_#F07813] animate-pulse flex-shrink-0" />
                   <span className="text-[10px] sm:text-[11px] font-heading font-extrabold uppercase tracking-wider whitespace-nowrap">
                     Core Capabilities
                   </span>
@@ -190,8 +197,8 @@ export default function AboutUs({ onOpenConsultation }) {
                 <div className="w-full overflow-hidden relative py-0.5">
                   
                   {/* Left & Right Soft Fade Masks */}
-                  <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
-                  <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
+                  <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-r from-[#F7F8FC] via-[#F7F8FC]/85 to-transparent z-10" />
+                  <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-8 sm:w-16 bg-gradient-to-l from-[#F7F8FC] via-[#F7F8FC]/85 to-transparent z-10" />
 
                   {/* Infinite Moving Loop Track */}
                   <div className="animate-client-marquee flex items-center gap-2.5 sm:gap-3">
@@ -200,15 +207,15 @@ export default function AboutUs({ onOpenConsultation }) {
                       return (
                         <div 
                           key={idx}
-                          className="flex-shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[var(--brand-orange)] text-slate-800 hover:text-[#0A1F6B] shadow-2xs hover:shadow-md transition-all duration-300 hover:scale-105 group/pill cursor-pointer select-none"
+                          className="flex-shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 hover:border-[#F07813] text-[#17233B] hover:text-[#102D65] shadow-2xs hover:shadow-md transition-all duration-300 hover:scale-105 group/pill cursor-pointer select-none"
                         >
-                          <div className="w-5 h-5 rounded-full bg-blue-50 group-hover/pill:bg-orange-50 flex items-center justify-center text-[var(--primary-blue)] group-hover/pill:text-[var(--brand-orange)] transition-colors flex-shrink-0">
+                          <div className="w-5 h-5 rounded-full bg-[#F7F8FC] group-hover/pill:bg-[#F07813]/10 flex items-center justify-center text-[#102D65] group-hover/pill:text-[#F07813] transition-colors flex-shrink-0">
                             <Icon className="w-3 h-3" />
                           </div>
                           <span className="text-xs sm:text-[13px] font-bold font-heading whitespace-nowrap">
                             {pill.label}
                           </span>
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.7)] flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#E9A52E] flex-shrink-0" />
                         </div>
                       );
                     })}
@@ -232,58 +239,58 @@ export default function AboutUs({ onOpenConsultation }) {
               label: 'IT Services Agency',
               sub: 'Top software company in Gorakhpur & Eastern UP',
               icon: Award,
-              accent: 'from-[#0B5CFF]/10 to-[#0B5CFF]/5',
-              border: 'border-[#0B5CFF]/25',
-              textColor: 'text-[#0B5CFF]'
+              accent: 'from-[#102D65]/8 to-[#F7F8FC]',
+              border: 'border-[#102D65]/20',
+              textColor: 'text-[#102D65]'
             },
             {
               metric: '250+',
               label: 'Global & Local Clients',
               sub: 'Businesses scaled across India and overseas',
               icon: Users,
-              accent: 'from-[#FF7A00]/10 to-[#FF7A00]/5',
-              border: 'border-[#FF7A00]/25',
-              textColor: 'text-[#FF7A00]'
+              accent: 'from-[#F07813]/8 to-[#F7F8FC]',
+              border: 'border-[#F07813]/25',
+              textColor: 'text-[#F07813]'
             },
             {
               metric: '9+ Years',
               label: 'Engineering Expertise',
               sub: 'Proven track record in high-load digital systems',
               icon: Zap,
-              accent: 'from-[#0A1A4A]/10 to-[#0A1A4A]/5',
-              border: 'border-[#0A1A4A]/20',
-              textColor: 'text-[#0A1F6B]'
+              accent: 'from-[#102D65]/8 to-[#F7F8FC]',
+              border: 'border-[#102D65]/20',
+              textColor: 'text-[#102D65]'
             },
             {
               metric: '4.9 / 5',
               label: 'Client Satisfaction',
               sub: '98% client retention rate year-over-year',
               icon: Star,
-              accent: 'from-amber-500/10 to-amber-500/5',
-              border: 'border-amber-400/30',
-              textColor: 'text-amber-600'
+              accent: 'from-[#E9A52E]/12 to-[#F7F8FC]',
+              border: 'border-[#E9A52E]/35',
+              textColor: 'text-[#E9A52E]'
             }
           ].map((stat, idx) => {
             const Icon = stat.icon;
             return (
               <div 
                 key={idx}
-                className={`p-5 sm:p-6 rounded-2xl bg-gradient-to-br ${stat.accent} bg-white/90 backdrop-blur-sm border ${stat.border} shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between`}
+                className={`p-5 sm:p-6 rounded-2xl bg-gradient-to-br ${stat.accent} bg-white/95 backdrop-blur-sm border ${stat.border} shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between`}
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className={`p-2.5 rounded-xl bg-white shadow-xs ${stat.textColor}`}>
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Verified</span>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">Verified</span>
                 </div>
                 <div>
                   <div className={`text-2xl sm:text-3xl lg:text-4xl font-black font-heading tracking-tight ${stat.textColor}`}>
                     {stat.metric}
                   </div>
-                  <div className="text-sm font-bold text-[#0A1F6B] mt-1">
+                  <div className="text-sm font-bold text-[#102D65] mt-1">
                     {stat.label}
                   </div>
-                  <p className="text-xs text-slate-500 mt-1 line-clamp-2">
+                  <p className="text-xs text-[#64748B] mt-1 line-clamp-2">
                     {stat.sub}
                   </p>
                 </div>
@@ -297,8 +304,8 @@ export default function AboutUs({ onOpenConsultation }) {
         {/* ------------------------------------------------------------------------- */}
         <div className="space-y-6">
           <div className="text-center max-w-xl mx-auto">
-            <span className="text-xs font-bold uppercase tracking-widest text-[var(--brand-orange)]">Why Choose Click On Media?</span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0A1F6B] font-heading mt-1">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#F07813]">Why Choose Medion Digital Media?</span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#102D65] font-heading mt-1">
               Built on Modern Tech. Delivered with Absolute Integrity.
             </h3>
           </div>
@@ -307,20 +314,20 @@ export default function AboutUs({ onOpenConsultation }) {
             {/* Card 1: 100% Customized Software */}
             <div className="p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#0B5CFF]/10 text-[#0B5CFF] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#0B5CFF] group-hover:text-white transition-all duration-300">
+                <div className="w-12 h-12 rounded-2xl bg-[#102D65]/10 text-[#102D65] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#102D65] group-hover:text-white transition-all duration-300">
                   <Code2 className="w-6 h-6" />
                 </div>
-                <div className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-[11px] font-bold text-[#0B5CFF] uppercase tracking-wider mb-2">
+                <div className="inline-block px-2.5 py-0.5 rounded-full bg-[#F7F8FC] text-[11px] font-bold text-[#102D65] uppercase tracking-wider mb-2 border border-[#102D65]/15">
                   Zero Generic Templates
                 </div>
-                <h4 className="text-xl font-bold text-[#0A1F6B] font-heading mb-2.5">
+                <h4 className="text-xl font-bold text-[#102D65] font-heading mb-2.5">
                   100% Customized Software
                 </h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[#64748B] leading-relaxed">
                   We create tailored software solutions engineered around your exact business logic. No inflexible pre-made templates — from robust retail billing systems to school portals and cloud ERPs, we build modern, scalable architectures with full source code ownership.
                 </p>
               </div>
-              <ul className="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs font-medium text-slate-700">
+              <ul className="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs font-medium text-[#17233B]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>Bespoke Billing &amp; Inventory Systems</span>
@@ -339,20 +346,20 @@ export default function AboutUs({ onOpenConsultation }) {
             {/* Card 2: SEO-Friendly Websites */}
             <div className="p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#FF7A00]/10 text-[var(--brand-orange)] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[var(--brand-orange)] group-hover:text-white transition-all duration-300">
+                <div className="w-12 h-12 rounded-2xl bg-[#F07813]/10 text-[#F07813] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#F07813] group-hover:text-white transition-all duration-300">
                   <Search className="w-6 h-6" />
                 </div>
-                <div className="inline-block px-2.5 py-0.5 rounded-full bg-orange-50 text-[11px] font-bold text-[var(--brand-orange)] uppercase tracking-wider mb-2">
+                <div className="inline-block px-2.5 py-0.5 rounded-full bg-orange-50 text-[11px] font-bold text-[#F07813] uppercase tracking-wider mb-2 border border-[#F07813]/15">
                   Sub-0.6s &amp; Top Rankings
                 </div>
-                <h4 className="text-xl font-bold text-[#0A1F6B] font-heading mb-2.5">
+                <h4 className="text-xl font-bold text-[#102D65] font-heading mb-2.5">
                   SEO-Engineered Fast Websites
                 </h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[#64748B] leading-relaxed">
                   We design and develop lightning-fast websites engineered to dominate Google Search. Clean code, rich schema integration, mobile responsiveness, and high conversion rate optimization (CRO) ensure you attract continuous organic traffic and turn visitors into buyers.
                 </p>
               </div>
-              <ul className="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs font-medium text-slate-700">
+              <ul className="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs font-medium text-[#17233B]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>Google Core Web Vitals 95+ Score</span>
@@ -371,20 +378,20 @@ export default function AboutUs({ onOpenConsultation }) {
             {/* Card 3: Affordable & Transparent */}
             <div className="p-6 sm:p-7 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-[#0A1A4A]/10 text-[#0A1F6B] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#0A1F6B] group-hover:text-white transition-all duration-300">
+                <div className="w-12 h-12 rounded-2xl bg-[#102D65]/10 text-[#102D65] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-[#102D65] group-hover:text-white transition-all duration-300">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
-                <div className="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-[11px] font-bold text-[#0A1F6B] uppercase tracking-wider mb-2">
+                <div className="inline-block px-2.5 py-0.5 rounded-full bg-[#F7F8FC] text-[11px] font-bold text-[#102D65] uppercase tracking-wider mb-2 border border-[#102D65]/15">
                   Maximum ROI for Any Budget
                 </div>
-                <h4 className="text-xl font-bold text-[#0A1F6B] font-heading mb-2.5">
+                <h4 className="text-xl font-bold text-[#102D65] font-heading mb-2.5">
                   Affordable &amp; Milestone-Based
                 </h4>
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="text-sm text-[#64748B] leading-relaxed">
                   Get enterprise-grade technology and growth marketing without bloated agency fees. We offer transparent, milestone-based pricing designed to deliver measurable ROI, so growing businesses in Gorakhpur and beyond can scale affordably without compromise.
                 </p>
               </div>
-              <ul className="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs font-medium text-slate-700">
+              <ul className="mt-5 pt-4 border-t border-slate-100 space-y-2 text-xs font-medium text-[#17233B]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
                   <span>100% Transparent Milestone Deliverables</span>
@@ -415,7 +422,8 @@ export default function AboutUs({ onOpenConsultation }) {
             {/* Background Photographic Scene: Team outdoor terrace collaboration (like reference) */}
             <img 
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=75" 
-              alt="Click On Media Team Collaboration in Gorakhpur, UP"
+              alt="Medion Digital Media Pvt. Ltd. Team Collaboration in Gorakhpur, UP"
+              onError={(e) => applyImageFallback(e, '/services/service-digital-marketing.jpg')}
               className="absolute inset-0 w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 transition-transform duration-700 pointer-events-none"
               loading="lazy"
               decoding="async"
@@ -428,9 +436,9 @@ export default function AboutUs({ onOpenConsultation }) {
 
             {/* Top Pill: Brand Identifier */}
             <div className="absolute top-6 left-6 z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[11px] font-heading font-bold text-white shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-[var(--brand-orange)] animate-ping" />
-                <span>CLICK ON MEDIA</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#102D65]/85 backdrop-blur-md border border-white/20 text-[11px] font-heading font-bold text-white shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-[#F07813] animate-ping" />
+                <span>MEDION DIGITAL MEDIA</span>
               </div>
             </div>
 
@@ -525,9 +533,12 @@ export default function AboutUs({ onOpenConsultation }) {
                           <div className="w-12 h-12 rounded-xl overflow-hidden border border-white/30 shadow-sm mb-2">
                             <img 
                               src={card.imageUrl} 
-                              alt="Click On Media Founder" 
+                              alt="Medion Digital Media Pvt. Ltd. Leadership in Gorakhpur" 
                               className="w-full h-full object-cover filter contrast-105"
                               loading="lazy"
+                              decoding="async"
+                              width="48"
+                              height="48"
                             />
                           </div>
                         )}

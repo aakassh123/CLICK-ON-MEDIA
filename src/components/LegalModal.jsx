@@ -33,7 +33,7 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
             </div>
             <div>
               <span className="text-[10px] font-heading font-bold uppercase tracking-widest text-[var(--brand-orange)]">
-                Click On Media Legal &amp; Governance
+                Medion Digital Media Legal &amp; Governance
               </span>
               <h3 id="legal-modal-title" className="text-xl font-heading font-extrabold text-white">
                 {activeTab === 'privacy' ? 'Privacy Policy & NDA Standards' : 'Terms of Service & Client Rights'}
@@ -54,17 +54,17 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
           {activeTab === 'privacy' ? (
             <>
               <div>
-                <h4 className="font-heading font-bold text-[#0A1F6B] text-base mb-2 flex items-center gap-2">
+                <h4 className="font-heading font-bold text-[#102D65] text-base mb-2 flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-600" />
                   1. Zero Data Sharing &amp; Strict Confidentiality
                 </h4>
                 <p className="text-slate-600 text-xs sm:text-sm">
-                  Click On Media adheres to strict non-disclosure principles. We do not sell, rent, or trade client commercial data, customer records, database credentials, or marketing assets under any circumstances. All communication and project assets are covered by mutual non-disclosure standard protocols.
+                  Medion Digital Media Pvt. Ltd. adheres to strict non-disclosure principles. We do not sell, rent, or trade client commercial data, customer records, database credentials, or marketing assets under any circumstances. All communication and project assets are covered by mutual non-disclosure standard protocols.
                 </p>
               </div>
 
               <div>
-                <h4 className="font-heading font-bold text-[#0A1F6B] text-base mb-2 flex items-center gap-2">
+                <h4 className="font-heading font-bold text-[#102D65] text-base mb-2 flex items-center gap-2">
                   <Lock className="w-4 h-4 text-[var(--primary-blue)]" />
                   2. Information We Collect &amp; Usage
                 </h4>
@@ -74,25 +74,25 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
               </div>
 
               <div>
-                <h4 className="font-heading font-bold text-[#0A1F6B] text-base mb-2 flex items-center gap-2">
+                <h4 className="font-heading font-bold text-[#102D65] text-base mb-2 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[var(--brand-orange)]" />
                   3. Direct Client Asset Ownership
                 </h4>
                 <p className="text-slate-600 text-xs sm:text-sm">
-                  Unlike conventional agencies that lock credentials into proprietary accounts, Click On Media creates all Google Ads, Meta Business Manager accounts, GitHub code repositories, and Cloud Storage under the client's direct legal ownership. You hold administrator authority over your assets at all times.
+                  Unlike conventional agencies that lock credentials into proprietary accounts, Medion Digital Media creates all Google Ads, Meta Business Manager accounts, GitHub code repositories, and Cloud Storage under the client's direct legal ownership. You hold administrator authority over your assets at all times.
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1 text-slate-600">
-                <span className="font-bold text-[#0A1F6B] block">Grievance &amp; Privacy Officer Contact:</span>
-                <p>Click On Media • Mohaddipur, Gorakhpur, Uttar Pradesh 273008, India</p>
+              <div className="p-4 rounded-2xl bg-[#F7F8FC] border border-slate-200 text-xs space-y-1 text-slate-600">
+                <span className="font-bold text-[#102D65] block">Grievance &amp; Privacy Officer Contact:</span>
+                <p>Medion Digital Media Pvt. Ltd. • Mohaddipur, Gorakhpur, Uttar Pradesh 273008, India</p>
                 <p>Email: <a href="mailto:info@clickonmedia.in" className="text-[var(--primary-blue)] font-semibold">info@clickonmedia.in</a> • Phone: +91 83035 34063</p>
               </div>
             </>
           ) : (
             <>
               <div>
-                <h4 className="font-heading font-bold text-[#0A1F6B] text-base mb-2 flex items-center gap-2">
+                <h4 className="font-heading font-bold text-[#102D65] text-base mb-2 flex items-center gap-2">
                   <FileText className="w-4 h-4 text-emerald-600" />
                   1. Scope of Services &amp; Transparent Milestones
                 </h4>
@@ -102,7 +102,7 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
               </div>
 
               <div>
-                <h4 className="font-heading font-bold text-[#0A1F6B] text-base mb-2 flex items-center gap-2">
+                <h4 className="font-heading font-bold text-[#102D65] text-base mb-2 flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[var(--primary-blue)]" />
                   2. 100% Intellectual Property (IP) Ownership
                 </h4>
@@ -112,7 +112,7 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
               </div>
 
               <div>
-                <h4 className="font-heading font-bold text-[#0A1F6B] text-base mb-2 flex items-center gap-2">
+                <h4 className="font-heading font-bold text-[#102D65] text-base mb-2 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[var(--brand-orange)]" />
                   3. Service Level Agreements &amp; Post-Launch Hypercare
                 </h4>
@@ -121,8 +121,8 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-1 text-slate-600">
-                <span className="font-bold text-[#0A1F6B] block">Jurisdiction &amp; Commercial Office:</span>
+              <div className="p-4 rounded-2xl bg-[#F7F8FC] border border-slate-200 text-xs space-y-1 text-slate-600">
+                <span className="font-bold text-[#102D65] block">Jurisdiction &amp; Commercial Office:</span>
                 <p>Governed in accordance with the laws of India. Legal jurisdiction: Gorakhpur, Uttar Pradesh.</p>
                 <p>Email: <a href="mailto:info@clickonmedia.in" className="text-[var(--primary-blue)] font-semibold">info@clickonmedia.in</a> • Phone: +91 83035 34063</p>
               </div>

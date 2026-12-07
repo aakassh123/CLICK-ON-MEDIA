@@ -1,5 +1,5 @@
 // ============================================================================
-// CLICK ON MEDIA — COMPREHENSIVE PORTFOLIO & CASE STUDIES DATA
+// MEDION DIGITAL MEDIA PVT. LTD. — COMPREHENSIVE PORTFOLIO & CASE STUDIES DATA
 // Across 5 Flagship Agency Verticals:
 // 1. Website Development
 // 2. Video Editing & Reels
@@ -46,7 +46,7 @@ export const PROJECTS_DATA = {
       { label: 'Commission Saved', value: '₹16.5L+', desc: 'Retained annual net revenue' }
     ],
     challenge: 'Shree Krishna Inn was paying up to 22% in heavy commissions to third-party travel aggregators (OTAs) for every room reservation. Their legacy web presence was slow, non-responsive on budget Android phones, and completely invisible on Google Local Search for travelers arriving in Gorakhpur and Ramgarh Tal.',
-    strategy: 'Click On Media engineered a high-performance direct reservation engine with instant UPI/card payment verification and automated WhatsApp booking confirmations. Simultaneously, we executed a dominant local SEO sprint targeting 45+ high-intent commercial travel keywords in Gorakhpur.',
+    strategy: 'Medion Digital Media engineered a high-performance direct reservation engine with instant UPI/card payment verification and automated WhatsApp booking confirmations. Simultaneously, we executed a dominant local SEO sprint targeting 45+ high-intent commercial travel keywords in Gorakhpur.',
     deliverables: [
       'Custom React & Next.js reservation engine with 0% OTA commission leakage',
       'Google Business Profile overhaul & local map pack domination (#1 in 90 days)',
@@ -84,7 +84,7 @@ export const PROJECTS_DATA = {
       { label: 'Google Rating', value: '4.8 ★', desc: 'Over 1,200+ verified customer reviews' }
     ],
     challenge: 'Despite being Gorakhpur’s most renowned 20-year culinary destination for authentic clay-pot Handi Meat, Adalat Restaurant faced severe phone call bottlenecks during peak dinner rushes, unorganized table queues on weekends, and high commission costs on third-party food delivery aggregators.',
-    strategy: 'Click On Media architected a high-speed, mobile-optimized digital presence showcasing Adalat’s wood-fire Handi heritage with professional culinary photography. We integrated a frictionless 1-tap WhatsApp ordering channel, dynamic digital food menu with pricing, and local SEO domination for non-veg dining queries across Gorakhpur and NH-28.',
+    strategy: 'Medion Digital Media architected a high-speed, mobile-optimized digital presence showcasing Adalat’s wood-fire Handi heritage with professional culinary photography. We integrated a frictionless 1-tap WhatsApp ordering channel, dynamic digital food menu with pricing, and local SEO domination for non-veg dining queries across Gorakhpur and NH-28.',
     deliverables: [
       'Interactive visual menu highlighting Gorakhpur Special Handi Meat & Biryani with live pricing',
       'Zero-friction table reservation system with automated WhatsApp booking alerts',
@@ -130,44 +130,9 @@ export const PROJECTS_DATA = {
     technologies: ['React', 'Next.js', 'Tailwind CSS', 'Calendly API', 'Cloudflare SSL']
   },
 
-  'krishna-inn': {
-    id: 'krishna-inn',
-    number: '04',
-    categoryKey: 'websites',
-    category: 'Website Development',
-    categoryLabel: 'Resort, Banquet & Booking Platform',
-    title: 'Krishna Inn Suites & Banquets',
-    client: 'Krishna Hospitality Group',
-    year: '2024',
-    duration: '10 Weeks Sprint',
-    liveUrl: 'https://krishnainn.in',
-    image: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Luxury resort website featuring 360 virtual tours and high-converting wedding inquiry funnels.',
-    description: 'Engineered a high-converting luxury resort booking platform with interactive wedding banquet cost calculators and hyper-local ad funnels for Krishna Inn, driving profitable banquet inquiries.',
-    tags: ['Banquet Calculator', 'Virtual Tour', 'Mobile-First', 'High ROAS'],
-    metrics: '45,000+ Visitors/mo',
-    results: '3.8x Return on Ad Spend, 45,000+ Monthly Visitors',
-    accentColor: 'from-orange-500 to-red-500',
-    stats: [
-      { label: 'ROAS Delivered', value: '3.8x', desc: 'Continuous Meta & Google ad campaigns' },
-      { label: 'Banquet Inquiries', value: '180+/mo', desc: 'High-value wedding bookings' },
-      { label: 'Monthly Visitors', value: '45,000+', desc: 'Organic & paid targeted traffic' },
-      { label: 'Inquiry Conversion', value: '14.8%', desc: 'Industry benchmark is 3.5%' }
-    ],
-    challenge: 'Krishna Inn operated a magnificent resort property with luxury banquet halls, but struggled to fill non-peak wedding season dates and weekday corporate suites.',
-    strategy: 'Deployed full-funnel digital marketing campaigns combining 4K video storytelling of banquet setups, interactive wedding cost calculators, and targeted geo-fencing ads.',
-    deliverables: [
-      'High-converting mobile-first resort website with suite tour previews',
-      'Interactive wedding & banquet hall budget calculator collecting verified leads',
-      'Multi-stage Meta & Google Ads campaigns delivering consistent 3.8x ROAS',
-      'CRM lead routing with instant salesperson call alerts within 60 seconds'
-    ],
-    technologies: ['React', 'Tailwind CSS', 'Meta Ads Manager', 'Google Ads', 'HubSpot CRM']
-  },
-
   'agastya-yoga': {
     id: 'agastya-yoga',
-    number: '05',
+    number: '04',
     categoryKey: 'websites',
     category: 'Website Development',
     categoryLabel: 'Yoga Teacher Training & Retreat Booking',
@@ -191,7 +156,7 @@ export const PROJECTS_DATA = {
       { label: 'Organic Search Rank', value: 'Top 3', desc: 'Ranked for Best Yoga TTC in Goa' }
     ],
     challenge: 'Agastya Yoga Village attracted students worldwide through word-of-mouth and third-party wellness directories, but lost 18-25% in high portal listing fees. Their digital presence needed an international-grade booking engine, transparent syllabus explorer, and seamless mobile experience to convert global yoga practitioners into enrolled students.',
-    strategy: 'Click On Media engineered a high-converting, serene visual portal capturing the natural beachside ashram ambiance of Querim, Goa. We built detailed daily schedules, Yoga Alliance certification breakdowns, multi-currency payment options (Stripe/Razorpay/UPI), automated WhatsApp student consultation, and an international SEO strategy targeting European and American yoga aspirants.',
+    strategy: 'Medion Digital Media engineered a high-converting, serene visual portal capturing the natural beachside ashram ambiance of Querim, Goa. We built detailed daily schedules, Yoga Alliance certification breakdowns, multi-currency payment options (Stripe/Razorpay/UPI), automated WhatsApp student consultation, and an international SEO strategy targeting European and American yoga aspirants.',
     deliverables: [
       'Comprehensive 200-Hour & 300-Hour TTC syllabus explorer with daily retreat schedules',
       'International direct student registration engine with secure payment gateways',
@@ -205,7 +170,7 @@ export const PROJECTS_DATA = {
 
   'new-spaces-interior': {
     id: 'new-spaces-interior',
-    number: '06',
+    number: '05',
     categoryKey: 'websites',
     category: 'Website Development',
     categoryLabel: 'Luxury Residential & Office Interiors',
@@ -228,7 +193,7 @@ export const PROJECTS_DATA = {
       { label: 'Consultation Bookings', value: '80+/mo', desc: 'Direct WhatsApp and web intake' }
     ],
     challenge: 'New Spaces Interior had executed dozens of prestigious home and corporate interior projects across Nagpur, but their previous web presence lacked modern visual elegance and was buried on page 3 of Google search, allowing generic contractors to capture local leads.',
-    strategy: 'Click On Media engineered an ultra-fast, visually stunning portfolio showcasing high-resolution project transformations, categorizing residential, commercial, modular kitchen, and custom furniture works. We integrated a frictionless 1-tap WhatsApp consultation funnel and executed an aggressive local SEO campaign for interior design keywords in Nagpur.',
+    strategy: 'Medion Digital Media engineered an ultra-fast, visually stunning portfolio showcasing high-resolution project transformations, categorizing residential, commercial, modular kitchen, and custom furniture works. We integrated a frictionless 1-tap WhatsApp consultation funnel and executed an aggressive local SEO campaign for interior design keywords in Nagpur.',
     deliverables: [
       'Interactive visual portfolio showcase for luxury living rooms, bedrooms, and modular kitchens',
       'Turnkey commercial office space design catalogue with client testimonials',
@@ -241,7 +206,7 @@ export const PROJECTS_DATA = {
 
   'new-decor-window-film': {
     id: 'new-decor-window-film',
-    number: '07',
+    number: '06',
     categoryKey: 'websites',
     category: 'Website Development',
     categoryLabel: 'Sun Control & Architectural Glass Films',
@@ -264,7 +229,7 @@ export const PROJECTS_DATA = {
       { label: 'Inquiry Response Time', value: '< 60 Sec', desc: 'Automated WhatsApp lead routing' }
     ],
     challenge: 'New Decor had exceptional hands-on expertise in installing premium sun control, frosted, and UV protection films across Pune and PCMC, but relied heavily on word-of-mouth. Corporate clients and high-rise apartment owners in Hinjewadi and Pimpri were searching on Google and choosing competitors with modern web presences.',
-    strategy: 'Click On Media engineered an ultra-fast, mobile-first lead capture platform highlighting heat rejection specs, 99% UV blocking metrics, and frosted glass privacy solutions. We integrated a frictionless 1-tap "Book Free Site Measurement" WhatsApp funnel and launched an aggressive local SEO campaign targeting Pimpri-Chinchwad and West Pune.',
+    strategy: 'Medion Digital Media engineered an ultra-fast, mobile-first lead capture platform highlighting heat rejection specs, 99% UV blocking metrics, and frosted glass privacy solutions. We integrated a frictionless 1-tap "Book Free Site Measurement" WhatsApp funnel and launched an aggressive local SEO campaign targeting Pimpri-Chinchwad and West Pune.',
     deliverables: [
       'Interactive window film catalog (Sun Control, Frosted Privacy, Blackout, Safety & Decorative Films)',
       'Free site visit & measurement request funnel with instant WhatsApp dispatch',
@@ -280,7 +245,7 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   'viral-food-reels': {
     id: 'viral-food-reels',
-    number: '05',
+    number: '07',
     categoryKey: 'video-editing',
     category: 'Video Editing & Reels',
     categoryLabel: 'Viral 9:16 Restaurant Reels Series',
@@ -315,7 +280,7 @@ export const PROJECTS_DATA = {
 
   'cinematic-commercial': {
     id: 'cinematic-commercial',
-    number: '06',
+    number: '08',
     categoryKey: 'video-editing',
     category: 'Video Editing & Reels',
     categoryLabel: 'Cinematic Brand Film & 4K Commercial',
@@ -350,7 +315,7 @@ export const PROJECTS_DATA = {
 
   'flash-sale-promo': {
     id: 'flash-sale-promo',
-    number: '07',
+    number: '09',
     categoryKey: 'video-editing',
     category: 'Video Editing & Reels',
     categoryLabel: 'Motion Graphics & E-Commerce Video Ad',
@@ -359,7 +324,7 @@ export const PROJECTS_DATA = {
     year: '2024',
     duration: '2 Weeks Sprint',
     liveUrl: 'https://urbanfit.in',
-    image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=85',
+    image: '/services/service-short-reels.jpg',
     summary: 'High-energy video ad combining 3D product renders, kinetic typography, and direct-response CTAs.',
     description: 'Created an adrenaline-pumping 20-second paid performance video ad featuring 3D sneaker and apparel rotations, fast beat-synced typography, and countdown timer motion graphics.',
     tags: ['Motion Graphics', 'Paid Ad Creative', 'Fast Pacing', '3D Motion'],
@@ -384,7 +349,7 @@ export const PROJECTS_DATA = {
 
   'corporate-podcast': {
     id: 'corporate-podcast',
-    number: '08',
+    number: '10',
     categoryKey: 'video-editing',
     category: 'Video Editing & Reels',
     categoryLabel: 'Multi-Cam YouTube Podcast Production',
@@ -421,7 +386,7 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   'shivoy-distributors': {
     id: 'shivoy-distributors',
-    number: '09',
+    number: '11',
     categoryKey: 'software',
     category: 'Software Development',
     categoryLabel: 'B2B Enterprise Distribution & ERP Portal',
@@ -444,7 +409,7 @@ export const PROJECTS_DATA = {
       { label: 'Order Processing', value: 'Same-Day', desc: 'Automated ERP dispatch routing' }
     ],
     challenge: 'Shivoy Distributors managed over 3,000 SKUs across hundreds of retail dealers. Orders were collected manually via chaotic phone calls and paper notes, causing shipping errors and slow inventory dispatch.',
-    strategy: 'Click On Media built a private B2B dealer ordering portal with real-time stock levels, volume tiered discounts, and an automated invoice generator linked directly to their dispatch warehouse.',
+    strategy: 'Medion Digital Media built a private B2B dealer ordering portal with real-time stock levels, volume tiered discounts, and an automated invoice generator linked directly to their dispatch warehouse.',
     deliverables: [
       'Enterprise digital catalog featuring 3,000+ searchable SKUs with live stock status',
       'Role-based dealer login with customized tiered pricing and bulk discounts',
@@ -457,7 +422,7 @@ export const PROJECTS_DATA = {
 
   'era-of-education': {
     id: 'era-of-education',
-    number: '10',
+    number: '12',
     categoryKey: 'software',
     category: 'Software Development',
     categoryLabel: 'EdTech Portal & Admissions Engine',
@@ -492,7 +457,7 @@ export const PROJECTS_DATA = {
 
   'medix-hospital-pms': {
     id: 'medix-hospital-pms',
-    number: '11',
+    number: '13',
     categoryKey: 'software',
     category: 'Software Development',
     categoryLabel: 'Hospital Management & Patient EHR System',
@@ -526,7 +491,7 @@ export const PROJECTS_DATA = {
 
   'smart-inventory-pos': {
     id: 'smart-inventory-pos',
-    number: '12',
+    number: '14',
     categoryKey: 'software',
     category: 'Software Development',
     categoryLabel: 'Retail Cloud POS & Barcode Scanner Engine',
@@ -563,7 +528,7 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   'heritage-brand-identity': {
     id: 'heritage-brand-identity',
-    number: '13',
+    number: '15',
     categoryKey: 'graphic-design',
     category: 'Graphic Design',
     categoryLabel: '3D/2D Logo Design & Brand Identity Guidelines',
@@ -597,7 +562,7 @@ export const PROJECTS_DATA = {
 
   'festival-social-posters': {
     id: 'festival-social-posters',
-    number: '14',
+    number: '16',
     categoryKey: 'graphic-design',
     category: 'Graphic Design',
     categoryLabel: 'Festival Campaigns & Promotional Poster Suite',
@@ -631,7 +596,7 @@ export const PROJECTS_DATA = {
 
   'real-estate-billboards': {
     id: 'real-estate-billboards',
-    number: '15',
+    number: '17',
     categoryKey: 'graphic-design',
     category: 'Graphic Design',
     categoryLabel: 'Large Format Print, Hoardings & Brochure Design',
@@ -665,7 +630,7 @@ export const PROJECTS_DATA = {
 
   'instagram-brand-kit': {
     id: 'instagram-brand-kit',
-    number: '16',
+    number: '18',
     categoryKey: 'graphic-design',
     category: 'Graphic Design',
     categoryLabel: 'Social Media Kit & Aesthetic Carousels',
@@ -702,7 +667,7 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   'banquet-meta-ads': {
     id: 'banquet-meta-ads',
-    number: '17',
+    number: '19',
     categoryKey: 'social-media',
     category: 'Social Media Marketing',
     categoryLabel: 'High-ROAS Meta Wedding Ads Campaign',
@@ -736,7 +701,7 @@ export const PROJECTS_DATA = {
 
   'fashion-boutique-growth': {
     id: 'fashion-boutique-growth',
-    number: '18',
+    number: '20',
     categoryKey: 'social-media',
     category: 'Social Media Marketing',
     categoryLabel: 'Instagram Brand Growth & Viral Reach Blitz',
@@ -770,7 +735,7 @@ export const PROJECTS_DATA = {
 
   'local-seo-gmb-domination': {
     id: 'local-seo-gmb-domination',
-    number: '19',
+    number: '21',
     categoryKey: 'social-media',
     category: 'Social Media Marketing',
     categoryLabel: 'Google My Business Domination & Local Buzz',
@@ -804,7 +769,7 @@ export const PROJECTS_DATA = {
 
   'barkat-welfare': {
     id: 'barkat-welfare',
-    number: '20',
+    number: '22',
     categoryKey: 'social-media',
     category: 'Social Media Marketing',
     categoryLabel: 'NGO & Humanitarian Storytelling Funnel',

@@ -69,20 +69,20 @@ export default function Process({ onOpenQuote }) {
         
         {/* Header (Open & Grand Style without Box) */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[var(--primary-blue)]/20 text-xs font-semibold text-[#0A1F6B] shadow-xs">
-            <Zap className="w-3.5 h-3.5 fill-[var(--brand-orange)] text-[var(--brand-orange)]" />
-            <span className="text-[var(--brand-orange)] uppercase tracking-wider text-[11px] font-bold">How We Work</span>
-            <span className="text-slate-500">• The 5-Step Formula</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#102D65]/20 text-xs font-semibold text-[#102D65] shadow-xs">
+            <Zap className="w-3.5 h-3.5 fill-[#F07813] text-[#F07813]" />
+            <span className="text-[#F07813] uppercase tracking-wider text-[11px] font-bold">How We Work</span>
+            <span className="text-[#64748B]">• The 5-Step Formula</span>
           </div>
 
-          <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A1F6B] tracking-tight leading-tight font-heading">
+          <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#102D65] tracking-tight leading-tight font-heading">
             A Clear, Results-Driven Path to{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5CFF] via-[#00C8FF] to-[#FF7A00]">
+            <span className="text-[#F07813]">
               Growth
             </span>
           </RevealHeading>
 
-          <RevealHeading tag="p" delay={220} direction="up" className="text-sm sm:text-base text-[#071133] font-bold leading-relaxed max-w-2xl mx-auto drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+          <RevealHeading tag="p" delay={220} direction="up" className="text-sm sm:text-base text-[#17233B] font-semibold leading-relaxed max-w-2xl mx-auto">
             From initial discovery to launch and compounding marketing scale, our structured five-stage methodology guarantees on-time delivery, crystal-clear communication, and measurable ROI.
           </RevealHeading>
         </div>
@@ -133,7 +133,7 @@ export default function Process({ onOpenQuote }) {
                     <span className="text-[var(--brand-orange)] font-bold font-mono">
                       Phase {step.number}
                     </span>
-                    <span className="text-slate-400 font-medium font-heading">Click On Media</span>
+                    <span className="text-[#64748B] font-medium font-heading">Medion Digital Media</span>
                   </div>
                 </div>
               );

@@ -1,5 +1,5 @@
 // ============================================================================
-// CLICK ON MEDIA — COMPLETE SERVICES & SERVICE TYPES CATALOG DATA
+// MEDION DIGITAL MEDIA PVT. LTD. — COMPLETE SERVICES & SERVICE TYPES CATALOG DATA
 // Clean, professional, non-technical, and rich in relevant visual assets
 // ============================================================================
 
@@ -12,7 +12,7 @@ export const SERVICES_CATALOG = {
     badge: 'Fast & High-Converting',
     tagline: 'Modern, fast-loading websites built to convert visitors into paying clients.',
     summary: 'From corporate business sites to e-commerce stores and hotel booking engines, we design mobile-first websites tailored to your specific commercial goals in Gorakhpur and UP.',
-    fallbackImage: './services/service-web-dev.jpg',
+    fallbackImage: '/services/service-web-dev.jpg',
     categories: [
       {
         id: 'business-website',
@@ -55,7 +55,7 @@ export const SERVICES_CATALOG = {
         title: 'E-Commerce Online Store',
         badge: 'High Revenue',
         tagline: 'Sell products online & collect payments 24/7',
-        image: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/service-web-dev.jpg',
         explanation: 'Your complete digital storefront with an interactive product catalog, shopping cart, UPI/credit card payment gateway, and automated order confirmation messages sent directly to customer WhatsApp.',
         idealFor: 'Retailers, Fashion brands, Electronics, Wholesalers & Direct Consumer Sellers.',
         timeline: '10 to 14 Days',
@@ -241,7 +241,7 @@ export const SERVICES_CATALOG = {
     badge: 'Scalable & Secure',
     tagline: 'Custom Android, iOS and cloud software tailored to your workflow.',
     summary: 'Replace manual paper registers, excel sheets, and third-party software fees with custom digital applications built specifically for your business operations in Gorakhpur and India.',
-    fallbackImage: './services/service-software-dev.jpg',
+    fallbackImage: '/services/service-software-dev.jpg',
     categories: [
       {
         id: 'android-app',
@@ -398,7 +398,7 @@ export const SERVICES_CATALOG = {
     badge: 'Rank #1 on Google',
     tagline: 'Dominate Google rankings and drive consistent inbound customer inquiries.',
     summary: 'We connect ambitious businesses with active buyers on Google through technical SEO audits, Google Map pack optimization, and high-ROI multi-channel campaigns.',
-    fallbackImage: './services/service-digital-marketing.jpg',
+    fallbackImage: '/services/service-digital-marketing.jpg',
     categories: [
       {
         id: 'local-seo-gmb',
@@ -519,7 +519,7 @@ export const SERVICES_CATALOG = {
     badge: 'Organic & Viral',
     tagline: 'Turn casual social scrollers into active, paying brand advocates.',
     summary: 'Daily content curation, viral hooks, aesthetic visual feeds, and engaged community management across Instagram, Facebook, and LinkedIn.',
-    fallbackImage: './services/service-social-media.jpg',
+    fallbackImage: '/services/service-social-media.jpg',
     categories: [
       {
         id: 'instagram-branding',
@@ -640,7 +640,7 @@ export const SERVICES_CATALOG = {
     badge: 'Immediate Buyer Leads',
     tagline: 'Capture hot customer demand right when buyers search on Google.',
     summary: 'Laser-targeted Google Search, Performance Max, and Call-Only ad campaigns engineered for immediate lead generation with zero wasted ad spend.',
-    fallbackImage: './services/service-google-ads.jpg',
+    fallbackImage: '/services/service-google-ads.jpg',
     categories: [
       {
         id: 'google-search-ads',
@@ -761,7 +761,7 @@ export const SERVICES_CATALOG = {
     badge: 'Direct WhatsApp Leads',
     tagline: 'Direct-response Facebook & Instagram ads linked straight to WhatsApp.',
     summary: 'Turn social media attention into verified customer inquiries by sending interested buyers straight into your WhatsApp with pre-filled questions.',
-    fallbackImage: './services/service-social-ads.jpg',
+    fallbackImage: '/services/service-social-ads.jpg',
     categories: [
       {
         id: 'whatsapp-click-ads',
@@ -882,7 +882,7 @@ export const SERVICES_CATALOG = {
     badge: 'Trademark-Ready',
     tagline: 'Iconic 3D and 2D logo systems and complete brand guidelines.',
     summary: 'Establish instant trust and command premium authority with bespoke logos, typography tokens, corporate stationery, and visual brand assets.',
-    fallbackImage: './services/service-graphics-logo.jpg',
+    fallbackImage: '/services/service-graphics-logo.jpg',
     categories: [
       {
         id: '3d-2d-logo',
@@ -961,7 +961,7 @@ export const SERVICES_CATALOG = {
         title: 'Marketing Graphics & Social Media Kits',
         badge: 'Ready to Post',
         tagline: 'Ready-to-post graphics tailored to your branding',
-        image: 'https://images.unsplash.com/photo-1572044160711-b926dd29a3da?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/service-posters.jpg',
         explanation: 'Custom designed social media post templates, festival creatives, WhatsApp promo cards, and flyer graphics that match your logo colors and tone of voice perfectly.',
         idealFor: 'Active Instagram/Facebook businesses, Holiday promotions & Product launches.',
         timeline: '48 Hours',
@@ -1003,7 +1003,7 @@ export const SERVICES_CATALOG = {
     badge: 'Eye-Catching Visuals',
     tagline: 'High-impact festival banners, promotional flyers, and outdoor hoardings.',
     summary: 'Capture consumer attention on the streets and online with vibrant posters engineered with bold typography, sharp contrast, and clear calls-to-action.',
-    fallbackImage: './services/service-posters.jpg',
+    fallbackImage: '/services/service-posters.jpg',
     categories: [
       {
         id: 'festival-social-posters',
@@ -1046,7 +1046,7 @@ export const SERVICES_CATALOG = {
         title: 'Outdoor Hoardings & Billboard Banners',
         badge: 'Massive Reach',
         tagline: 'High-impact visibility across Gorakhpur roads',
-        image: 'https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/service-graphics-logo.jpg',
         explanation: 'Massive, bold hoarding and flex banner designs engineered with high contrast so drivers and pedestrians can read your key message and phone number in 2 seconds.',
         idealFor: 'Real estate projects, Coaching institutes, Hospital openings, Retail showroom launches.',
         timeline: '48 Hours',
@@ -1124,7 +1124,7 @@ export const SERVICES_CATALOG = {
     badge: 'Thumb-Stopping Reach',
     tagline: 'High-retention vertical 9:16 reels shot and edited for viral traction.',
     summary: 'Cinematic 9:16 Instagram Reels and YouTube Shorts crafted with professional 4K camera gear, trending audio, and dynamic subtitle pacing.',
-    fallbackImage: './services/service-short-reels.jpg',
+    fallbackImage: '/services/service-short-reels.jpg',
     categories: [
       {
         id: 'trending-reels',
@@ -1245,7 +1245,7 @@ export const SERVICES_CATALOG = {
     badge: 'High Watch Time',
     tagline: '4K long-form video editing, retention pacing, and high-CTR thumbnails.',
     summary: 'Turn raw camera footage into engaging, highly-watched YouTube videos complete with custom 3D thumbnails, sound design, and SEO titles.',
-    fallbackImage: './services/service-youtube-videos.jpg',
+    fallbackImage: '/services/service-youtube-videos.jpg',
     categories: [
       {
         id: 'full-length-editing',
@@ -1366,7 +1366,7 @@ export const SERVICES_CATALOG = {
     badge: '98% Open Rate',
     tagline: 'Deliver official bulk broadcasts, promotions, and automated bot workflows directly to customer phones.',
     summary: 'Reach tens of thousands of verified customers across Gorakhpur and India with official WhatsApp Business API broadcasts, rich media catalogs, interactive quick-reply buttons, and automated sales chatbots.',
-    fallbackImage: './services/service-whatsapp-bulk.jpg',
+    fallbackImage: '/services/service-whatsapp-bulk.jpg',
     categories: [
       {
         id: 'official-api-broadcast',
@@ -1409,7 +1409,7 @@ export const SERVICES_CATALOG = {
         title: 'Rich Media & Product Catalog Campaigns',
         badge: 'High Conversion',
         tagline: 'Showcase menus, product photos & brochures directly on chat',
-        image: 'https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/service-whatsapp-bulk.jpg',
         explanation: 'Send visual product cards, restaurant menus, property brochures, and festival rate cards directly inside WhatsApp chat with clickable "Buy Now" or "Order via WhatsApp" links.',
         idealFor: 'Restaurants, Real estate developers, Boutiques, Jewellery brands, Furniture showrooms.',
         timeline: '1 to 2 Days',
@@ -1523,7 +1523,7 @@ export const SERVICES_CATALOG = {
     badge: 'Zero Lost Leads',
     tagline: 'Track every inquiry, automate follow-ups, and accelerate deal closures.',
     summary: 'We deploy and customize modern, intuitive CRM platforms that pull leads from WhatsApp, website forms, Google Ads, and calls into a single pipeline with automated alerts and salesperson tracking.',
-    fallbackImage: './services/service-crm.jpg',
+    fallbackImage: '/services/service-crm.jpg',
     categories: [
       {
         id: 'lead-pipeline-management',
@@ -1680,7 +1680,7 @@ export const SERVICES_CATALOG = {
     badge: 'Revenue Scaling',
     tagline: 'Maximize digital asset earnings through YouTube AdSense, Meta bonuses, and sponsorship funnels.',
     summary: 'Strategic monetization architectures for content creators, publishers, and brands to unlock high-RPM YouTube revenue, Facebook reels creator bonuses, direct brand sponsorships, and paid digital community funnels.',
-    fallbackImage: './services/service-monetization.jpg',
+    fallbackImage: '/services/service-monetization.jpg',
     categories: [
       {
         id: 'youtube-adsense-monetization',
@@ -1837,7 +1837,7 @@ export const SERVICES_CATALOG = {
     badge: '#1 Local Rankings',
     tagline: 'Dominate Google Search and Google Maps pack across Gorakhpur and Uttar Pradesh.',
     summary: 'Comprehensive search engine optimization engineered for local market domination. We combine technical speed hardening, commercial keyword ranking, and Google Business Profile (GMB) map pack optimization to drive daily inbound phone calls and footfall.',
-    fallbackImage: './services/service-seo.jpg',
+    fallbackImage: '/services/service-seo.jpg',
     categories: [
       {
         id: 'google-my-business-map-pack',
@@ -1958,7 +1958,7 @@ export const SERVICES_CATALOG = {
     badge: 'Stunning Visuals',
     tagline: 'High-impact promotional posters, festival banners, and trademark-ready 3D/2D logo suites.',
     summary: 'Elevate your visual presence with creative graphic design engineered to turn heads. From eye-catching marketing posters and festival social creatives to complete brand identity systems, corporate brochures, and hoardings.',
-    fallbackImage: './services/service-graphics-logo.jpg',
+    fallbackImage: '/services/service-graphics-logo.jpg',
     categories: [
       {
         id: 'promotional-posters-standees',
@@ -2071,7 +2071,7 @@ export const SERVICES_CATALOG = {
     badge: 'High Retention',
     tagline: 'End-to-end video editing for viral 9:16 Instagram Reels, 4K YouTube videos, and commercials.',
     summary: 'We transform raw mobile and camera footage into high-retention, cinematic video content. Engineered with psychological scroll-stopping hooks, seamless jump cuts, dynamic captions, sound FX, b-roll pacing, and color grading that trigger platform algorithms.',
-    fallbackImage: './services/service-youtube-videos.jpg',
+    fallbackImage: '/services/service-youtube-videos.jpg',
     categories: [
       {
         id: 'viral-instagram-reels',
@@ -2148,7 +2148,7 @@ export const SERVICES_CATALOG = {
         title: 'Corporate Brand Commercials & Ad Video Editing',
         badge: 'High ROAS',
         tagline: 'High-converting video ads engineered to sell products & services',
-        image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=80',
+        image: '/services/service-youtube-videos.jpg',
         explanation: 'Direct-response video commercials tailored for paid ad campaigns on Meta, Google, and YouTube. Engineered to hook attention in 3 seconds, explain value, build trust, and drive immediate customer action.',
         idealFor: 'E-commerce brands, Real estate developers, Hospitals, Hotels, B2B companies.',
         timeline: '2 to 4 Days',
@@ -2186,7 +2186,7 @@ export const SERVICES_CATALOG = {
     badge: 'High-ROAS Campaigns',
     tagline: 'Target high-intent buyers with high-ROAS ads on Google, Instagram, Facebook, and WhatsApp.',
     summary: 'Precision performance marketing engineered to generate qualified customer leads and measurable revenue. We deploy and scale multi-channel paid ad funnels across Google Search, Instagram, Facebook, and direct WhatsApp click-to-chat.',
-    fallbackImage: './services/service-ads.jpg',
+    fallbackImage: '/services/service-ads.jpg',
     categories: [
       {
         id: 'google-search-ppc',
@@ -2270,7 +2270,7 @@ export const SERVICES_CATALOG = {
         timeline: '1 to 2 Days',
         deliverables: [
           { title: 'WhatsApp Direct-Action Ad Creative Setup', desc: 'Visually striking ad graphics highlighting limited-time discounts or direct consultations.' },
-          { title: 'Pre-Filled Custom Inquiry Greeting Message', desc: 'Pre-populates "Hi Click On Media, I would like more info on..." so users just tap send.' },
+          { title: 'Pre-Filled Custom Inquiry Greeting Message', desc: 'Pre-populates "Hi Medion Digital Media, I would like more info on..." so users just tap send.' },
           { title: 'Instant Automated Chatbot Welcome Flow', desc: 'Welcomes the prospect instantly and collects their requirements before a human replies.' },
           { title: 'CRM Lead Synchronization', desc: 'Every incoming WhatsApp conversation is automatically logged with customer phone number.' },
           { title: 'Cost-Per-Conversation Optimization', desc: 'Optimizing ad delivery to reach active WhatsApp shoppers at the lowest cost per chat.' }

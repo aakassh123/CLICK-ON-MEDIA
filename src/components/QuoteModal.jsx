@@ -87,17 +87,18 @@ export default function QuoteModal({ isOpen, onClose, preselectedService }) {
     }
   };
 
-  const whatsappFallbackUrl = `https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20my%20name%20is%20${encodeURIComponent(formData.name || 'Client')}.%20I%20am%20looking%20for%20${encodeURIComponent((formData.services || []).join(', '))}%20services.%20Budget:%20${encodeURIComponent(formData.budget)}.%20Phone:%20${encodeURIComponent(formData.phone)}.%20Email:%20${encodeURIComponent(formData.email)}`;
+  const whatsappFallbackUrl = `https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20my%20name%20is%20${encodeURIComponent(formData.name || 'Client')}.%20I%20am%20looking%20for%20${encodeURIComponent((formData.services || []).join(', '))}%20services.%20Budget:%20${encodeURIComponent(formData.budget)}.%20Phone:%20${encodeURIComponent(formData.phone)}.%20Email:%20${encodeURIComponent(formData.email)}`;
 
   return (
     <div 
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 overflow-y-auto bg-black/75 backdrop-blur-md flex items-start sm:items-center justify-center p-4 animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="quote-modal-title"
+      onClick={onClose}
     >
       <div 
-        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden"
+        className="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Ribbon */}
@@ -107,7 +108,7 @@ export default function QuoteModal({ isOpen, onClose, preselectedService }) {
               Quick Turnaround • 24hr Response
             </span>
             <h3 id="quote-modal-title" className="text-xl sm:text-2xl font-heading font-extrabold text-white mt-1">
-              Start Your Project with <span className="text-transparent bg-clip-text bg-[var(--grad-brand)]">Click On Media</span>
+              Start Your Project with <span className="text-transparent bg-clip-text bg-[var(--grad-brand)]">Medion Digital Media</span>
             </h3>
           </div>
           <button

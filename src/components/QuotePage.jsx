@@ -112,7 +112,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
     }
   };
 
-  const whatsappFallbackUrl = `https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20my%20name%20is%20${encodeURIComponent(formData.name || 'Client')}.%20I%20am%20looking%20for%20${encodeURIComponent((formData.services || []).join(', '))}%20services.%20Budget:%20${encodeURIComponent(formData.budget)}.%20Phone:%20${encodeURIComponent(formData.phone)}.%20Email:%20${encodeURIComponent(formData.email)}`;
+  const whatsappFallbackUrl = `https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20my%20name%20is%20${encodeURIComponent(formData.name || 'Client')}.%20I%20am%20looking%20for%20${encodeURIComponent((formData.services || []).join(', '))}%20services.%20Budget:%20${encodeURIComponent(formData.budget)}.%20Phone:%20${encodeURIComponent(formData.phone)}.%20Email:%20${encodeURIComponent(formData.email)}`;
 
   return (
     <div className="min-h-screen bg-white text-slate-800 font-sans selection:bg-[var(--brand-orange)] selection:text-white relative">
@@ -143,7 +143,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
             <button
               onClick={onBack}
               className="focus:outline-none flex items-center cursor-pointer"
-              aria-label="Return to Click On Media Home"
+              aria-label="Return to Medion Digital Media Home"
             >
               <Logo variant="light" size="sm" />
             </button>
@@ -153,7 +153,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
           <div className="hidden md:flex items-center gap-2 text-xs font-semibold text-slate-500">
             <button onClick={onBack} className="hover:text-[var(--primary-blue)] transition-colors">Home</button>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-[#0A1F6B] font-bold">Start Your Project</span>
+            <span className="text-[#102D65] font-bold">Start Your Project</span>
           </div>
 
           {/* Right Action: Direct Phone Support */}
@@ -175,7 +175,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
       {/* ========================================================================= */}
       {/* 2. DEDICATED FULL-PAGE PROPOSAL & QUOTE CONTAINER (PREMIUM WHITE PALETTE) */}
       {/* ========================================================================= */}
-      <main className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-gradient-to-b from-[#FAFBFF] via-white to-[#F4F7FF] text-slate-800">
+      <main className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden bg-gradient-to-b from-[#F7F8FC] via-white to-[#F7F8FC] text-slate-800">
 
         {/* Ambient Brand Glow Orbs */}
         <div className="absolute top-10 left-10 w-96 h-96 bg-[var(--primary-blue)]/5 rounded-full blur-[140px] pointer-events-none z-0" />
@@ -193,18 +193,18 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
               <div className="space-y-4">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--primary-blue)]/10 border border-[var(--primary-blue)]/20 text-xs font-heading font-bold tracking-wider uppercase shadow-xs">
                   <Sparkles className="w-3.5 h-3.5 text-[var(--brand-orange)]" />
-                  <span className="text-[#0A1F6B]">FAST 24-HOUR PROPOSAL & ESTIMATE</span>
+                  <span className="text-[#102D65]">FAST 24-HOUR PROPOSAL & ESTIMATE</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#0A1F6B] tracking-tight leading-[1.15]">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-[#102D65] tracking-tight leading-[1.15]">
                   Start Your Project with{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0B5CFF] via-[#00C8FF] to-[#FF7A00]">
-                    Click On Media
+                  <span className="text-[#F07813]">
+                    Medion Digital Media Pvt. Ltd.
                   </span>
                 </h1>
 
                 <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-                  Tell us about your brand, growth goals, and timeline. Our senior strategists will review your specifications and engineer a tailored milestone roadmap, technical scope, and transparent quote within 24 hours.
+                  Tell us about your website, software, SEO, Instagram management, or video editing requirements in Gorakhpur or across India. Our team reviews your goals and shares a transparent milestone scope within 24 hours.
                 </p>
               </div>
 
@@ -215,7 +215,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-heading font-bold text-[#0A1F6B]">100% Confidential & NDA Protected</h2>
+                    <h2 className="text-sm font-heading font-bold text-[#102D65]">100% Confidential & NDA Protected</h2>
                     <p className="text-xs text-slate-600 mt-0.5">Your project data and intellectual property are legally protected from day zero.</p>
                   </div>
                 </div>
@@ -225,7 +225,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
                     <Zap className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-heading font-bold text-[#0A1F6B]">Free Technical & Growth Audit</h2>
+                    <h2 className="text-sm font-heading font-bold text-[#102D65]">Free Technical & Growth Audit</h2>
                     <p className="text-xs text-slate-600 mt-0.5">We analyze your current website, ads, or keyword rankings before proposing the strategy.</p>
                   </div>
                 </div>
@@ -235,7 +235,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
                     <CheckCircle className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-heading font-bold text-[#0A1F6B]">Milestone & Fixed Scope Pricing</h2>
+                    <h2 className="text-sm font-heading font-bold text-[#102D65]">Milestone & Fixed Scope Pricing</h2>
                     <p className="text-xs text-slate-600 mt-0.5">Transparent budgets with defined deliverable milestones. No hidden fees or surprises.</p>
                   </div>
                 </div>
@@ -245,7 +245,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
                     <Users className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="text-sm font-heading font-bold text-[#0A1F6B]">Direct Senior Strategist Access</h2>
+                    <h2 className="text-sm font-heading font-bold text-[#102D65]">Direct Senior Strategist Access</h2>
                     <p className="text-xs text-slate-600 mt-0.5">Zero junior handoffs. You collaborate directly with experienced engineering and marketing directors.</p>
                   </div>
                 </div>
@@ -253,7 +253,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
 
               {/* Direct Reach Card */}
               <div className="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm space-y-3">
-                <div className="text-xs font-heading font-bold uppercase tracking-wider text-[#0A1F6B]">
+                <div className="text-xs font-heading font-bold uppercase tracking-wider text-[#102D65]">
                   Prefer Direct Discussion?
                 </div>
                 <div className="space-y-2 text-xs sm:text-sm text-slate-700 font-semibold">
@@ -334,7 +334,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
                         Thank You, {formData.name || 'Partner'}!
                       </h3>
                       <p className="text-slate-600 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
-                        Your project specifications have been securely recorded. One of our Senior Growth Strategists at <strong className="text-[var(--deep-navy)]">Click On Media</strong> will review your requirements and contact you directly via phone or email within 24 hours.
+                        Your project specifications have been securely recorded. One of our Senior Growth Strategists at <strong className="text-[var(--deep-navy)]">Medion Digital Media Pvt. Ltd.</strong> will review your requirements and contact you directly via phone or email within 24 hours.
                       </p>
                     </div>
 

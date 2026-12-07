@@ -10,6 +10,9 @@ export default {
         'xs': '420px',
       },
       colors: {
+        'medion-navy': '#102D65',
+        'medion-orange': '#F07813',
+        'medion-amber': '#E9A52E',
         'primary-blue': 'var(--primary-blue)',
         'deep-navy': 'var(--deep-navy)',
         'cyan-accent': 'var(--cyan-accent)',
@@ -21,18 +24,18 @@ export default {
         'text-muted': 'var(--text-muted)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        heading: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'Manrope', 'system-ui', '-apple-system', 'sans-serif'],
       },
       borderRadius: {
         'brand': '16px',
         'card': '14px',
       },
       boxShadow: {
-        'soft-blue': '0 10px 30px -10px rgba(11, 92, 255, 0.12)',
-        'hover-blue': '0 20px 40px -15px rgba(11, 92, 255, 0.22)',
-        'glow-orange': '0 0 30px rgba(255, 122, 0, 0.35)',
-        'glow-blue': '0 0 30px rgba(11, 92, 255, 0.35)',
+        'soft-blue': '0 10px 30px -10px rgba(16, 45, 101, 0.12)',
+        'hover-blue': '0 20px 40px -15px rgba(16, 45, 101, 0.22)',
+        'glow-orange': '0 0 28px rgba(240, 120, 19, 0.28)',
+        'glow-blue': '0 0 28px rgba(16, 45, 101, 0.25)',
       },
       backgroundImage: {
         'grad-blue': 'var(--grad-blue)',

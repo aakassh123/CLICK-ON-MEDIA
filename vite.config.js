@@ -68,7 +68,8 @@ export default defineConfig({
   plugins: [react(), localApiPlugin()],
   server: {
     port: 3000,
-    host: true
+    host: true,
+    allowedHosts: ['.loca.lt', '.trycloudflare.com']
   },
   build: {
     target: 'es2020',

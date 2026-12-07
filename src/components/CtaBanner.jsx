@@ -7,22 +7,22 @@ export default function CtaBanner({ onOpenConsultation }) {
     <section className="relative py-14 sm:py-16 lg:py-20 bg-transparent overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Curved Card Container styled with Brand Colors */}
-        <div className="relative rounded-3xl sm:rounded-[36px] overflow-hidden bg-gradient-to-br from-[#061448] via-[#0A1F6B] to-[#040E32] p-6 sm:p-12 lg:p-14 border border-[var(--cyan-accent)]/30 shadow-2xl shadow-[#0A1F6B]/30">
+        {/* Curved Card Container styled with Medion Brand Colors */}
+        <div className="relative rounded-3xl sm:rounded-[36px] overflow-hidden bg-gradient-to-br from-[#102D65] via-[#13367A] to-[#0A1E45] p-6 sm:p-12 lg:p-14 border border-[#E9A52E]/30 shadow-2xl shadow-[#102D65]/25">
           
           {/* Ambient Lighting & Glows */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--brand-orange)]/20 rounded-full blur-3xl pointer-events-none -z-0" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[var(--cyan-accent)]/20 rounded-full blur-3xl pointer-events-none -z-0" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#F07813]/18 rounded-full blur-3xl pointer-events-none -z-0" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#E9A52E]/15 rounded-full blur-3xl pointer-events-none -z-0" />
           
           {/* Subtle Dynamic Wave SVG on bottom right */}
-          <div className="absolute -bottom-10 -right-10 w-96 h-48 opacity-25 pointer-events-none">
+          <div className="absolute -bottom-10 -right-10 w-96 h-48 opacity-20 pointer-events-none">
             <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M0 100 C 100 20, 200 180, 400 100 L 400 200 L 0 200 Z" fill="url(#waveGradBrand)" />
               <defs>
                 <linearGradient id="waveGradBrand" x1="0" y1="0" x2="1" y2="0">
-                  <stop stopColor="#0B5CFF" />
-                  <stop offset="0.5" stopColor="#FF7A00" />
-                  <stop offset="1" stopColor="#FFB400" />
+                  <stop stopColor="#102D65" />
+                  <stop offset="0.55" stopColor="#F07813" />
+                  <stop offset="1" stopColor="#E9A52E" />
                 </linearGradient>
               </defs>
             </svg>
@@ -34,13 +34,13 @@ export default function CtaBanner({ onOpenConsultation }) {
               
               {/* Left Column: Headline */}
               <div className="lg:col-span-6 space-y-3">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[var(--cyan-accent)] text-xs font-mono font-bold uppercase tracking-wider border border-white/15">
-                  <Sparkles className="w-3.5 h-3.5 text-[var(--brand-orange)]" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#E9A52E] text-xs font-mono font-bold uppercase tracking-wider border border-white/15">
+                  <Sparkles className="w-3.5 h-3.5 text-[#F07813]" />
                   <span>Zero-Risk Guarantee</span>
                 </div>
                 <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-4xl lg:text-5xl font-heading font-extrabold text-white tracking-tight leading-tight">
                   Ready to Build Your <br className="hidden sm:inline" />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00C8FF] via-[#FFB400] to-[#FF7A00]">
+                  <span className="text-[#F07813]">
                     Digital Growth Machine?
                   </span>
                 </RevealHeading>
@@ -49,7 +49,7 @@ export default function CtaBanner({ onOpenConsultation }) {
               {/* Middle Column: Description text */}
               <div className="lg:col-span-3 space-y-2">
                 <p className="text-sm text-slate-200 font-normal leading-relaxed">
-                  Book a free 30-minute growth strategy audit. We will review your current website, SEO rankings, and ad funnels with 100% transparent recommendations.
+                  Book a free 30-minute growth strategy audit with Medion Digital Media Pvt. Ltd. We will review your website, SEO rankings, and ad funnels with 100% transparent recommendations.
                 </p>
                 <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
                   <ShieldCheck className="w-4 h-4 flex-shrink-0" />
@@ -61,14 +61,14 @@ export default function CtaBanner({ onOpenConsultation }) {
               <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center lg:items-end">
                 <button
                   onClick={onOpenConsultation}
-                  className="btn-primary w-full inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-full text-white font-heading font-bold text-sm cursor-pointer group shadow-xl shadow-[var(--brand-orange)]/40 hover:scale-105 transition-all"
+                  className="btn-primary w-full inline-flex items-center justify-center gap-2.5 px-7 py-3.5 min-h-[48px] rounded-full text-white font-heading font-bold text-sm cursor-pointer group hover:scale-105 transition-all"
                 >
                   <span>Book Free Strategy Audit</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </button>
 
                 <a
-                  href="https://wa.me/918303534063?text=Hi%20Click%20On%20Media,%20I%20would%20like%20to%20discuss%20a%20digital%20project."
+                  href="https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I%20would%20like%20to%20discuss%20a%20digital%20project."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 transition-all"

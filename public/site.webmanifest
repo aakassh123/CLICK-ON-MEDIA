@@ -1,0 +1,26 @@
+{
+  "name": "Medion Digital Media Pvt. Ltd.",
+  "short_name": "Medion Digital",
+  "description": "Website Development, Custom Software & Digital Marketing Agency in Gorakhpur, Uttar Pradesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#102D65",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/medion-icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

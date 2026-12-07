@@ -14,6 +14,7 @@ import TransparencyComparison from './components/TransparencyComparison';
 import ClientVideoShowcase from './components/ClientVideoShowcase';
 import Testimonials from './components/Testimonials';
 import MobileQuickBar from './components/MobileQuickBar';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 import GlobalScrollVideo from './components/GlobalScrollVideo';
 import LocalAuthoritySection from './components/LocalAuthoritySection';
 
@@ -24,200 +25,12 @@ const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage'));
 const QuotePage = lazy(() => import('./components/QuotePage'));
 const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
 
+import { applyRouteSEO, SERVICE_CANONICAL_MAP } from './utils/seo';
+
 // Lazy Loaded Interactive Overlays
 const ConsultationModal = lazy(() => import('./components/ConsultationModal'));
 const VideoModal = lazy(() => import('./components/VideoModal'));
 import RobotCursor from './components/RobotCursor';
-
-// SEO Metadata Matrix: All Titles < 60 chars, All Descriptions < 155 chars, 100% Crawlable Canonicals (Zero Hashes)
-const SEO_METADATA = {
-  default: {
-    title: 'Best Digital Marketing Agency in Gorakhpur | Click On Media',
-    description: "Click On Media is Gorakhpur's #1 digital marketing agency & website development company. Top SEO, software, Google Ads, reels & guaranteed ROI in UP.",
-    canonical: 'https://clickonmedia.in/'
-  },
-  'local-seo-hub': {
-    title: 'Top Digital Marketing & SEO Agency in Gorakhpur, UP',
-    description: "Gorakhpur's #1 digital marketing, SEO, web & software agency in Mohaddipur. Ranked 4.9/5 by 150+ UP brands. Book your free strategy audit.",
-    canonical: 'https://clickonmedia.in/'
-  },
-  'services': {
-    title: 'Digital Marketing & Web Services | Click On Media',
-    description: 'Explore our 10 flagship digital solutions in Gorakhpur: website development, software apps, SEO, Meta & Google ads, and video production.',
-    canonical: 'https://clickonmedia.in/'
-  },
-  'work': {
-    title: 'Our Work & Case Studies | Click On Media Gorakhpur',
-    description: 'Explore verified client case studies, digital transformations, and growth benchmarks delivered by Click On Media across India.',
-    canonical: 'https://clickonmedia.in/'
-  },
-  'about': {
-    title: 'About Click On Media | Top Digital Agency Gorakhpur',
-    description: "Learn about Click On Media's mission, leadership, and track record of delivering 150+ high-ROI digital projects across Uttar Pradesh and India.",
-    canonical: 'https://clickonmedia.in/'
-  },
-  'quote': {
-    title: 'Get a Free Quote & Strategy Call | Click On Media',
-    description: 'Ready to scale your business? Request a transparent quote and receive a custom roadmap and proposal from our strategists within 24 hours.',
-    canonical: 'https://clickonmedia.in/quote'
-  },
-  'portfolio': {
-    title: 'Portfolio & Client Case Studies | Click On Media Gorakhpur',
-    description: 'Explore 20+ verified client case studies, live web apps, viral reels, and custom software delivered by Click On Media across UP and India.',
-    canonical: 'https://clickonmedia.in/portfolio'
-  },
-  'service/social-media': {
-    title: 'Social Media Marketing in Gorakhpur | Click On Media',
-    description: 'Grow your brand reach on Instagram, Facebook & LinkedIn. Daily aesthetic feeds, reels, viral trends, and verified local follower growth in UP.',
-    canonical: 'https://clickonmedia.in/services/social-media'
-  },
-  'service/web-dev': {
-    title: 'Website Development in Gorakhpur | Click On Media',
-    description: 'Fast, modern React & Next.js websites built for businesses in Gorakhpur. 0.6s page loads, mobile-first UX, and high conversion funnels.',
-    canonical: 'https://clickonmedia.in/services/web-dev'
-  },
-  'service/whatsapp-bulk': {
-    title: 'WhatsApp Bulk Messaging in Gorakhpur | Click On Media',
-    description: 'Official WhatsApp Business API bulk broadcasting, 98% open rates, automated customer inquiry funnels, and high-conversion retargeting.',
-    canonical: 'https://clickonmedia.in/services/whatsapp-bulk'
-  },
-  'service/graphics': {
-    title: 'Graphics Designing & Branding Gorakhpur | Click On Media',
-    description: 'Iconic 3D and 2D logo suites, promotional festival posters, digital hoardings, menus, and corporate brand stationery packages.',
-    canonical: 'https://clickonmedia.in/services/graphics'
-  },
-  'service/video-editing': {
-    title: 'Video Editing & Reels Production Gorakhpur | Click On Media',
-    description: 'Thumb-stopping 9:16 Instagram Reels, YouTube 4K multi-cam editing, cinematic brand commercials, sound design, and retention pacing.',
-    canonical: 'https://clickonmedia.in/services/video-editing'
-  },
-  'service/seo': {
-    title: 'Top SEO & Google My Business Company Gorakhpur | Click On Media',
-    description: 'Dominate Google search results and #1 Map Pack rankings with technical SEO audits, high-intent local keywords, and citation building.',
-    canonical: 'https://clickonmedia.in/services/seo'
-  },
-  'service/ads': {
-    title: 'Google Ads & Meta Paid Advertising Gorakhpur | Click On Media',
-    description: 'High-ROAS Google Search, YouTube, Instagram & Facebook ads paired with direct WhatsApp click-to-chat buyer conversion funnels.',
-    canonical: 'https://clickonmedia.in/services/ads'
-  },
-  'service/software-dev': {
-    title: 'Custom Software & Mobile App Development | Click On Media',
-    description: 'Custom cloud SaaS platforms, business automation systems, inventory management, and cross-platform iOS & Android mobile apps.',
-    canonical: 'https://clickonmedia.in/services/software-dev'
-  },
-  'service/crm': {
-    title: 'CRM Software & Sales Automation Gorakhpur | Click On Media',
-    description: 'End-to-end customer relationship management setup, automated sales pipelines, WhatsApp lead routing, and customer lifecycle tracking.',
-    canonical: 'https://clickonmedia.in/services/crm'
-  },
-  'service/monetization': {
-    title: 'Digital Asset Monetization Service & Growth | Click On Media',
-    description: 'Strategic YouTube AdSense revenue maximization, Meta creator bonuses, sponsor funnels, and passive cashflow optimization for creators.',
-    canonical: 'https://clickonmedia.in/services/monetization'
-  },
-  'service/monetization-service': {
-    title: 'Digital Asset Monetization Service & Growth | Click On Media',
-    description: 'Strategic YouTube AdSense revenue maximization, Meta creator bonuses, sponsor funnels, and passive cashflow optimization for creators.',
-    canonical: 'https://clickonmedia.in/services/monetization'
-  }
-};
-
-const applyRouteSEO = async (routeKey) => {
-  const normalizedKey = (routeKey || '').replace(/^#/, '');
-  let meta = SEO_METADATA[normalizedKey] || SEO_METADATA[routeKey];
-
-  // Dynamic Service Resolution (Loaded on Demand)
-  if (!meta && normalizedKey && normalizedKey.startsWith('service/')) {
-    const sId = normalizedKey.replace('service/', '');
-    try {
-      const { SERVICES_CATALOG } = await import('./data/servicesCatalog');
-      const s = SERVICES_CATALOG[sId];
-      if (s) {
-        meta = {
-          title: `${s.title} in Gorakhpur | Click On Media`,
-          description: `${(s.tagline || s.description || '').slice(0, 140)}... Top digital agency in Gorakhpur, UP.`,
-          canonical: `https://clickonmedia.in/services/${sId}`
-        };
-      }
-    } catch (_) {}
-  }
-
-  // Dynamic Service Type Resolution (Loaded on Demand)
-  if (!meta && normalizedKey && normalizedKey.startsWith('type/')) {
-    const raw = normalizedKey.replace('type/', '');
-    const [sId, tId] = raw.split('/');
-    try {
-      const { SERVICES_CATALOG } = await import('./data/servicesCatalog');
-      const s = SERVICES_CATALOG[sId];
-      const t = s?.categories?.find(c => c.id === tId);
-      if (t && s) {
-        meta = {
-          title: `${t.title} | ${s.title} Gorakhpur | Click On Media`,
-          description: `${(t.explanation || '').slice(0, 140)}... Delivered by Click On Media Gorakhpur.`,
-          canonical: `https://clickonmedia.in/services/${sId}/${tId}`
-        };
-      }
-    } catch (_) {}
-  }
-
-  // Dynamic Project / Case Study Resolution (Loaded on Demand)
-  if (!meta && normalizedKey && normalizedKey.startsWith('project/')) {
-    const pId = normalizedKey.replace('project/', '');
-    try {
-      const { PROJECTS_DATA } = await import('./data/projectsData');
-      const p = PROJECTS_DATA[pId];
-      if (p) {
-        meta = {
-          title: `${p.title} Case Study | Click On Media Gorakhpur`,
-          description: `${(p.summary || p.description || '').slice(0, 140)}... Verified ROI results by Click On Media.`,
-          canonical: `https://clickonmedia.in/projects/${pId}`
-        };
-      }
-    } catch (_) {}
-  }
-
-  if (!meta) {
-    meta = SEO_METADATA.default;
-  }
-
-  if (typeof document !== 'undefined') {
-    document.title = meta.title;
-
-    const setMeta = (name, content) => {
-      let el = document.querySelector(`meta[name="${name}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute('name', name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    const setOgMeta = (property, content) => {
-      let el = document.querySelector(`meta[property="${property}"]`);
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute('property', property);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    setMeta('description', meta.description);
-    setOgMeta('og:title', meta.title);
-    setOgMeta('og:description', meta.description);
-    setOgMeta('og:url', meta.canonical);
-    setOgMeta('twitter:title', meta.title);
-    setOgMeta('twitter:description', meta.description);
-    setOgMeta('twitter:url', meta.canonical);
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute('href', meta.canonical);
-    }
-  }
-};
 
 export default function App() {
   const [isQuotePage, setIsQuotePage] = useState(false);
@@ -386,26 +199,28 @@ export default function App() {
   };
 
   const handleSelectService = (id) => {
+    const canonicalId = SERVICE_CANONICAL_MAP[id] || id;
     setIsQuotePage(false);
     setIsPortfolioPage(false);
     setSelectedProjectId(null);
     setSelectedTypeRoute(null);
     setInitialTypeId(null);
-    setSelectedServiceId(id);
-    window.history.pushState(null, '', `/services/${id}`);
+    setSelectedServiceId(canonicalId);
+    window.history.pushState(null, '', `/services/${canonicalId}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    applyRouteSEO(`service/${id}`);
+    applyRouteSEO(`service/${canonicalId}`);
   };
 
   const handleSelectType = (serviceId, typeId) => {
+    const canonicalSId = SERVICE_CANONICAL_MAP[serviceId] || serviceId;
     setIsQuotePage(false);
     setIsPortfolioPage(false);
     setSelectedProjectId(null);
     setSelectedTypeRoute(null);
-    setSelectedServiceId(serviceId);
+    setSelectedServiceId(canonicalSId);
     setInitialTypeId(typeId);
-    window.history.pushState(null, '', `/services/${serviceId}/${typeId}`);
-    applyRouteSEO(`type/${serviceId}/${typeId}`);
+    window.history.pushState(null, '', `/services/${canonicalSId}/${typeId}`);
+    applyRouteSEO(`type/${canonicalSId}/${typeId}`);
   };
 
   const handleBackToService = (serviceId) => {
@@ -573,7 +388,7 @@ export default function App() {
                 onOpenQuote={handleOpenQuote}
               />
 
-              {/* 8. "About Click On Media" Story & Leadership Section */}
+              {/* 8. "About Medion Digital Media" Story & Leadership Section */}
               <AboutUs
                 onOpenConsultation={() => setIsConsultationOpen(true)}
               />
@@ -621,6 +436,9 @@ export default function App() {
           />
         )}
       </Suspense>
+
+      {/* Interactive Desktop/Tablet Floating WhatsApp Button */}
+      <FloatingWhatsApp />
 
       {/* Interactive Cursor Robot Companion */}
       <RobotCursor />

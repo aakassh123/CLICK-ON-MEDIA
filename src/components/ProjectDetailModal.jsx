@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { X, TrendingUp, CheckCircle, ArrowRight } from 'lucide-react';
+import { applyImageFallback } from '../utils/seo';
 
 export default function ProjectDetailModal({ project, onClose, onOpenQuote }) {
   useEffect(() => {
@@ -28,8 +29,13 @@ export default function ProjectDetailModal({ project, onClose, onOpenQuote }) {
         <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
           <img 
             src={project.image} 
-            alt={project.title} 
+            alt={`${project.title} — ${project.category} case study by Medion Digital Media Pvt. Ltd.`} 
+            onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
             className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+            width="800"
+            height="450"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--deep-navy)] via-[var(--deep-navy)]/40 to-transparent" />
           
