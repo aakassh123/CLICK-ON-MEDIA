@@ -7,31 +7,31 @@ export default function TransparencyComparison({ onOpenQuote }) {
     {
       feature: 'Pricing & Fees',
       traditional: 'Hidden retainer markups & vague hourly billing',
-      clickOnMedia: '100% Transparent milestone pricing, zero surprises',
+      medionStandard: '100% Transparent milestone pricing, zero surprises',
       highlight: true
     },
     {
       feature: 'Code & Asset Ownership',
       traditional: 'Platform lock-in & restricted access',
-      clickOnMedia: 'Full 100% direct source code & asset ownership',
+      medionStandard: 'Full 100% direct source code & asset ownership',
       highlight: true
     },
     {
       feature: 'Turnaround Speed',
       traditional: '3 to 6 months agency bureaucracy & delays',
-      clickOnMedia: 'Rapid 14-day sprint delivery with weekly demos',
+      medionStandard: 'Rapid 14-day sprint delivery with weekly demos',
       highlight: false
     },
     {
       feature: 'Team & Execution',
       traditional: 'Pitched by seniors, executed by junior interns',
-      clickOnMedia: 'Dedicated senior developers & growth marketers',
+      medionStandard: 'Dedicated senior developers & growth marketers',
       highlight: false
     },
     {
       feature: 'Success Metrics',
       traditional: 'Vanity metrics (clicks & impressions without sales)',
-      clickOnMedia: 'Hard business ROI: Direct revenue, leads & growth',
+      medionStandard: 'Hard business ROI: Direct revenue, leads & growth',
       highlight: true
     }
   ];
@@ -112,7 +112,7 @@ export default function TransparencyComparison({ onOpenQuote }) {
                     <Check className="w-2.5 h-2.5 stroke-[3]" />
                   </div>
                   <span className="leading-snug text-slate-900 font-medium">
-                    {item.clickOnMedia}
+                    {item.medionStandard}
                   </span>
                 </div>
               </div>
@@ -153,7 +153,7 @@ export default function TransparencyComparison({ onOpenQuote }) {
                     <div className="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
                       <Check className="w-2 h-2 stroke-[3]" />
                     </div>
-                    <span className="leading-tight font-semibold text-[#102D65]">{item.clickOnMedia}</span>
+                    <span className="leading-tight font-semibold text-[#102D65]">{item.medionStandard}</span>
                   </div>
                 </div>
               </div>

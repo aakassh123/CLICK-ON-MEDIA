@@ -1,5 +1,5 @@
 /**
- * Click On Media — Production API Service
+ * Medion Digital Media Pvt. Ltd. — Production API Service
  * 
  * Secure, resilient client-side submission layer for:
  * - Project Enquiries (Quote Modal & Dedicated Quote Page)
@@ -112,7 +112,7 @@ export async function submitEnquiry(data) {
       return {
         success: true,
         message: result.message || 'Proposal request received successfully.',
-        referenceId: result.referenceId || `COM-${Date.now().toString(36).toUpperCase()}`
+        referenceId: result.referenceId || `MDM-${Date.now().toString(36).toUpperCase()}`
       };
     } else {
       return {
@@ -216,7 +216,7 @@ export async function submitNewsletter(email) {
     if (res.ok && result.success) {
       return {
         success: true,
-        message: result.message || 'Subscribed successfully! Welcome to Click On Media insights.'
+        message: result.message || 'Subscribed successfully! Welcome to Medion Digital Media insights.'
       };
     } else {
       return {

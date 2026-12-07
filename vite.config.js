@@ -21,7 +21,7 @@ const localApiPlugin = () => ({
                 res.end(JSON.stringify({ success: false, error: 'Name and Phone/Email are required.' }));
                 return;
               }
-              const referenceId = `COM-${Date.now().toString(36).toUpperCase()}`;
+              const referenceId = `MDM-${Date.now().toString(36).toUpperCase()}`;
               console.log(`[LOCAL_DEV_API] Enquiry received:`, data.name, data.phone || data.email);
               res.statusCode = 200;
               res.end(JSON.stringify({ success: true, message: 'Proposal request received successfully.', referenceId }));

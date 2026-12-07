@@ -46,7 +46,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       success: true,
-      message: 'Subscribed successfully! Welcome to Click On Media insights.'
+      message: 'Subscribed successfully! Welcome to Medion Digital Media insights.'
     });
   } catch (err) {
     console.error('Newsletter handler error:', err);

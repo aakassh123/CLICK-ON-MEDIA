@@ -1,4 +1,4 @@
-# Click On Media — Digital Growth Partner Website
+# Medion Digital Media Pvt. Ltd. — Digital Growth Partner Website
 
 A modern, responsive, high-performance website engineered according to the provided UI/UX design specifications.
 
@@ -26,7 +26,7 @@ This implementation faithfully reproduces every section and detail from the desi
      - `5+ Years of Experience`
      - `98% Client Satisfaction`
    - 3D Interactive Laptop Mockup:
-     - Screen displaying Click On Media 3D logo, upward growth arrow, and `+142% ↗ Growth` metric
+     - Screen displaying Medion Digital Media 3D logo, upward growth arrow, and `+142% ↗ Growth` metric
      - 4 floating glassmorphic feature badges:
        - `</> Web & App Development`
        - `📣 Digital Marketing`
@@ -48,8 +48,8 @@ This implementation faithfully reproduces every section and detail from the desi
      5. Branding & Creative
      6. Content Creation
 
-5. **"About Click On Media" Section**
-   - Split layout with modern agency headquarters visual featuring Click On Media backlit wall signage
+5. **"About Medion Digital Media Pvt. Ltd." Section**
+   - Split layout with modern agency headquarters visual and team collaboration showcase in Gorakhpur, UP
    - Headline: *"More Than a Service Provider — We're Your **Digital Growth Partner**"*
    - 4 Highlighted stats (`5+ Years`, `150+ Projects`, `80+ Clients`, `98% Satisfaction`)
    - Competitive advantages checklist & `Know More About Us ->` action button

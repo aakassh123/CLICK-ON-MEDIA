@@ -29,7 +29,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const referenceId = `COM-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 1000)}`;
+    const referenceId = `MDM-${Date.now().toString(36).toUpperCase()}-${Math.floor(Math.random() * 1000)}`;
 
     // Optional webhook forwarding if environment variables are configured
     const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL || process.env.SLACK_WEBHOOK_URL;
@@ -39,7 +39,7 @@ export default async function handler(req, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            text: `*New Click On Media Proposal Enquiry [${referenceId}]*\n*Client:* ${name} (${company || 'N/A'})\n*Phone:* ${phone || 'N/A'}\n*Email:* ${email || 'N/A'}\n*Services:* ${(services || []).join(', ')}\n*Budget:* ${budget}\n*Timeline:* ${timeline}\n*Notes:* ${message || 'None'}`
+            text: `*New Medion Digital Media Proposal Enquiry [${referenceId}]*\n*Client:* ${name} (${company || 'N/A'})\n*Phone:* ${phone || 'N/A'}\n*Email:* ${email || 'N/A'}\n*Services:* ${(services || []).join(', ')}\n*Budget:* ${budget}\n*Timeline:* ${timeline}\n*Notes:* ${message || 'None'}`
           })
         });
       } catch (webhookErr) {
