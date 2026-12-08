@@ -80,6 +80,28 @@ function buildRouteList() {
         { name: 'Get Free Quote', url: `${SITE_URL}/quote` }
       ],
       extraNodes: []
+    },
+    {
+      pathSlug: 'pr-management',
+      loc: `${SITE_URL}/pr-management`,
+      changefreq: 'weekly',
+      priority: '0.90',
+      meta: SEO_METADATA['pr-management'],
+      breadcrumbs: [
+        { name: 'Home', url: `${SITE_URL}/` },
+        { name: 'PR Management', url: `${SITE_URL}/pr-management` }
+      ],
+      extraNodes: [
+        {
+          '@type': 'Service',
+          '@id': `${SITE_URL}/pr-management#service`,
+          name: 'Political PR & Media Management Services',
+          serviceType: 'Public Relations and Media Management',
+          description: SEO_METADATA['pr-management'].description,
+          url: `${SITE_URL}/pr-management`,
+          provider: { '@id': `${SITE_URL}/#localbusiness` }
+        }
+      ]
     }
   ];
 

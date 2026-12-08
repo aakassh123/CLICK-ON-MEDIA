@@ -38,7 +38,8 @@ const WEBP_ELIGIBLE_PREFIXES = [
   '/medion-logo-trans.png',
   '/medion-logo-full.png',
   '/services/',
-  '/projects/'
+  '/projects/',
+  '/pr-management/'
 ];
 
 export function toWebpUrl(src) {
@@ -130,6 +131,15 @@ export const SEO_METADATA = {
       'Website Designing Quote Gorakhpur, Software Development Cost Gorakhpur, Digital Marketing Consultation Gorakhpur',
     canonical: `${SITE_URL}/quote`,
     pageType: 'ContactPage'
+  },
+  'pr-management': {
+    title: 'Political PR & Media Management Services | Medion',
+    description:
+      'Professional Political PR, press relations, event photography, video production, social media management, and digital communication by Medion Digital Media.',
+    keywords:
+      'Political PR Agency Gorakhpur, PR Management Services, Media Relations, Election Campaign Video Production, Press Conference Management, Medion Digital Media',
+    canonical: `${SITE_URL}/pr-management`,
+    pageType: 'Service'
   },
   portfolio: {
     title: 'Gorakhpur Web, Software & Reels Portfolio | Medion',
@@ -517,6 +527,20 @@ export async function applyRouteSEO(routeKey) {
       { name: 'Home', url: `${SITE_URL}/` },
       { name: 'Get Free Quote', url: `${SITE_URL}/quote` }
     ];
+  } else if (normalizedKey === 'pr-management') {
+    breadcrumbs = [
+      { name: 'Home', url: `${SITE_URL}/` },
+      { name: 'PR Management', url: `${SITE_URL}/pr-management` }
+    ];
+    extraSchemaNodes.push({
+      '@type': 'Service',
+      '@id': `${SITE_URL}/pr-management#service`,
+      name: 'Political PR & Media Management Services',
+      serviceType: 'Public Relations and Media Management',
+      description: meta.description,
+      url: `${SITE_URL}/pr-management`,
+      provider: { '@id': `${SITE_URL}/#localbusiness` }
+    });
   }
 
   if (typeof document !== 'undefined') {

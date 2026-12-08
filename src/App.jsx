@@ -24,6 +24,7 @@ const ServiceTypeDetailPage = lazy(() => import('./components/ServiceTypeDetailP
 const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage'));
 const QuotePage = lazy(() => import('./components/QuotePage'));
 const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
+const PRManagementPage = lazy(() => import('./components/PRManagementPage'));
 
 import { applyRouteSEO, SERVICE_CANONICAL_MAP } from './utils/seo';
 
@@ -35,6 +36,7 @@ import RobotCursor from './components/RobotCursor';
 export default function App() {
   const [isQuotePage, setIsQuotePage] = useState(false);
   const [isPortfolioPage, setIsPortfolioPage] = useState(false);
+  const [isPRManagementPage, setIsPRManagementPage] = useState(false);
   const [portfolioCategoryFilter, setPortfolioCategoryFilter] = useState('all');
   const [portfolioReturnView, setPortfolioReturnView] = useState('home');
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
@@ -57,6 +59,7 @@ export default function App() {
       if (pathname === '/quote' || hash === '#quote') {
         setIsQuotePage(true);
         setIsPortfolioPage(false);
+        setIsPRManagementPage(false);
         setSelectedServiceId(null);
         setInitialTypeId(null);
         setSelectedTypeRoute(null);
@@ -65,10 +68,24 @@ export default function App() {
         return;
       }
 
+      // 1.5 Dedicated PR Management Page
+      if (pathname === '/pr-management' || hash === '#pr-management') {
+        setIsPRManagementPage(true);
+        setIsQuotePage(false);
+        setIsPortfolioPage(false);
+        setSelectedServiceId(null);
+        setInitialTypeId(null);
+        setSelectedTypeRoute(null);
+        setSelectedProjectId(null);
+        applyRouteSEO('pr-management');
+        return;
+      }
+
       // 2. Portfolio Page (with optional ?cat= query or #portfolio?cat=)
       if (pathname === '/portfolio' || hash === '#portfolio' || hash.startsWith('#portfolio')) {
         setIsPortfolioPage(true);
         setIsQuotePage(false);
+        setIsPRManagementPage(false);
         setSelectedServiceId(null);
         setInitialTypeId(null);
         setSelectedTypeRoute(null);
@@ -101,6 +118,7 @@ export default function App() {
           setSelectedProjectId(null);
           setIsQuotePage(false);
           setIsPortfolioPage(false);
+          setIsPRManagementPage(false);
           applyRouteSEO(`type/${sId}/${tId}`);
           return;
         } else if (parts.length === 1 && parts[0]) {
@@ -111,6 +129,7 @@ export default function App() {
           setSelectedProjectId(null);
           setIsQuotePage(false);
           setIsPortfolioPage(false);
+          setIsPRManagementPage(false);
           applyRouteSEO(`service/${sId}`);
           return;
         }
@@ -125,6 +144,7 @@ export default function App() {
         setSelectedProjectId(null);
         setIsQuotePage(false);
         setIsPortfolioPage(false);
+        setIsPRManagementPage(false);
         applyRouteSEO(`service/${sId}`);
         return;
       }
@@ -138,6 +158,7 @@ export default function App() {
         setSelectedTypeRoute(null);
         setIsQuotePage(false);
         setIsPortfolioPage(false);
+        setIsPRManagementPage(false);
         applyRouteSEO(`project/${pId}`);
         return;
       }
@@ -145,6 +166,7 @@ export default function App() {
       // 6. Homepage & Section Anchors
       setIsQuotePage(false);
       setIsPortfolioPage(false);
+      setIsPRManagementPage(false);
       setSelectedServiceId(null);
       setInitialTypeId(null);
       setSelectedTypeRoute(null);
@@ -173,6 +195,7 @@ export default function App() {
 
   const handleOpenPortfolio = (category = 'all') => {
     setIsQuotePage(false);
+    setIsPRManagementPage(false);
     setSelectedServiceId(null);
     setInitialTypeId(null);
     setSelectedTypeRoute(null);
@@ -185,6 +208,19 @@ export default function App() {
     applyRouteSEO('portfolio');
   };
 
+  const handleOpenPRManagement = () => {
+    setIsQuotePage(false);
+    setIsPortfolioPage(false);
+    setSelectedServiceId(null);
+    setInitialTypeId(null);
+    setSelectedTypeRoute(null);
+    setSelectedProjectId(null);
+    setIsPRManagementPage(true);
+    window.history.pushState(null, '', '/pr-management');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    applyRouteSEO('pr-management');
+  };
+
   const handleOpenQuote = (serviceName = '') => {
     setPreselectedQuoteService(serviceName);
     setSelectedServiceId(null);
@@ -192,6 +228,7 @@ export default function App() {
     setSelectedTypeRoute(null);
     setSelectedProjectId(null);
     setIsPortfolioPage(false);
+    setIsPRManagementPage(false);
     setIsQuotePage(true);
     window.history.pushState(null, '', '/quote');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -202,6 +239,7 @@ export default function App() {
     const canonicalId = SERVICE_CANONICAL_MAP[id] || id;
     setIsQuotePage(false);
     setIsPortfolioPage(false);
+    setIsPRManagementPage(false);
     setSelectedProjectId(null);
     setSelectedTypeRoute(null);
     setInitialTypeId(null);
@@ -215,6 +253,7 @@ export default function App() {
     const canonicalSId = SERVICE_CANONICAL_MAP[serviceId] || serviceId;
     setIsQuotePage(false);
     setIsPortfolioPage(false);
+    setIsPRManagementPage(false);
     setSelectedProjectId(null);
     setSelectedTypeRoute(null);
     setSelectedServiceId(canonicalSId);
@@ -233,6 +272,7 @@ export default function App() {
     if (!id) return;
     setIsQuotePage(false);
     setIsPortfolioPage(false);
+    setIsPRManagementPage(false);
     setSelectedServiceId(null);
     setInitialTypeId(null);
     setSelectedTypeRoute(null);
@@ -242,17 +282,26 @@ export default function App() {
     applyRouteSEO(`project/${id}`);
   };
 
-  const handleBackToHome = () => {
+  const handleBackToHome = (targetHash = '') => {
     setIsQuotePage(false);
     setIsPortfolioPage(false);
+    setIsPRManagementPage(false);
     setSelectedServiceId(null);
     setInitialTypeId(null);
     setSelectedTypeRoute(null);
     setSelectedProjectId(null);
     setPortfolioReturnView('home');
-    window.history.pushState(null, '', '/');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const cleanHash = typeof targetHash === 'string' && targetHash.startsWith('#') ? targetHash : '';
+    window.history.pushState(null, '', cleanHash ? `/${cleanHash}` : '/');
     applyRouteSEO('default');
+    if (cleanHash && cleanHash !== '#home') {
+      setTimeout(() => {
+        const el = document.querySelector(cleanHash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleBackToWork = () => {
@@ -295,8 +344,17 @@ export default function App() {
         {isQuotePage ? (
           /* Dedicated Full-Page "Start Your Project / Get a Quote" Experience */
           <QuotePage
-            onBack={handleBackToHome}
+            onBack={() => handleBackToHome('')}
             preselectedService={preselectedQuoteService}
+          />
+        ) : isPRManagementPage ? (
+          /* Dedicated Full-Page Political PR & Media Management Hub */
+          <PRManagementPage
+            onBackToHome={handleBackToHome}
+            onOpenQuote={handleOpenQuote}
+            onSelectService={handleSelectService}
+            onOpenPortfolio={handleOpenPortfolio}
+            onOpenPRManagement={handleOpenPRManagement}
           />
         ) : selectedTypeRoute ? (
           /* Dedicated Full-Page Service Type Detail Page */
@@ -345,6 +403,9 @@ export default function App() {
               onOpenQuote={() => handleOpenQuote('')}
               onSelectService={handleSelectService}
               onOpenPortfolio={handleOpenPortfolio}
+              onOpenPRManagement={handleOpenPRManagement}
+              onNavigateHome={handleBackToHome}
+              isPRManagementActive={false}
             />
 
             <main className="flex-grow m-0 p-0 relative">

@@ -49,7 +49,7 @@
       ]
     },
     {
-      "source": "/(medion-.*|favicon.*|apple-touch-icon\\.png|android-chrome-.*|site\\.webmanifest|hero-.*|service-.*|projects/.*|services/.*|smart-.*|logo\\.mp4)",
+      "source": "/(medion-.*|favicon.*|apple-touch-icon\\.png|android-chrome-.*|site\\.webmanifest|hero-.*|service-.*|pr-management/.*|projects/.*|services/.*|smart-.*|logo\\.mp4)",
       "headers": [
         {
           "key": "Cache-Control",
