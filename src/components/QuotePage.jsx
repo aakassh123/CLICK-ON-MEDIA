@@ -264,12 +264,19 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
                   <div className="flex items-center gap-2.5 text-slate-700">
                     <Mail className="w-4 h-4 text-[var(--primary-blue)]" />
                     <div className="space-y-1">
-                      <div>info@clickonmedia.in</div>
-                      <div className="text-xs text-slate-500">clickonmedia3@gmail.com</div>
+                      <a href="mailto:info@mediondigitalmedia.com" className="block hover:text-[var(--primary-blue)] transition-colors">
+                        info@mediondigitalmedia.com
+                      </a>
+                      <a href="mailto:support@mediondigitalmedia.com" className="block text-xs text-slate-600 hover:text-[var(--primary-blue)] transition-colors">
+                        support@mediondigitalmedia.com
+                      </a>
+                      <a href="mailto:mediondigitalmedia@gmail.com" className="block text-xs text-slate-500 hover:text-[var(--primary-blue)] transition-colors">
+                        mediondigitalmedia@gmail.com
+                      </a>
                     </div>
                   </div>
                   <a
-                    href="https://www.google.com/maps/place/Click+On+Media+-Digital+Marketing+Agency/@26.7483214,83.4117146,17z"
+                    href="https://www.google.com/maps/search/?api=1&query=26.7483214,83.4117146"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-start gap-2.5 text-slate-700 hover:text-[var(--primary-blue)] transition-colors group"

@@ -8,4 +8,4 @@ Disallow: /scratch/
 Disallow: /node_modules/
 
 # Sitemaps
-Sitemap: https://clickonmedia.in/sitemap.xml
+Sitemap: https://mediondigitalmedia.in/sitemap.xml

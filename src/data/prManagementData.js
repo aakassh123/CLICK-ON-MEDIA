@@ -4,113 +4,137 @@
  */
 
 export const PR_HERO_DATA = {
-  badge: 'Medion Digital Media Pvt. Ltd. • Political PR & Media Wing',
-  headingPrefix: 'POLITICAL PR &',
-  headingHighlight: 'MEDIA MANAGEMENT',
+  badge: 'मेडियन डिजिटल मीडिया प्रा. लि. • पॉलिटिकल पीआर एवं मीडिया विंग',
+  headingPrefix: 'पॉलिटिकल पीआर एवं',
+  headingHighlight: 'मीडिया मैनेजमेंट',
   subheading:
-    'Professional Public Relations, Media Coverage and Digital Communication Services for Politicians and Public Representatives.',
+    'जनप्रतिनिधियों, नेताओं और जन-कार्यालयों के लिए प्रोफेशनल पब्लिक रिलेशन, मीडिया कवरेज और डिजिटल कम्युनिकेशन सेवाएं।',
   description:
-    'We help political representatives and public offices manage their media presence, communicate their work, document public activities and maintain a professional digital presence.',
+    'हम जनप्रतिनिधियों और उनके कार्यालयों को मीडिया में सही पहचान बनाने, अपने कार्यों को जनता तक पहुंचाने, कार्यक्रमों की डॉक्यूमेंटेशन करने और एक मजबूत डिजिटल छवि बनाए रखने में मदद करते हैं।',
   heroImage: '/pr-management/pr-hero.jpg',
   heroImageAlt:
-    'Political press conference and media management team briefing covered by journalists and cameras'
+    'प्रेस कॉन्फ्रेंस और मीडिया टीम द्वारा जनप्रतिनिधि के कार्यक्रम की कवरेज'
 };
 
 export const PR_SERVICES = [
   {
     id: 'media-press-relations',
-    title: 'Media & Press Relations',
+    tag: 'मीडिया व प्रेस सेवा',
+    title: 'मीडिया और प्रेस रिलेशन',
+    summary:
+      'अखबारों, न्यूज़ चैनलों और पत्रकारों के साथ बेहतर तालमेल बनाकर आपकी हर खबर को सही समय पर मीडिया तक पहुंचाना।',
     image: '/pr-management/service-media-press.jpg',
-    imageAlt: 'Press conference microphones and journalists during media briefing',
+    imageAlt: 'प्रेस कॉन्फ्रेंस माइक और मीडिया ब्रीफिंग का दृश्य',
     points: [
-      'Press Release Writing',
-      'Media Coordination',
-      'Press Conference Management',
-      'News Media Communication'
+      'प्रेस विज्ञप्ति (Press Release) लेखन',
+      'पत्रकारों और मीडिया से सीधा तालमेल',
+      'प्रेस कॉन्फ्रेंस का पूरा प्रबंधन',
+      'न्यूज़ मीडिया में सटीक संवाद'
     ]
   },
   {
     id: 'social-media-management',
-    title: 'Social Media Management',
+    tag: 'डिजिटल रीच सेवा',
+    title: 'सोशल मीडिया मैनेजमेंट',
+    summary:
+      'रोज़ाना के काम, जन-संवाद और कार्यक्रमों को आकर्षक पोस्ट व वीडियो के ज़रिए लाखों लोगों तक पहुंचाना।',
     image: '/pr-management/service-social-media.jpg',
-    imageAlt: 'Digital media team managing Facebook, Instagram, reels, and YouTube schedules',
+    imageAlt: 'सोशल मीडिया पोस्ट, रील्स और यूट्यूब चैनल प्रबंधन करती डिजिटल टीम',
     points: [
-      'Facebook & Instagram Management',
-      'Social Media Post Designing',
-      'Reels and Short Video Creation',
-      'YouTube Channel Management'
+      'Facebook और Instagram पेज संचालन',
+      'आकर्षक सोशल मीडिया पोस्ट डिज़ाइनिंग',
+      'रील्स (Reels) और शॉर्ट वीडियो निर्माण',
+      'YouTube चैनल संचालन और वीडियो अपलोड'
     ]
   },
   {
     id: 'video-production-photography',
-    title: 'Video Production & Photography',
+    tag: 'शूटिंग व एडिटिंग',
+    title: 'वीडियो प्रोडक्शन और फोटोग्राफी',
+    summary:
+      'हर जनसभा, दौरे और भाषण को प्रोफेशनल कैमरे से रिकॉर्ड करके साफ और प्रभावी वीडियो तैयार करना।',
     image: '/pr-management/service-video-photo.jpg',
-    imageAlt: 'Videographer and photographer documenting a public meeting and speech',
+    imageAlt: 'सार्वजनिक सभा और भाषण की वीडियो रिकॉर्डिंग व फोटोग्राफी',
     points: [
-      'Public Meeting Coverage',
-      'Political Event Photography',
-      'Speech Recording',
-      'Professional Video Editing'
+      'जनसभा और सार्वजनिक कार्यक्रम की कवरेज',
+      'राजनीतिक व सामाजिक कार्यक्रमों की फोटोग्राफी',
+      'भाषण (Speech) की स्पष्ट रिकॉर्डिंग',
+      'प्रोफेशनल वीडियो एडिटिंग'
     ]
   },
   {
     id: 'public-relations',
-    title: 'Public Relations',
+    tag: 'जनता से जुड़ाव',
+    title: 'जनसंपर्क (पब्लिक रिलेशन)',
+    summary:
+      'जनता और प्रतिनिधि के बीच भरोसेमंद संवाद बनाना, जन-समस्याओं को सुनना और सामुदायिक कार्यक्रमों का रिकॉर्ड रखना।',
     image: '/pr-management/service-public-relations.jpg',
-    imageAlt: 'Public representative interacting with citizens at a community meeting',
+    imageAlt: 'जनप्रतिनिधि द्वारा नागरिकों और समुदाय के लोगों से संवाद',
     points: [
-      'Public Communication',
-      'Public Meeting Coordination',
-      'Public Grievance Communication',
-      'Community Event Documentation'
+      'जनता से सीधा और सरल संवाद',
+      'जन-संपर्क और बैठकों का तालमेल',
+      'जन-समस्याओं से जुड़े संवाद का प्रबंधन',
+      'सामुदायिक कार्यक्रमों की डॉक्यूमेंटेशन'
     ]
   },
   {
     id: 'event-campaign-documentation',
-    title: 'Event & Campaign Documentation',
+    tag: 'इवेंट डॉक्यूमेंटेशन',
+    title: 'कार्यक्रम एवं अभियान कवरेज',
+    summary:
+      'बड़ी रैलियों, जनसभाओं और विशेष अभियानों की शुरुआत से अंत तक की पूरी फोटो और वीडियो डॉक्यूमेंटेशन।',
     image: '/pr-management/service-event-rally.jpg',
-    imageAlt: 'Public rally and stage address covered with photography and videography',
+    imageAlt: 'जनसभा और रैली की स्टेज व भीड़ की कवरेज',
     points: [
-      'Rally Coverage',
-      'Public Meeting Coverage',
-      'Event Highlights',
-      'Photography and Videography'
+      'रैली और रोड-शो की संपूर्ण कवरेज',
+      'जनसभा और सार्वजनिक कार्यक्रम का रिकॉर्ड',
+      'कार्यक्रम के मुख्य हाइलाइट्स वीडियो',
+      'पूरी फोटोग्राफी और वीडियोग्राफी'
     ]
   },
   {
     id: 'content-communication',
-    title: 'Content & Communication',
+    tag: 'लेखन व संवाद',
+    title: 'कंटेंट और भाषण लेखन',
+    summary:
+      'सरल, असरदार और सटीक शब्दों में भाषण, प्रेस नोट और आधिकारिक बयान तैयार करना ताकि हर बात जनता को सीधे समझ आए।',
     image: '/pr-management/service-content-writing.jpg',
-    imageAlt: 'Editorial desk preparing official speeches, press notes, and statements',
+    imageAlt: 'भाषण, प्रेस नोट और आधिकारिक बयान तैयार करने की लेखन डेस्क',
     points: [
-      'Speech Writing',
-      'Press Notes',
-      'Official Statements',
-      'Website Content Writing'
+      'प्रभावशाली भाषण (Speech) लेखन',
+      'प्रेस नोट और मीडिया विवरण तैयार करना',
+      'आधिकारिक बयान (Official Statements)',
+      'वेबसाइट और सोशल पेज के लिए कंटेंट लेखन'
     ]
   },
   {
     id: 'media-monitoring-reporting',
-    title: 'Media Monitoring & Reporting',
+    tag: 'निगरानी व रिपोर्ट',
+    title: 'मीडिया मॉनिटरिंग और रिपोर्टिंग',
+    summary:
+      'रोज़ाना की खबरों, सोशल मीडिया रिस्पॉन्स और जनता की राय पर नज़र रखकर आसान साप्ताहिक व मासिक रिपोर्ट देना।',
     image: '/pr-management/service-media-monitoring.jpg',
-    imageAlt: 'Media monitoring workstation displaying news coverage and social analytics charts',
+    imageAlt: 'खबरों की निगरानी और सोशल मीडिया एनालिटिक्स रिपोर्ट स्क्रीन',
     points: [
-      'News Monitoring',
-      'Media Coverage Reports',
-      'Social Media Analytics',
-      'Public Feedback Reports'
+      'अखबारों और न्यूज़ पोर्टल्स की निगरानी',
+      'मीडिया कवरेज की स्पष्ट रिपोर्ट',
+      'सोशल मीडिया एनालिटिक्स और रीच रिपोर्ट',
+      'जनता की प्रतिक्रिया (फीडबैक) रिपोर्ट'
     ]
   },
   {
     id: 'digital-presence-management',
-    title: 'Digital Presence Management',
+    tag: 'ऑनलाइन पहचान',
+    title: 'डिजिटल उपस्थिति प्रबंधन',
+    summary:
+      'आधिकारिक वेबसाइट से लेकर Google सर्च तक आपकी डिजिटल पहचान को साफ, अपडेटेड और भरोसेमंद बनाए रखना।',
     image: '/pr-management/service-digital-presence.jpg',
-    imageAlt: 'Official public representative website and search visibility dashboard',
+    imageAlt: 'जनप्रतिनिधि की आधिकारिक वेबसाइट और गूगल सर्च डैशबोर्ड',
     points: [
-      'Official Website Management',
-      'Search Engine Optimization (SEO)',
-      'Online Reputation Management',
-      'Digital Content Management'
+      'आधिकारिक वेबसाइट का संचालन और अपडेट',
+      'सर्च इंजन ऑप्टिमाइजेशन (SEO)',
+      'ऑनलाइन छवि (Reputation) प्रबंधन',
+      'डिजिटल कंटेंट का नियमित प्रबंधन'
     ]
   }
 ];
@@ -118,37 +142,37 @@ export const PR_SERVICES = [
 export const PR_WHY_CHOOSE = [
   {
     id: 'media-team',
-    title: 'Professional Media Team',
+    title: 'अनुभवी मीडिया टीम',
     description:
-      'Dedicated coordinators, writers, designers, and camera crew experienced in structured public office workflows.'
+      'कोऑर्डिनेटर, लेखक, डिज़ाइनर और कैमरामैन की समर्पित टीम जो जन-कार्यालयों के काम को करीब से समझती है।'
   },
   {
     id: 'content-production',
-    title: 'Creative Content Production',
+    title: 'रचनात्मक कंटेंट निर्माण',
     description:
-      'Consistent social posts, speech notes, official highlights, photography, and edited short-form videos.'
+      'नियमित सोशल मीडिया पोस्ट, भाषण नोट्स, कार्यक्रम की फोटो और शानदार शॉर्ट वीडियो तैयार करना।'
   },
   {
     id: 'digital-support',
-    title: 'Complete Digital Media Support',
+    title: 'संपूर्ण डिजिटल मीडिया सहयोग',
     description:
-      'Unified handling of press coordination, social platforms, official websites, SEO, and online monitoring.'
+      'प्रेस संपर्क, सोशल मीडिया प्लेटफॉर्म, आधिकारिक वेबसाइट, SEO और ऑनलाइन निगरानी — सब एक साथ।'
   },
   {
     id: 'transparent-communication',
-    title: 'Transparent Communication',
+    title: 'स्पष्ट और पारदर्शी संवाद',
     description:
-      'Clear schedules, organized deliverables, and straightforward reporting with direct coordination.'
+      'साफ समय-सारणी, व्यवस्थित कार्य और हर रिपोर्ट पर सीधा तालमेल।'
   }
 ];
 
 export const PR_PORTFOLIO_CATEGORIES = [
-  'All',
-  'Media Coverage',
-  'Event Photography',
-  'Video Production',
-  'Social Media Designs',
-  'Press Releases'
+  'सभी',
+  'मीडिया कवरेज',
+  'कार्यक्रम फोटोग्राफी',
+  'वीडियो प्रोडक्शन',
+  'सोशल मीडिया डिज़ाइन',
+  'प्रेस विज्ञप्ति'
 ];
 
 /**
@@ -158,56 +182,56 @@ export const PR_PORTFOLIO_CATEGORIES = [
 export const PR_PORTFOLIO_ITEMS = [
   {
     id: 'sample-media-coverage',
-    category: 'Media Coverage',
-    title: 'Regional Press Briefing & Media Coordination',
-    subtitle: 'Sample Layout • Media Relations',
-    summary: 'Organized print and digital news outreach with structured press kits and media desk follow-ups.',
+    category: 'मीडिया कवरेज',
+    title: 'क्षेत्रीय प्रेस ब्रीफिंग एवं मीडिया तालमेल',
+    subtitle: 'सैंपल लेआउट • मीडिया रिलेशन',
+    summary: 'प्रेस किट और नियमित मीडिया संपर्क के साथ प्रिंट और डिजिटल समाचार माध्यमों में सुव्यवस्थित कवरेज।',
     image: '/pr-management/service-media-press.jpg',
-    imageAlt: 'Sample layout for press briefing and regional news media coverage'
+    imageAlt: 'प्रेस ब्रीफिंग और क्षेत्रीय मीडिया कवरेज का सैंपल लेआउट'
   },
   {
     id: 'sample-event-photography',
-    category: 'Event Photography',
-    title: 'Constituency Outreach & Public Meeting Album',
-    subtitle: 'Sample Layout • Event Documentation',
-    summary: 'On-ground photography capturing citizen interactions, community meetings, and stage highlights.',
+    category: 'कार्यक्रम फोटोग्राफी',
+    title: 'जन-संपर्क और सार्वजनिक बैठक एल्बम',
+    subtitle: 'सैंपल लेआउट • कार्यक्रम डॉक्यूमेंटेशन',
+    summary: 'जनता से मुलाकात, सामुदायिक बैठकों और मंच के कार्यक्रमों की स्पष्ट और जीवंत फोटोग्राफी।',
     image: '/pr-management/service-public-relations.jpg',
-    imageAlt: 'Sample layout for public meeting and community outreach photography'
+    imageAlt: 'जन-संपर्क और सार्वजनिक बैठक फोटोग्राफी का सैंपल लेआउट'
   },
   {
     id: 'sample-video-production',
-    category: 'Video Production',
-    title: 'Public Address & Vertical Reels Highlight',
-    subtitle: 'Sample Layout • Multi-Cam & Reels Edit',
-    summary: 'Crisp speech recordings and vertical social video highlights formatted for Instagram, Facebook, and YouTube.',
+    category: 'वीडियो प्रोडक्शन',
+    title: 'भाषण रिकॉर्डिंग और वर्टिकल रील्स हाइलाइट्स',
+    subtitle: 'सैंपल लेआउट • मल्टी-कैम एवं रील्स एडिट',
+    summary: 'Instagram, Facebook और YouTube के लिए तैयार किए गए स्पष्ट भाषण वीडियो और शॉर्ट रील्स।',
     image: '/pr-management/service-video-photo.jpg',
-    imageAlt: 'Sample layout for speech recording and political event video production'
+    imageAlt: 'भाषण रिकॉर्डिंग और कार्यक्रम वीडियो निर्माण का सैंपल लेआउट'
   },
   {
     id: 'sample-social-designs',
-    category: 'Social Media Designs',
-    title: 'Official Social Feed & Initiative Graphics Kit',
-    subtitle: 'Sample Layout • Visual Communication',
-    summary: 'Clean Hindi and English announcement posts, milestone carousels, and daily schedule graphics.',
+    category: 'सोशल मीडिया डिज़ाइन',
+    title: 'आधिकारिक सोशल मीडिया पोस्ट एवं सूचना किट',
+    subtitle: 'सैंपल लेआउट • विज़ुअल कम्युनिकेशन',
+    summary: 'आसान हिंदी और अंग्रेजी में जन-सूचना पोस्ट, कार्यों का विवरण और दैनिक कार्यक्रम ग्राफिक्स।',
     image: '/pr-management/service-social-media.jpg',
-    imageAlt: 'Sample layout for political social media post designs and digital campaigns'
+    imageAlt: 'राजनीतिक व जनसंपर्क सोशल मीडिया पोस्ट डिज़ाइन का सैंपल लेआउट'
   },
   {
     id: 'sample-press-releases',
-    category: 'Press Releases',
-    title: 'Official Statements & Media Press Note Dossier',
-    subtitle: 'Sample Layout • Editorial & Press Notes',
-    summary: 'Well-structured press notes, policy summaries, and official remarks formatted for print and digital journalists.',
+    category: 'प्रेस विज्ञप्ति',
+    title: 'आधिकारिक बयान और मीडिया प्रेस नोट फ़ाइल',
+    subtitle: 'सैंपल लेआउट • संपादकीय एवं प्रेस नोट',
+    summary: 'प्रिंट और डिजिटल पत्रकारों के लिए स्पष्ट भाषा में तैयार किए गए प्रेस नोट और आधिकारिक बयान।',
     image: '/pr-management/service-content-writing.jpg',
-    imageAlt: 'Sample layout for official press release writing and speech documentation'
+    imageAlt: 'प्रेस विज्ञप्ति और भाषण लेखन का सैंपल लेआउट'
   },
   {
     id: 'sample-rally-highlights',
-    category: 'Event Photography',
-    title: 'Public Rally & Townhall Highlight Reel Cover',
-    subtitle: 'Sample Layout • Campaign Coverage',
-    summary: 'Full-day rally documentation combining wide venue stills, stage coverage, and rapid evening social uploads.',
+    category: 'कार्यक्रम फोटोग्राफी',
+    title: 'जनसभा और रैली मुख्य हाइलाइट्स कवरेज',
+    subtitle: 'सैंपल लेआउट • अभियान कवरेज',
+    summary: 'पूरे दिन की रैली कवरेज जिसमें मंच, जनसमूह और शाम तक त्वरित सोशल मीडिया अपडेट शामिल हैं।',
     image: '/pr-management/service-event-rally.jpg',
-    imageAlt: 'Sample layout for political rally and townhall campaign coverage'
+    imageAlt: 'जनसभा और अभियान कवरेज का सैंपल लेआउट'
   }
 ];

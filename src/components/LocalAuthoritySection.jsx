@@ -42,7 +42,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
     },
     {
       q: 'Where is the Medion Digital Media Pvt. Ltd. head office located in Gorakhpur?',
-      a: 'Our office is located at Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008. Open Monday to Saturday from 9:00 AM to 8:00 PM. Call +91 83035 34063 or email info@clickonmedia.in.'
+      a: 'Our office is located at Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008. Open Monday to Saturday from 9:00 AM to 8:00 PM. Call +91 83035 34063 or email info@mediondigitalmedia.com or support@mediondigitalmedia.com.'
     }
   ];
 
@@ -128,7 +128,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
                   </div>
 
                   <a 
-                    href="https://www.google.com/maps/place/Click+On+Media+-Digital+Marketing+Agency/@26.7483214,83.4117146,17z" 
+                    href="https://www.google.com/maps/search/?api=1&query=26.7483214,83.4117146" 
                     target="_blank" 
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200 hover:bg-amber-100 transition-colors"
@@ -204,7 +204,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
               {/* Primary Direction Action Button */}
               <div className="pt-2">
                 <a
-                  href="https://www.google.com/maps/place/Click+On+Media+-Digital+Marketing+Agency/@26.7483214,83.4117146,17z"
+                  href="https://www.google.com/maps/search/?api=1&query=26.7483214,83.4117146"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary !py-3 !px-5 text-xs sm:text-sm font-heading font-extrabold w-full justify-center flex items-center gap-2 shadow-md hover:shadow-lg transition-all group cursor-pointer"

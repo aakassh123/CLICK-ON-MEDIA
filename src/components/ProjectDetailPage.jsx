@@ -11,7 +11,8 @@ import {
   Building2,
   Sparkles,
   Layers,
-  ChevronRight
+  ChevronRight,
+  Instagram
 } from 'lucide-react';
 import Logo from './Logo';
 import { PROJECTS_DATA } from '../data/projectsData';
@@ -23,7 +24,7 @@ export default function ProjectDetailPage({ projectId, onBack, onOpenQuote, onSe
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, [projectId]);
 
-  const project = PROJECTS_DATA[projectId] || PROJECTS_DATA['shree-krishna-inn'] || PROJECTS_DATA['mapaz-hotel'];
+  const project = PROJECTS_DATA[projectId] || PROJECTS_DATA['hotel-adalat'] || PROJECTS_DATA['agastya-yoga'];
   const allProjects = Object.values(PROJECTS_DATA);
   const otherProjects = allProjects.filter(p => p.id !== project.id);
 
@@ -121,65 +122,125 @@ export default function ProjectDetailPage({ projectId, onBack, onOpenQuote, onSe
                   <span className="font-medium text-slate-500">Delivered In</span>
                   <span className="font-bold text-[var(--brand-orange)]">{project.year}</span>
                 </div>
-                {project.liveUrl && (
-                  <div className="pt-2 border-t border-slate-100">
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-gradient-to-r from-[#102D65] to-[#102D65] hover:from-[#081854] hover:to-[#094acc] text-white font-bold text-xs shadow-sm hover:shadow-md transition-all group cursor-pointer"
-                    >
-                      <span>Visit Live Website</span>
-                      <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
+                {(project.liveUrl || project.socialUrl) && (
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    {project.socialUrl && (
+                      <a
+                        href={project.socialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white font-bold text-xs shadow-sm hover:opacity-90 transition-all group cursor-pointer"
+                      >
+                        <Instagram className="w-3.5 h-3.5" />
+                        <span>View Social Media Page</span>
+                        <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    )}
+                    {project.liveUrl && project.liveUrl !== project.socialUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-gradient-to-r from-[#102D65] to-[#102D65] hover:from-[#081854] hover:to-[#094acc] text-white font-bold text-xs shadow-sm hover:shadow-md transition-all group cursor-pointer"
+                      >
+                        <span>Visit Live Website</span>
+                        <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
             </div>
 
             {/* Visual Showcase Banner */}
-            <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 bg-slate-900 group">
-              <picture className="w-full h-full block">
-                <source srcSet={toWebpUrl(project.image)} type="image/webp" />
-                <img
-                  src={project.image}
-                  alt={`${project.title} - ${project.category} by Medion Digital Media Pvt. Ltd. Gorakhpur`}
-                  onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
-                  className="w-full h-full object-cover"
-                  loading="eager"
-                  decoding="async"
-                  width="1200"
-                  height="600"
-                />
-              </picture>
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="space-y-4">
+              <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 bg-slate-900 group">
+                {project.videoUrl && (project.categoryKey === 'video-editing' || project.categoryKey === 'social-media') ? (
+                  <video
+                    src={project.videoUrl}
+                    poster={project.image}
+                    controls
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <>
+                    <picture className="w-full h-full block">
+                      <source srcSet={toWebpUrl(project.image)} type="image/webp" />
+                      <img
+                        src={project.image}
+                        alt={`${project.title} - ${project.category} by Medion Digital Media Pvt. Ltd. Gorakhpur`}
+                        onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
+                        className="w-full h-full object-cover"
+                        loading="eager"
+                        decoding="async"
+                        width="1200"
+                        height="600"
+                      />
+                    </picture>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
 
-              {/* Overlay Result Badge */}
-              <div className="absolute bottom-3 left-3 right-3 sm:bottom-8 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="bg-white/95 backdrop-blur-md px-3 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xl inline-flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-r from-[var(--brand-orange)] to-[var(--amber)] text-white flex items-center justify-center flex-shrink-0 shadow-xs">
-                    <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <div>
-                    <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 block font-heading">
-                      Key Benchmark Achieved
-                    </span>
-                    <span className="text-xs sm:text-base font-extrabold text-[#102D65] font-heading line-clamp-1">
-                      {project.results}
-                    </span>
-                  </div>
-                </div>
+                    {/* Overlay Result Badge for Image Banners */}
+                    <div className="absolute bottom-3 left-3 right-3 sm:bottom-8 sm:left-8 sm:right-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="bg-white/95 backdrop-blur-md px-3 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-2xl border border-slate-200/90 shadow-xl inline-flex items-center gap-2.5 sm:gap-3">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl bg-gradient-to-r from-[var(--brand-orange)] to-[var(--amber)] text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+                          <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
+                        </div>
+                        <div>
+                          <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 block font-heading">
+                            Key Benchmark Achieved
+                          </span>
+                          <span className="text-xs sm:text-base font-extrabold text-[#102D65] font-heading line-clamp-1">
+                            {project.results}
+                          </span>
+                        </div>
+                      </div>
 
-                <button
-                  onClick={() => {
-                    if (onOpenQuote) onOpenQuote(`Project inspired by ${project.title}`);
-                  }}
-                  className="btn-primary text-xs sm:text-sm !py-2.5 sm:!py-3 !px-4 sm:!px-6 shadow-xl font-heading font-bold self-stretch sm:self-auto justify-center cursor-pointer"
-                >
-                  <span>Hire Us For Your Project</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                      <button
+                        onClick={() => {
+                          if (onOpenQuote) onOpenQuote(`Project inspired by ${project.title}`);
+                        }}
+                        className="btn-primary text-xs sm:text-sm !py-2.5 sm:!py-3 !px-4 sm:!px-6 shadow-xl font-heading font-bold self-stretch sm:self-auto justify-center cursor-pointer"
+                      >
+                        <span>Hire Us For Your Project</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
+
+              {project.videoUrl && (project.categoryKey === 'video-editing' || project.categoryKey === 'social-media') && (
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white px-4 sm:px-6 py-3 sm:py-4 rounded-2xl border border-slate-200/90 shadow-md">
+                  <div className="inline-flex items-center gap-3">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-r from-[var(--brand-orange)] to-[var(--amber)] text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+                      <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block font-heading">
+                        Key Benchmark Achieved
+                      </span>
+                      <span className="text-xs sm:text-base font-extrabold text-[#102D65] font-heading">
+                        {project.results}
+                      </span>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={() => {
+                      if (onOpenQuote) onOpenQuote(`Project inspired by ${project.title}`);
+                    }}
+                    className="btn-primary text-xs sm:text-sm !py-2.5 sm:!py-3 !px-4 sm:!px-6 shadow-md font-heading font-bold self-stretch sm:self-auto justify-center cursor-pointer"
+                  >
+                    <span>Hire Us For Your Project</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
             </div>
 
           </div>

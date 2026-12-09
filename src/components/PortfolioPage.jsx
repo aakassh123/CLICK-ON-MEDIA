@@ -21,7 +21,10 @@ import {
   Calendar, 
   TrendingUp, 
   ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  Volume2,
+  VolumeX,
+  Instagram
 } from 'lucide-react';
 import Logo from './Logo';
 import { PORTFOLIO_CATEGORIES, PROJECTS_DATA } from '../data/projectsData';
@@ -46,6 +49,7 @@ export default function PortfolioPage({
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedId, setCopiedId] = useState(null);
   const [toastMessage, setToastMessage] = useState('');
+  const [unmutedVideos, setUnmutedVideos] = useState({});
 
   // Scroll to top on mount
   useEffect(() => {
@@ -401,29 +405,72 @@ export default function PortfolioPage({
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 {filteredProjects.map((project, idx) => {
                   const isCopied = copiedId === project.id;
+                  const isSoftware = project.categoryKey === 'software';
+                  const hasPlayableVideo = Boolean(
+                    project.videoUrl &&
+                      (project.categoryKey === 'video-editing' || project.categoryKey === 'social-media')
+                  );
                   const whatsappShareUrl = `https://wa.me/?text=Check%20out%20this%20verified%20work%20reference%20by%20Medion%20Digital%20Media%20Pvt.%20Ltd.:%0A%0A*${encodeURIComponent(project.title)}*%20(${encodeURIComponent(project.category)})%0A${encodeURIComponent(project.summary)}%0A%0AView%20Case%20Study:%20${encodeURIComponent(`${window.location.origin}/projects/${project.id}`)}`;
 
                   return (
                     <article
                       key={project.id}
-                      onClick={() => onSelectProject(project.id)}
-                      className="group rounded-3xl overflow-hidden bg-white border border-slate-200/90 hover:border-[var(--brand-orange)] hover:ring-2 hover:ring-[var(--brand-orange)]/30 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                      onClick={isSoftware ? undefined : () => onSelectProject(project.id)}
+                      className={`group rounded-3xl overflow-hidden bg-white border border-slate-200/90 transition-all duration-300 flex flex-col justify-between ${
+                        isSoftware
+                          ? 'cursor-default'
+                          : 'hover:border-[var(--brand-orange)] hover:ring-2 hover:ring-[var(--brand-orange)]/30 hover:shadow-2xl cursor-pointer'
+                      }`}
                     >
-                      {/* Top Visual Image Preview */}
+                      {/* Top Visual Media Preview (Plays Original Video for Video Reels & Social Media Reels, Image otherwise) */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
-                        <picture className="w-full h-full block">
-                          <source srcSet={toWebpUrl(project.image)} type="image/webp" />
-                          <img
-                            src={project.image}
-                            alt={`${project.title} - ${project.category} case study by Medion Digital Media Pvt. Ltd. Gorakhpur`}
-                            onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
-                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                            loading="lazy"
-                            decoding="async"
-                            width="800"
-                            height="500"
-                          />
-                        </picture>
+                        {hasPlayableVideo ? (
+                          <>
+                            <video
+                              src={project.videoUrl}
+                              poster={project.image}
+                              autoPlay
+                              loop
+                              muted={!unmutedVideos[project.id]}
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover object-center"
+                            />
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setUnmutedVideos((prev) => ({
+                                  ...prev,
+                                  [project.id]: !prev[project.id]
+                                }));
+                              }}
+                              title={unmutedVideos[project.id] ? 'Mute video' : 'Unmute video'}
+                              aria-label={unmutedVideos[project.id] ? 'Mute video' : 'Unmute video'}
+                              className="absolute bottom-3 right-3 z-20 w-8 h-8 rounded-full bg-black/70 hover:bg-[#F07813] text-white flex items-center justify-center backdrop-blur-md border border-white/25 transition-colors cursor-pointer"
+                            >
+                              {unmutedVideos[project.id] ? (
+                                <Volume2 className="w-4 h-4" />
+                              ) : (
+                                <VolumeX className="w-4 h-4" />
+                              )}
+                            </button>
+                          </>
+                        ) : (
+                          <picture className="w-full h-full block">
+                            <source srcSet={toWebpUrl(project.image)} type="image/webp" />
+                            <img
+                              src={project.image}
+                              alt={`${project.title} - ${project.category} case study by Medion Digital Media Pvt. Ltd. Gorakhpur`}
+                              onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
+                              className={`w-full h-full object-cover object-center ${isSoftware ? '' : 'group-hover:scale-105 transition-transform duration-500'}`}
+                              loading="lazy"
+                              decoding="async"
+                              width="800"
+                              height="500"
+                            />
+                          </picture>
+                        )}
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent pointer-events-none" />
 
                         {/* Top Badges */}
@@ -437,7 +484,7 @@ export default function PortfolioPage({
                         </div>
 
                         {/* Bottom Client & Year */}
-                        <div className="absolute bottom-3 left-3 right-3 text-white flex items-center justify-between text-xs">
+                        <div className={`absolute bottom-3 left-3 right-3 text-white flex items-center justify-between text-xs ${hasPlayableVideo ? 'pr-10' : ''}`}>
                           <span className="font-heading font-medium text-slate-200 truncate pr-2 flex items-center gap-1">
                             <Building2 className="w-3.5 h-3.5 text-[var(--cyan-accent)] flex-shrink-0" />
                             <span>{project.client}</span>
@@ -456,18 +503,22 @@ export default function PortfolioPage({
                             {project.categoryLabel || project.category}
                           </div>
 
-                          <h2 className="text-lg sm:text-xl font-heading font-extrabold text-[#102D65] group-hover:text-[var(--primary-blue)] transition-colors leading-snug">
-                            <a
-                              href={`/projects/${project.id}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                onSelectProject(project.id);
-                              }}
-                              className="hover:underline"
-                            >
-                              {project.title}
-                            </a>
+                          <h2 className={`text-lg sm:text-xl font-heading font-extrabold text-[#102D65] leading-snug ${isSoftware ? '' : 'group-hover:text-[var(--primary-blue)] transition-colors'}`}>
+                            {isSoftware ? (
+                              <span>{project.title}</span>
+                            ) : (
+                              <a
+                                href={`/projects/${project.id}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  onSelectProject(project.id);
+                                }}
+                                className="hover:underline"
+                              >
+                                {project.title}
+                              </a>
+                            )}
                           </h2>
 
                           <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
@@ -499,70 +550,108 @@ export default function PortfolioPage({
                           </div>
                         )}
 
-                      </div>
-
-                      {/* Card Footer: Client Reference & Sharing Tools */}
-                      <div className="p-4 sm:p-5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                        
-                        {/* Primary Action: View Case Study */}
-                        <button
-                          onClick={() => onSelectProject(project.id)}
-                          className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#102D65] group-hover:text-[var(--brand-orange)] transition-colors cursor-pointer"
-                        >
-                          <span>Case Study</span>
-                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                        </button>
-
-                        {/* Reference Sharing Actions for Clients */}
-                        <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-                          
-                          {/* 1. Share on WhatsApp */}
-                          <a
-                            href={whatsappShareUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-600 hover:text-emerald-600 border border-slate-200/80 transition-all shadow-2xs"
-                            title="Share this project reference with client on WhatsApp"
-                            aria-label={`Share ${project.title} on WhatsApp`}
-                          >
-                            <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
-                          </a>
-
-                          {/* 2. Copy Direct Reference Link */}
-                          <button
-                            onClick={(e) => handleCopyReference(e, project)}
-                            className={`p-2 rounded-xl border transition-all shadow-2xs cursor-pointer ${
-                              isCopied
-                                ? 'bg-emerald-500 text-white border-emerald-500'
-                                : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200/80'
-                            }`}
-                            title="Copy project reference link"
-                            aria-label="Copy reference link"
-                          >
-                            {isCopied ? (
-                              <Check className="w-3.5 h-3.5" />
-                            ) : (
-                              <Copy className="w-3.5 h-3.5" />
-                            )}
-                          </button>
-
-                          {/* 3. Live Project External Link (if available) */}
-                          {project.liveUrl && (
+                        {/* Direct Website & Social Media Links (for Social Media showcase cards) */}
+                        {project.socialUrl && (
+                          <div className="flex flex-wrap items-center gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
                             <a
-                              href={project.liveUrl}
+                              href={project.socialUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="p-2 rounded-xl bg-white hover:bg-blue-50 text-slate-600 hover:text-[var(--primary-blue)] border border-slate-200/80 transition-all shadow-2xs"
-                              title="Open live website"
-                              aria-label={`Visit ${project.title} live website`}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white text-[11px] font-heading font-bold shadow-xs hover:opacity-90 transition-opacity"
                             >
-                              <ExternalLink className="w-3.5 h-3.5" />
+                              <Instagram className="w-3.5 h-3.5" />
+                              <span>Social Media Page</span>
                             </a>
-                          )}
-
-                        </div>
+                            {project.liveUrl && project.liveUrl !== project.socialUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3F6FB] hover:bg-[#102D65] text-[#102D65] hover:text-white border border-[#102D65]/20 text-[11px] font-heading font-bold transition-colors"
+                              >
+                                <Globe className="w-3.5 h-3.5" />
+                                <span>Visit Website</span>
+                              </a>
+                            )}
+                          </div>
+                        )}
 
                       </div>
+
+                      {/* Card Footer: Static for Software cards, Interactive Reference & Sharing Tools otherwise */}
+                      {isSoftware ? (
+                        <div className="p-4 sm:p-5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2 text-xs text-slate-500">
+                          <span className="inline-flex items-center gap-1.5 font-heading font-semibold">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
+                            <span>Verified Solution</span>
+                          </span>
+                          <span className="font-mono text-[11px] text-slate-400">
+                            {project.year || '2024'}
+                          </span>
+                        </div>
+                      ) : (
+                        <div className="p-4 sm:p-5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                          
+                          {/* Primary Action: View Case Study */}
+                          <button
+                            onClick={() => onSelectProject(project.id)}
+                            className="inline-flex items-center gap-1.5 text-xs font-heading font-bold text-[#102D65] group-hover:text-[var(--brand-orange)] transition-colors cursor-pointer"
+                          >
+                            <span>Case Study</span>
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                          </button>
+
+                          {/* Reference Sharing Actions for Clients */}
+                          <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                            
+                            {/* 1. Share on WhatsApp */}
+                            <a
+                              href={whatsappShareUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-600 hover:text-emerald-600 border border-slate-200/80 transition-all shadow-2xs"
+                              title="Share this project reference with client on WhatsApp"
+                              aria-label={`Share ${project.title} on WhatsApp`}
+                            >
+                              <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                            </a>
+
+                            {/* 2. Copy Direct Reference Link */}
+                            <button
+                              onClick={(e) => handleCopyReference(e, project)}
+                              className={`p-2 rounded-xl border transition-all shadow-2xs cursor-pointer ${
+                                isCopied
+                                  ? 'bg-emerald-500 text-white border-emerald-500'
+                                  : 'bg-white hover:bg-slate-100 text-slate-600 border-slate-200/80'
+                              }`}
+                              title="Copy project reference link"
+                              aria-label="Copy reference link"
+                            >
+                              {isCopied ? (
+                                <Check className="w-3.5 h-3.5" />
+                              ) : (
+                                <Copy className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+
+                            {/* 3. Live Project External Link (if available) */}
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="p-2 rounded-xl bg-white hover:bg-blue-50 text-slate-600 hover:text-[var(--primary-blue)] border border-slate-200/80 transition-all shadow-2xs"
+                                title={project.liveUrl === project.socialUrl ? 'Open Social Media Page' : 'Open live website'}
+                                aria-label={`Visit ${project.title}`}
+                              >
+                                <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            )}
+
+                          </div>
+
+                        </div>
+                      )}
 
                     </article>
                   );

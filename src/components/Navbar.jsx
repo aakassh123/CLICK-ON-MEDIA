@@ -99,10 +99,10 @@ export default function Navbar({
       hasDropdown: true,
       subItems: serviceSubItems
     },
-    { name: 'PR MANAGEMENT', href: '/pr-management', isPR: true },
     { name: 'About', href: '#about' },
     { name: 'Portfolio', href: '#portfolio' },
     { name: 'Contact Us', href: '#contact' },
+    { name: 'PR MANAGEMENT', href: '/pr-management', isPR: true },
   ];
 
   const handleServicesNavClick = (e) => {
@@ -120,7 +120,7 @@ export default function Navbar({
       {/* 1. Corporate Top Utility & Trust Ribbon */}
       <div className={`bg-[#102D65] text-white px-4 sm:px-6 lg:px-8 text-[11px] font-medium border-b border-white/10 transition-all duration-300 hidden sm:block ${isScrolled ? 'max-h-0 py-0 opacity-0 overflow-hidden' : 'max-h-10 py-1.5 opacity-100'
         }`}>
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1 text-[#E9A52E] font-bold">
               <Star className="w-3 h-3 fill-[#E9A52E]" /> 4.9/5 Rating
@@ -133,7 +133,13 @@ export default function Navbar({
             </span>
           </div>
           <div className="flex items-center gap-4 text-slate-200">
-            <span className="text-[#E9A52E] font-bold">Free 30-Min Strategy Audit</span>
+            <span className="text-[#E9A52E] font-bold hidden lg:inline">Free 30-Min Strategy Audit</span>
+            <a
+              href="tel:+918303534063"
+              className="hover:text-[#E9A52E] transition-colors flex items-center gap-1.5 text-white font-semibold tabular-nums"
+            >
+              <Phone className="w-3 h-3 text-[#F07813]" /> +91 83035 34063
+            </a>
             <a
               href="https://wa.me/918303534063"
               target="_blank"
@@ -154,8 +160,8 @@ export default function Navbar({
         {/* Top Refined Brand Accent Line */}
         <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-[#102D65] via-[#F07813] to-[#E9A52E] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex items-center justify-between gap-3 xl:gap-5">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex items-center justify-between gap-4 xl:gap-8">
 
             {/* Logo on Left - Authentic Medion Brand Lockup */}
             <a
@@ -178,7 +184,7 @@ export default function Navbar({
             {/* Desktop Navigation Command Pill */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-[#F3F6FB] border border-[#102D65]/12 rounded-full p-1.5 shadow-[inset_0_1px_2px_rgba(16,45,101,0.04)]"
+              className="hidden lg:flex items-center gap-1 xl:gap-1.5 bg-[#F3F6FB] border border-[#102D65]/12 rounded-full p-1.5 shadow-[inset_0_1px_2px_rgba(16,45,101,0.04)] mx-auto"
             >
               {navLinks.map((link) => {
                 if (link.hasDropdown) {
@@ -346,34 +352,8 @@ export default function Navbar({
               })}
             </nav>
 
-            {/* Right Action CTA Cluster */}
-            <div className="hidden lg:flex items-center gap-2 xl:gap-2.5 flex-shrink-0">
-
-              {/* Direct Phone Support Pill */}
-              <a
-                href="tel:+918303534063"
-                className="flex items-center gap-2 px-3 xl:px-3.5 py-2 rounded-full bg-white hover:bg-[#F3F6FB] border border-slate-200 hover:border-[#102D65]/25 transition-all text-[13px] font-semibold text-[#102D65] shadow-2xs group min-h-[40px] whitespace-nowrap"
-                aria-label="Call Medion Digital Media at +91 83035 34063"
-              >
-                <div className="relative flex h-2 w-2 flex-shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-                </div>
-                <Phone className="w-3.5 h-3.5 text-[#F07813] group-hover:scale-110 transition-transform flex-shrink-0" />
-                <span className="hidden xl:inline font-sans font-bold tabular-nums tracking-tight text-[#102D65]">+91 83035 34063</span>
-              </a>
-
-              {/* Direct WhatsApp Quick Button */}
-              <a
-                href="https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I%20would%20like%20to%20discuss%20a%20digital%20project."
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Chat on WhatsApp"
-                aria-label="Chat on WhatsApp with Medion Digital Media"
-                className="w-10 h-10 rounded-full bg-[#25D366]/12 hover:bg-[#25D366] border border-[#25D366]/45 hover:border-[#25D366] text-[#15803D] hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-105 shadow-2xs cursor-pointer flex-shrink-0"
-              >
-                <MessageCircle className="w-4 h-4 fill-current" />
-              </a>
+            {/* Right Action CTA Cluster (Quote + Call & WhatsApp pushed cleanly to the side) */}
+            <div className="hidden lg:flex items-center gap-2 xl:gap-3 flex-shrink-0">
 
               {/* Primary High-Conversion CTA */}
               <button
@@ -383,6 +363,34 @@ export default function Navbar({
                 <span>Get Free Quote</span>
                 <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
               </button>
+
+              {/* Compact Side Call & WhatsApp Icons (separated cleanly on the far right) */}
+              <div className="flex items-center gap-1.5 pl-2 xl:pl-2.5 border-l border-slate-200/90">
+                <a
+                  href="tel:+918303534063"
+                  title="Call +91 83035 34063"
+                  aria-label="Call Medion Digital Media at +91 83035 34063"
+                  className="relative flex items-center justify-center gap-1.5 w-9 h-9 2xl:w-auto 2xl:px-3 rounded-full bg-[#F3F6FB] hover:bg-white border border-slate-200 hover:border-[#102D65]/30 transition-all text-[12px] font-semibold text-[#102D65] shadow-2xs group whitespace-nowrap"
+                >
+                  <span className="absolute -top-0.5 -right-0.5 flex h-2 w-2 2xl:static">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <Phone className="w-3.5 h-3.5 text-[#F07813] group-hover:scale-110 transition-transform flex-shrink-0" />
+                  <span className="hidden 2xl:inline font-sans font-bold tabular-nums tracking-tight text-[#102D65]">+91 83035 34063</span>
+                </a>
+
+                <a
+                  href="https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I%20would%20like%20to%20discuss%20a%20digital%20project."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Chat on WhatsApp (+91 83035 34063)"
+                  aria-label="Chat on WhatsApp with Medion Digital Media"
+                  className="w-9 h-9 rounded-full bg-[#25D366]/12 hover:bg-[#25D366] border border-[#25D366]/45 hover:border-[#25D366] text-[#15803D] hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-105 shadow-2xs cursor-pointer flex-shrink-0"
+                >
+                  <MessageCircle className="w-4 h-4 fill-current" />
+                </a>
+              </div>
             </div>
 
             {/* Mobile Menu Action Area (Quick Call, WhatsApp & Hamburger) */}

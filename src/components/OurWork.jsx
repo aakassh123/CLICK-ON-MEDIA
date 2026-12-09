@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import RevealHeading from './RevealHeading';
 import { toWebpUrl, applyImageFallback } from '../utils/seo';
-import { 
-  ArrowRight, 
+import {
+  ArrowRight,
   ExternalLink,
   Sparkles,
   TrendingUp,
@@ -15,7 +15,10 @@ import {
   MessageCircle,
   Phone,
   Layers,
-  ChevronRight
+  ChevronRight,
+  Volume2,
+  VolumeX,
+  Instagram
 } from 'lucide-react';
 import { PORTFOLIO_CATEGORIES, PROJECTS_DATA } from '../data/projectsData';
 
@@ -30,14 +33,15 @@ const CATEGORY_ICONS = {
 
 export default function OurWork({ onSelectProject, onOpenPortfolio }) {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [unmutedVideos, setUnmutedVideos] = useState({});
 
   const allProjects = useMemo(() => Object.values(PROJECTS_DATA), []);
 
   // Diverse premier flagship projects for the front page overview
   const featuredFlagships = useMemo(() => [
-    PROJECTS_DATA['shree-krishna-inn'] || PROJECTS_DATA['mapaz-hotel'], // 1. Websites: Shree Krishna Inn (Best Hotel in Gorakhpur)
+    PROJECTS_DATA['hotel-adalat'],         // 1. Websites / Hospitality: Hotel Adalat & Restaurant
     PROJECTS_DATA['agastya-yoga'],         // 2. Websites / Global: Agastya Yoga Goa (Best TTC School)
-    PROJECTS_DATA['hotel-adalat'],         // 3. Websites / Hospitality: Hotel Adalat & Restaurant
+    PROJECTS_DATA['new-spaces-interior'],  // 3. Websites / Design: New Spaces Interior
   ].filter(Boolean), []);
 
   // Filter projects based on activeCategory
@@ -61,8 +65,8 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
   };
 
   return (
-    <section 
-      id="work" 
+    <section
+      id="work"
       className="relative py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white via-[#F7F8FC]/80 to-white border-t border-slate-200/60 text-[#17233B] overflow-hidden"
     >
       {/* Background Soft Glow Accents */}
@@ -70,12 +74,12 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
       <div className="absolute bottom-1/4 left-10 w-96 h-96 bg-[#F07813]/5 rounded-full blur-3xl pointer-events-none -z-0" />
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full relative z-10">
-        
+
         {/* ===================================================================== */}
         {/* 1. SECTION HEADER (Attractive, High-Impact & Mobile-Optimized)        */}
         {/* ===================================================================== */}
         <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12 space-y-3 sm:space-y-4 relative">
-          
+
           {/* Ambient glow behind heading */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-xl h-28 bg-gradient-to-r from-[#102D65]/10 via-[#E9A52E]/10 to-[#F07813]/10 rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -117,28 +121,26 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
             {PORTFOLIO_CATEGORIES.map((cat) => {
               const Icon = CATEGORY_ICONS[cat.id] || Sparkles;
               const isActive = activeCategory === cat.id;
-              
+
               // Count for this category
-              const count = cat.id === 'all' 
-                ? allProjects.length 
+              const count = cat.id === 'all'
+                ? allProjects.length
                 : allProjects.filter(p => p.categoryKey === cat.id).length;
 
               return (
                 <button
                   key={cat.id}
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-heading font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 flex-shrink-0 min-h-[42px] ${
-                    isActive
+                  className={`px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-heading font-bold transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 flex-shrink-0 min-h-[42px] ${isActive
                       ? 'bg-[#102D65] text-white shadow-md ring-2 ring-[#F07813]/60 scale-[1.02]'
                       : 'bg-white hover:bg-[#F7F8FC] text-[#17233B] hover:text-[#102D65] border border-slate-200/90 shadow-2xs'
-                  }`}
+                    }`}
                 >
                   <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0 ${isActive ? 'text-[var(--brand-orange)]' : 'text-slate-400'}`} />
                   <span className="hidden sm:inline">{cat.label}</span>
                   <span className="sm:hidden">{cat.shortLabel}</span>
-                  <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
-                  }`}>
+                  <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+                    }`}>
                     {count}
                   </span>
                 </button>
@@ -153,28 +155,71 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {displayedProjects.map((project) => {
             const Icon = CATEGORY_ICONS[project.categoryKey] || Globe;
+            const isSoftware = project.categoryKey === 'software';
+            const hasPlayableVideo = Boolean(
+              project.videoUrl &&
+                (project.categoryKey === 'video-editing' || project.categoryKey === 'social-media')
+            );
             return (
               <div
                 key={project.id}
-                onClick={() => onSelectProject && onSelectProject(project)}
-                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 hover:border-[var(--brand-orange)]/60 hover:ring-2 hover:ring-[var(--brand-orange)]/30 hover:shadow-2xl bg-white hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer"
+                onClick={isSoftware ? undefined : () => onSelectProject && onSelectProject(project)}
+                className={`group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 bg-white transition-all duration-300 flex flex-col justify-between ${
+                  isSoftware
+                    ? 'cursor-default'
+                    : 'hover:border-[var(--brand-orange)]/60 hover:ring-2 hover:ring-[var(--brand-orange)]/30 hover:shadow-2xl hover:-translate-y-1.5 cursor-pointer'
+                }`}
               >
-                {/* 1. TOP SECTION: High-Resolution Image Thumbnail with Badges */}
+                {/* 1. TOP SECTION: High-Resolution Media (Video for Reels & Social Media Reels, Image otherwise) */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900 rounded-t-2xl sm:rounded-t-3xl">
-                  <picture className="w-full h-full block">
-                    <source srcSet={toWebpUrl(project.image)} type="image/webp" />
-                    <img
-                      src={project.image}
-                      alt={`${project.title} — ${project.categoryLabel} by Medion Digital Media Pvt. Ltd. Gorakhpur`}
-                      onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
-                      className="w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-700 ease-out"
-                      loading="lazy"
-                      decoding="async"
-                      width="800"
-                      height="500"
-                    />
-                  </picture>
-                  
+                  {hasPlayableVideo ? (
+                    <>
+                      <video
+                        src={project.videoUrl}
+                        poster={project.image}
+                        autoPlay
+                        loop
+                        muted={!unmutedVideos[project.id]}
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover object-center"
+                      />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setUnmutedVideos((prev) => ({
+                            ...prev,
+                            [project.id]: !prev[project.id]
+                          }));
+                        }}
+                        title={unmutedVideos[project.id] ? 'Mute video' : 'Unmute video'}
+                        aria-label={unmutedVideos[project.id] ? 'Mute video' : 'Unmute video'}
+                        className="absolute bottom-2.5 right-2.5 z-30 w-8 h-8 rounded-full bg-black/70 hover:bg-[#F07813] text-white flex items-center justify-center backdrop-blur-md border border-white/25 transition-colors cursor-pointer"
+                      >
+                        {unmutedVideos[project.id] ? (
+                          <Volume2 className="w-4 h-4" />
+                        ) : (
+                          <VolumeX className="w-4 h-4" />
+                        )}
+                      </button>
+                    </>
+                  ) : (
+                    <picture className="w-full h-full block">
+                      <source srcSet={toWebpUrl(project.image)} type="image/webp" />
+                      <img
+                        src={project.image}
+                        alt={`${project.title} — ${project.categoryLabel} by Medion Digital Media Pvt. Ltd. Gorakhpur`}
+                        onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
+                        className={`w-full h-full object-cover object-center ${isSoftware ? '' : 'group-hover:scale-106 transition-transform duration-700 ease-out'}`}
+                        loading="lazy"
+                        decoding="async"
+                        width="800"
+                        height="500"
+                      />
+                    </picture>
+                  )}
+
                   {/* Subtle Gradient Vignette */}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-black/10 pointer-events-none" />
 
@@ -195,7 +240,7 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
                   </div>
 
                   {/* Bottom Strip on Image: Client & Number */}
-                  <div className="absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between text-[11px] text-white">
+                  <div className={`absolute bottom-2.5 left-3 right-3 z-10 flex items-center justify-between text-[11px] text-white ${hasPlayableVideo ? 'pr-10' : ''}`}>
                     <span className="font-mono text-[#E9A52E] font-bold uppercase tracking-wider text-[10px] sm:text-[11px] truncate max-w-[75%]">
                       Client: {project.client}
                     </span>
@@ -204,13 +249,15 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
                     </span>
                   </div>
 
-                  {/* Hover Overlay Button */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-xs z-20">
-                    <div className="px-4 py-2 rounded-full bg-[var(--brand-orange)] text-white text-xs font-heading font-bold flex items-center gap-2 shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                      <span>View Dedicated Case Study</span>
-                      <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
+                  {/* Hover Overlay Button (Hidden on non-clickable Software cards) */}
+                  {!isSoftware && (
+                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-xs z-20">
+                      <div className="px-4 py-2 rounded-full bg-[var(--brand-orange)] text-white text-xs font-heading font-bold flex items-center gap-2 shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                        <span>View Dedicated Case Study</span>
+                        <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
 
                 {/* 2. MIDDLE SECTION: Content, Title, Description & Tags */}
@@ -250,6 +297,31 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
                       )}
                     </div>
                   </div>
+                  {/* Direct Social / Website Links */}
+                  {project.socialUrl && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1" onClick={(e) => e.stopPropagation()}>
+                      <a
+                        href={project.socialUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white text-[10px] font-heading font-bold shadow-2xs hover:opacity-90 transition-opacity"
+                      >
+                        <Instagram className="w-3 h-3" />
+                        <span>Social Page</span>
+                      </a>
+                      {project.liveUrl && project.liveUrl !== project.socialUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F3F6FB] hover:bg-[#102D65] text-[#102D65] hover:text-white border border-[#102D65]/20 text-[10px] font-heading font-bold transition-colors"
+                        >
+                          <Globe className="w-3 h-3" />
+                          <span>Website</span>
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {/* 3. BOTTOM SECTION: Action Bar */}
@@ -259,32 +331,38 @@ export default function OurWork({ onSelectProject, onOpenPortfolio }) {
                     <span>Verified Result</span>
                   </span>
 
-                  <div className="flex items-center gap-2">
-                    {project.liveUrl && (
+                  {isSoftware ? (
+                    <span className="text-[11px] font-heading font-semibold text-slate-400">
+                      Enterprise Software
+                    </span>
+                  ) : (
+                    <div className="flex items-center gap-2">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="p-1.5 rounded-lg bg-white hover:bg-blue-50 text-slate-600 hover:text-[var(--primary-blue)] border border-slate-200/80 transition-all shadow-2xs"
+                          title={project.liveUrl === project.socialUrl ? `Open ${project.title} social media page` : `Visit ${project.title} live website`}
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
                       <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="p-1.5 rounded-lg bg-white hover:bg-blue-50 text-slate-600 hover:text-[var(--primary-blue)] border border-slate-200/80 transition-all shadow-2xs"
-                        title={`Visit ${project.title} live website`}
+                        href={`/projects/${project.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onSelectProject && onSelectProject(project);
+                        }}
+                        className="font-heading font-bold text-xs text-[var(--brand-orange)] group-hover:translate-x-1 transition-transform flex items-center gap-1"
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>View Case Study</span>
+                        <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
                       </a>
-                    )}
-                    <a
-                      href={`/projects/${project.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        onSelectProject && onSelectProject(project);
-                      }}
-                      className="font-heading font-bold text-xs text-[var(--brand-orange)] group-hover:translate-x-1 transition-transform flex items-center gap-1"
-                    >
-                      <span>View Case Study</span>
-                      <ArrowRight className="w-3.5 h-3.5 flex-shrink-0" />
-                    </a>
-                  </div>
+                    </div>
+                  )}
                 </div>
 
               </div>

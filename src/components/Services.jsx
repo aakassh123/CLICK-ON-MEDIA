@@ -646,9 +646,9 @@ export default function Services({ onSelectService, onOpenQuote }) {
 
         {/* Grand Headline: Authoritative Navy Blue with Selective Orange Accent */}
         <RevealHeading tag="h2" delay={120} direction="up" blur={true} className="text-3xl sm:text-5xl md:text-6xl font-black text-[#102D65] tracking-tight leading-[1.12] font-heading max-w-4xl mx-auto">
-          Digital Marketing, Web &amp; Software for{' '}
+          We are providing all types of{' '}
           <span className="text-[#F07813]">
-            Gorakhpur Businesses
+            digital media services.
           </span>
         </RevealHeading>
 

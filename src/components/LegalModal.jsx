@@ -86,7 +86,7 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
               <div className="p-4 rounded-2xl bg-[#F7F8FC] border border-slate-200 text-xs space-y-1 text-slate-600">
                 <span className="font-bold text-[#102D65] block">Grievance &amp; Privacy Officer Contact:</span>
                 <p>Medion Digital Media Pvt. Ltd. • Mohaddipur, Gorakhpur, Uttar Pradesh 273008, India</p>
-                <p>Email: <a href="mailto:info@clickonmedia.in" className="text-[var(--primary-blue)] font-semibold">info@clickonmedia.in</a> • Phone: +91 83035 34063</p>
+                <p>Email: <a href="mailto:info@mediondigitalmedia.com" className="text-[var(--primary-blue)] font-semibold">info@mediondigitalmedia.com</a> • Support: <a href="mailto:support@mediondigitalmedia.com" className="text-[var(--primary-blue)] font-semibold">support@mediondigitalmedia.com</a> • Phone: +91 83035 34063</p>
               </div>
             </>
           ) : (
@@ -124,7 +124,7 @@ export default function LegalModal({ isOpen, onClose, activeTab = 'privacy' }) {
               <div className="p-4 rounded-2xl bg-[#F7F8FC] border border-slate-200 text-xs space-y-1 text-slate-600">
                 <span className="font-bold text-[#102D65] block">Jurisdiction &amp; Commercial Office:</span>
                 <p>Governed in accordance with the laws of India. Legal jurisdiction: Gorakhpur, Uttar Pradesh.</p>
-                <p>Email: <a href="mailto:info@clickonmedia.in" className="text-[var(--primary-blue)] font-semibold">info@clickonmedia.in</a> • Phone: +91 83035 34063</p>
+                <p>Email: <a href="mailto:info@mediondigitalmedia.com" className="text-[var(--primary-blue)] font-semibold">info@mediondigitalmedia.com</a> • Support: <a href="mailto:support@mediondigitalmedia.com" className="text-[var(--primary-blue)] font-semibold">support@mediondigitalmedia.com</a> • Phone: +91 83035 34063</p>
               </div>
             </>
           )}

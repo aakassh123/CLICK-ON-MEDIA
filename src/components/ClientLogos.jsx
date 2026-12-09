@@ -43,40 +43,78 @@ export default function ClientLogos() {
       type: 'Sun Control & Glass Films'
     },
     {
-      name: 'ERA OF EDUCATION',
-      sub: 'LEARNING ECOSYSTEM',
+      name: 'HOTEL ADALAT & RESTAURANT',
+      sub: 'HANDI SPECIALIST • GORAKHPUR',
+      url: 'https://adalatrestaurant.com',
       icon: (
         <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="2.2">
-          <path d="M20 6L6 14L20 22L34 14L20 6Z" />
-          <path d="M10 18V26C10 26 14 30 20 30C26 30 30 26 30 26V18" />
-          <path d="M34 14V24" />
+          <path d="M10 22C10 16.5 14.5 13 20 13C25.5 13 30 16.5 30 22H10Z" />
+          <path d="M20 9V13" strokeLinecap="round" />
+          <path d="M7 25H33" strokeLinecap="round" />
+          <path d="M12 29H28" strokeLinecap="round" opacity="0.7" />
         </svg>
       ),
-      type: 'EdTech & Learning'
+      type: 'Hospitality & Dining'
     },
     {
-      name: 'Shivoy Distributors',
-      sub: 'SUPPLY CHAIN',
+      name: 'USHA G TVS',
+      sub: 'AUTHORIZED TVS SHOWROOM',
       icon: (
         <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="2.2">
-          <rect x="6" y="10" width="28" height="20" rx="3" />
-          <path d="M6 16H34" />
-          <circle cx="14" cy="23" r="2" fill="currentColor" />
-          <circle cx="26" cy="23" r="2" fill="currentColor" />
+          <circle cx="11" cy="27" r="5" />
+          <circle cx="29" cy="27" r="5" />
+          <path d="M11 27L17 17H25L29 27M17 17L21 27H29" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M23 13H28" strokeLinecap="round" />
         </svg>
       ),
-      type: 'Distribution & Trade'
+      type: 'Automobile Showroom'
     },
     {
-      name: 'BWS',
-      sub: 'Barkat Welfare Society',
+      name: 'HOTEL DEVKI INN',
+      sub: 'LUXURY BANQUET & DINING',
       icon: (
-        <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor">
-          <path d="M20 8C22 5 26 5 28 8C31 12 28 17 20 24C12 17 9 12 12 8C14 5 18 5 20 8Z" />
-          <path d="M10 28H30V32H10V28Z" />
+        <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="2.2">
+          <path d="M9 31V13L20 8L31 13V31" strokeLinejoin="round" />
+          <path d="M6 31H34" strokeLinecap="round" />
+          <path d="M15 18H18M22 18H25M15 23H18M22 23H25" strokeLinecap="round" />
         </svg>
       ),
-      type: 'Non-Profit & NGO'
+      type: 'Hotel & Banquet'
+    },
+    {
+      name: 'MADHAV PUBLIC SCHOOL',
+      sub: 'CBSE 10+2 CAMPUS',
+      icon: (
+        <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="2.2">
+          <path d="M20 7L6 14L20 21L34 14L20 7Z" strokeLinejoin="round" />
+          <path d="M11 17V25C11 25 15 29 20 29C25 29 29 25 29 25V17" strokeLinecap="round" />
+          <path d="M33 15V24" strokeLinecap="round" />
+        </svg>
+      ),
+      type: 'Education & School'
+    },
+    {
+      name: 'SHRI GANGA FURNITURE',
+      sub: 'SLEEPWELL SHOPPE & FURNITURE',
+      icon: (
+        <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="2.2">
+          <path d="M8 22V17C8 15.9 8.9 15 10 15H30C31.1 15 32 15.9 32 17V22" strokeLinejoin="round" />
+          <rect x="6" y="22" width="28" height="7" rx="2" />
+          <path d="M10 29V32M30 29V32" strokeLinecap="round" />
+        </svg>
+      ),
+      type: 'Home & Temple Furniture'
+    },
+    {
+      name: 'BATIPUR',
+      sub: 'HERITAGE DINING • GORAKHPUR',
+      icon: (
+        <svg viewBox="0 0 40 40" className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="2.2">
+          <path d="M12 10V19C12 22 14 23 15 23V31M15 10V19M18 10V19C18 22 16 23 15 23" strokeLinecap="round" />
+          <path d="M27 10V31M27 10C30 12 31 16 27 20" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ),
+      type: 'Traditional Restaurant'
     }
   ];
 

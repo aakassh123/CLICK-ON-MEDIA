@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -23,9 +23,7 @@ import RevealHeading from './RevealHeading';
 import {
   PR_HERO_DATA,
   PR_SERVICES,
-  PR_WHY_CHOOSE,
-  PR_PORTFOLIO_CATEGORIES,
-  PR_PORTFOLIO_ITEMS
+  PR_WHY_CHOOSE
 } from '../data/prManagementData';
 import { submitEnquiry } from '../services/apiService';
 import { toWebpUrl, applyImageFallback } from '../utils/seo';
@@ -44,13 +42,12 @@ export default function PRManagementPage({
   onOpenPortfolio,
   onOpenPRManagement
 }) {
-  const [activePortfolioCat, setActivePortfolioCat] = useState('All');
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     organization: '',
-    serviceFocus: 'Media & Press Relations',
+    serviceFocus: PR_SERVICES[0].title,
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -62,11 +59,6 @@ export default function PRManagementPage({
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
-  const filteredPortfolio = useMemo(() => {
-    if (activePortfolioCat === 'All') return PR_PORTFOLIO_ITEMS;
-    return PR_PORTFOLIO_ITEMS.filter((item) => item.category === activePortfolioCat);
-  }, [activePortfolioCat]);
-
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
@@ -74,8 +66,13 @@ export default function PRManagementPage({
     }
   };
 
+  const handleEnquireService = (title) => {
+    setFormData((prev) => ({ ...prev, serviceFocus: title }));
+    scrollToSection('pr-contact');
+  };
+
   const whatsappDirectUrl = `https://wa.me/918303534063?text=${encodeURIComponent(
-    `Hi Medion Digital Media Pvt. Ltd., I would like to discuss Political PR & Media Management (${formData.serviceFocus || 'Services'}).`
+    `नमस्ते मेडियन डिजिटल मीडिया प्रा. लि., मुझे पॉलिटिकल पीआर एवं मीडिया मैनेजमेंट (${formData.serviceFocus || 'सेवाओं'}) के बारे में जानकारी चाहिए।`
   )}`;
 
   const handleSubmit = async (e) => {
@@ -102,7 +99,7 @@ export default function PRManagementPage({
     } else {
       setSubmitError(
         result.error ||
-          'Direct submission failed. Please connect with our team via WhatsApp or Phone.'
+          'सीधा सबमिशन पूरा नहीं हो सका। कृपया WhatsApp या फोन के माध्यम से हमारी टीम से संपर्क करें।'
       );
     }
   };
@@ -168,7 +165,7 @@ export default function PRManagementPage({
                     onClick={() => scrollToSection('pr-services')}
                     className="btn-primary text-xs sm:text-base !py-3 sm:!py-3.5 !px-6 sm:!px-8 group justify-center"
                   >
-                    <span>Explore Our Services</span>
+                    <span>हमारी सेवाएं देखें</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </button>
 
@@ -177,7 +174,7 @@ export default function PRManagementPage({
                     onClick={() => scrollToSection('pr-contact')}
                     className="btn-secondary text-xs sm:text-base !py-3 sm:!py-3.5 !px-6 sm:!px-8 justify-center"
                   >
-                    <span>Contact Us</span>
+                    <span>संपर्क करें</span>
                   </button>
                 </div>
               </div>
@@ -209,7 +206,7 @@ export default function PRManagementPage({
         </section>
 
         {/* ================================================================= */}
-        {/* 2. OUR SERVICES (8 IMAGE-BASED CARDS)                             */}
+        {/* 2. OUR SERVICES (8 SPLIT CARDS - IMAGE ONE SIDE, CONTENT OTHER)   */}
         {/* ================================================================= */}
         <section
           id="pr-services"
@@ -219,64 +216,134 @@ export default function PRManagementPage({
             <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F8FC] border border-[#102D65]/15 text-xs font-semibold text-[#102D65]">
                 <Sparkles className="w-3.5 h-3.5 text-[#F07813]" />
-                <span className="text-[#F07813] uppercase tracking-wider font-bold text-[11px]">
-                  Our Services
+                <span className="text-[#F07813] tracking-wide font-bold text-xs">
+                  हमारी सेवाएं
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#102D65] tracking-tight font-heading">
-                PR &amp; Media Services for{' '}
-                <span className="text-[#F07813]">Public Representatives</span>
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#102D65] tracking-tight font-heading leading-tight">
+                जनप्रतिनिधियों के लिए संपूर्ण{' '}
+                <span className="text-[#F07813]">पीआर और मीडिया सेवाएं</span>
               </h2>
 
               <p className="text-sm sm:text-base text-[#64748B] font-medium leading-relaxed">
-                Structured public relations, field event coverage, press coordination, and digital communication tailored for political offices and leaders.
+                मीडिया तालमेल, कार्यक्रम कवरेज, सोशल मीडिया और डिजिटल प्रचार की सभी सेवाएं आसान और व्यवस्थित तरीके से।
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-              {PR_SERVICES.map((srv) => (
-                <article
-                  key={srv.id}
-                  className="card-theme overflow-hidden flex flex-col justify-between bg-white group"
-                >
-                  <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F7F8FC] border-b border-slate-100">
-                      <picture className="w-full h-full block">
-                        <source srcSet={toWebpUrl(srv.image)} type="image/webp" />
-                        <img
-                          src={srv.image}
-                          alt={srv.imageAlt}
-                          onError={(e) => applyImageFallback(e, '/services/service-social-media.jpg')}
-                          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                          decoding="async"
-                          width="640"
-                          height="400"
-                        />
-                      </picture>
-                    </div>
+            <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
+              {PR_SERVICES.map((srv, index) => {
+                const serviceNum = String(index + 1).padStart(2, '0');
+                const isEven = index % 2 === 1;
+                const cardBgClass = isEven ? 'bg-[#FFF7EE]' : 'bg-[#F2F6FC]';
+                const cardBorderClass = isEven
+                  ? 'border-[#F07813]/20 hover:border-[#F07813]/45'
+                  : 'border-[#102D65]/12 hover:border-[#102D65]/30';
+                const cornerBgClass = isEven ? 'bg-[#FFF7EE]' : 'bg-[#F2F6FC]';
 
-                    <div className="p-5 space-y-3">
-                      <h3 className="text-base sm:text-lg font-heading font-extrabold text-[#102D65] group-hover:text-[#F07813] transition-colors leading-snug">
-                        {srv.title}
-                      </h3>
+                return (
+                  <article
+                    key={srv.id}
+                    className={`w-full lg:w-[88%] xl:w-[82%] ${
+                      isEven ? 'lg:ml-auto' : 'lg:mr-auto'
+                    } rounded-3xl border ${cardBorderClass} ${cardBgClass} shadow-[0_14px_40px_-14px_rgba(16,45,101,0.12)] hover:shadow-[0_22px_50px_-14px_rgba(16,45,101,0.2)] transition-all duration-300 overflow-hidden group`}
+                  >
+                    <div className="grid grid-cols-1 md:grid-cols-12 items-center">
+                      {/* Content Side (Heading + 4 Bullet Points + Pill CTA) */}
+                      <div
+                        className={`order-2 ${
+                          isEven ? 'md:order-2' : 'md:order-1'
+                        } md:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-5`}
+                      >
+                        <div className="space-y-3.5">
+                          {/* Small Top Brand / Service Tag Row */}
+                          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-heading font-bold text-[#102D65]/80">
+                            <span className="grid grid-cols-2 gap-0.5 flex-shrink-0" aria-hidden="true">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#102D65]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#F07813]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#E9A52E]" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#102D65]" />
+                            </span>
+                            <span>
+                              {serviceNum} • {srv.tag}
+                            </span>
+                          </div>
 
-                      <ul className="space-y-2">
-                        {srv.points.map((point, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-2 text-xs sm:text-[13px] text-[#64748B] font-medium leading-snug"
+                          {/* Bold Heading & Short Line */}
+                          <div className="space-y-2">
+                            <h3 className="text-2xl sm:text-3xl font-heading font-black text-[#102D65] leading-tight">
+                              {srv.title}
+                            </h3>
+                            <p className="text-sm sm:text-[15px] text-[#475569] font-medium leading-relaxed">
+                              {srv.summary}
+                            </p>
+                          </div>
+
+                          {/* 4 Clear Bullet Points */}
+                          <ul className="space-y-2.5 pt-1">
+                            {srv.points.map((point, idx) => (
+                              <li
+                                key={idx}
+                                className="flex items-start gap-2.5 text-sm sm:text-[15px] text-[#17233B] font-semibold leading-snug"
+                              >
+                                <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#F07813] flex-shrink-0 mt-0.5" />
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        {/* Pill CTA Button */}
+                        <div className="pt-1">
+                          <button
+                            type="button"
+                            onClick={() => handleEnquireService(srv.title)}
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border-2 border-[#102D65] text-[#102D65] hover:bg-[#102D65] hover:text-white font-heading font-bold text-xs sm:text-sm shadow-xs transition-all duration-200 cursor-pointer group/btn"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#F07813] flex-shrink-0 mt-0.5" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
+                            <span>जानकारी लें</span>
+                            <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Image Side (Big Curved Organic Cutout Photo Frame) */}
+                      <div
+                        className={`order-1 ${
+                          isEven ? 'md:order-1' : 'md:order-2'
+                        } md:col-span-6 p-3 sm:p-4 lg:p-5 h-full flex items-stretch`}
+                      >
+                        <div className="relative w-full aspect-[16/10] md:aspect-auto md:min-h-[340px] rounded-[24px] sm:rounded-[30px] overflow-hidden bg-slate-200 shadow-md">
+                          <picture className="w-full h-full block">
+                            <source srcSet={toWebpUrl(srv.image)} type="image/webp" />
+                            <img
+                              src={srv.image}
+                              alt={srv.imageAlt}
+                              onError={(e) => applyImageFallback(e, '/services/service-social-media.jpg')}
+                              className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                              loading="lazy"
+                              decoding="async"
+                              width="900"
+                              height="620"
+                            />
+                          </picture>
+
+                          {/* Subtle organic cutout corner badge matching card background */}
+                          <div
+                            className={`flex items-center gap-1.5 absolute bottom-0 ${
+                              isEven
+                                ? 'right-0 rounded-tl-[22px]'
+                                : 'left-0 rounded-tr-[22px]'
+                            } ${cornerBgClass} px-4 pt-2.5 pb-1.5 text-[11px] font-heading font-extrabold text-[#102D65]`}
+                          >
+                            <span className="w-2 h-2 rounded-full bg-[#F07813]" />
+                            <span>सेवा {serviceNum} / 08</span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -291,10 +358,10 @@ export default function PRManagementPage({
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto space-y-3 mb-10 sm:mb-12">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#102D65] tracking-tight font-heading">
-                Why Choose <span className="text-[#F07813]">Our Company?</span>
+                हमारी कंपनी को <span className="text-[#F07813]">क्यों चुनें?</span>
               </h2>
               <p className="text-sm sm:text-base text-[#64748B] font-medium">
-                Consistent, dependable media support built around organized communication and clean execution.
+                स्पष्ट कार्ययोजना, समय पर डिलीवरी और भरोसेमंद मीडिया सहयोग।
               </p>
             </div>
 
@@ -325,100 +392,7 @@ export default function PRManagementPage({
         </section>
 
         {/* ================================================================= */}
-        {/* 4. OUR WORK / PORTFOLIO                                           */}
-        {/* ================================================================= */}
-        <section
-          id="pr-portfolio"
-          className="py-14 sm:py-18 lg:py-22 bg-white border-b border-slate-200/70"
-        >
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto space-y-3 mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F7F8FC] border border-[#102D65]/15 text-xs font-semibold text-[#102D65]">
-                <span className="w-2 h-2 rounded-full bg-[#E9A52E]" />
-                <span className="text-[#102D65] uppercase tracking-wider font-bold text-[11px]">
-                  Portfolio &amp; Sample Showcase
-                </span>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#102D65] tracking-tight font-heading">
-                Our Work &amp; <span className="text-[#F07813]">PR Showcase</span>
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#64748B] font-medium">
-                Sample layouts representing our deliverables across Media Coverage, Event Photography, Video Production, Social Media Designs, and Press Releases.
-              </p>
-            </div>
-
-            {/* Category Filter Tabs */}
-            <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8">
-              {PR_PORTFOLIO_CATEGORIES.map((cat) => {
-                const isActive = activePortfolioCat === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setActivePortfolioCat(cat)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap flex-shrink-0 cursor-pointer ${
-                      isActive
-                        ? 'bg-[#102D65] text-white shadow-sm ring-2 ring-[#F07813]/60'
-                        : 'bg-[#F7F8FC] hover:bg-slate-100 text-[#17233B] border border-slate-200/90'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Portfolio Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredPortfolio.map((item) => (
-                <article
-                  key={item.id}
-                  className="card-theme overflow-hidden bg-white flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
-                      <picture className="w-full h-full block">
-                        <source srcSet={toWebpUrl(item.image)} type="image/webp" />
-                        <img
-                          src={item.image}
-                          alt={item.imageAlt}
-                          onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
-                          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                          decoding="async"
-                          width="800"
-                          height="500"
-                        />
-                      </picture>
-                      <div className="absolute top-3 left-3">
-                        <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[10px] font-heading font-extrabold uppercase tracking-wider text-[#102D65] shadow-xs">
-                          {item.category}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="p-5 space-y-2">
-                      <span className="text-[11px] font-mono font-bold text-[#F07813] uppercase tracking-wider block">
-                        {item.subtitle}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-heading font-extrabold text-[#102D65] leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed">
-                        {item.summary}
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================= */}
-        {/* 5. CONTACT SECTION                                                */}
+        {/* 4. CONTACT SECTION                                                */}
         {/* ================================================================= */}
         <section
           id="pr-contact"
@@ -431,18 +405,18 @@ export default function PRManagementPage({
                 <div className="space-y-3">
                   <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#102D65]/15 text-xs font-semibold text-[#102D65]">
                     <span className="w-2 h-2 rounded-full bg-[#F07813]" />
-                    <span className="uppercase tracking-wider font-bold text-[11px] text-[#102D65]">
-                      Connect With Medion
+                    <span className="tracking-wide font-bold text-xs text-[#102D65]">
+                      मेडियन से जुड़ें
                     </span>
                   </div>
 
                   <h2 className="text-3xl sm:text-4xl font-black text-[#102D65] tracking-tight font-heading">
-                    LET&apos;S WORK{' '}
-                    <span className="text-[#F07813]">TOGETHER</span>
+                    आइए साथ मिलकर{' '}
+                    <span className="text-[#F07813]">काम करें</span>
                   </h2>
 
                   <p className="text-sm sm:text-base text-[#64748B] leading-relaxed font-medium">
-                    Looking for professional Political PR and Media Management Services? Connect with our team to discuss your requirements.
+                    क्या आप अपने कार्यालय या जन-संपर्क के लिए प्रोफेशनल पॉलिटिकल पीआर और मीडिया मैनेजमेंट सेवाएं चाहते हैं? आज ही हमारी टीम से बात करें।
                   </p>
                 </div>
 
@@ -456,8 +430,8 @@ export default function PRManagementPage({
                       <Phone className="w-4 h-4 text-[#F07813]" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] block">
-                        Contact Number
+                      <span className="text-xs font-bold text-[#64748B] block">
+                        संपर्क नंबर
                       </span>
                       <span className="text-sm font-heading font-bold text-[#102D65]">
                         +91 83035 34063 / +91 79053 82491
@@ -465,33 +439,36 @@ export default function PRManagementPage({
                     </div>
                   </a>
 
-                  <a
-                    href="mailto:info@clickonmedia.in"
-                    className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#F07813]/50 shadow-2xs flex items-center gap-3.5 transition-all"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#102D65]/8 text-[#102D65] flex items-center justify-center flex-shrink-0">
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200/90 hover:border-[#F07813]/50 shadow-2xs flex items-start gap-3.5 transition-all">
+                    <div className="w-10 h-10 rounded-xl bg-[#102D65]/8 text-[#102D65] flex items-center justify-center flex-shrink-0 mt-0.5">
                       <Mail className="w-4 h-4 text-[#F07813]" />
                     </div>
-                    <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] block">
-                        Business Email
+                    <div className="space-y-0.5">
+                      <span className="text-xs font-bold text-[#64748B] block">
+                        बिज़नेस ईमेल
                       </span>
-                      <span className="text-sm font-heading font-bold text-[#102D65]">
-                        info@clickonmedia.in
-                      </span>
+                      <a href="mailto:info@mediondigitalmedia.com" className="block text-sm font-heading font-bold text-[#102D65] hover:text-[#F07813] transition-colors">
+                        info@mediondigitalmedia.com
+                      </a>
+                      <a href="mailto:support@mediondigitalmedia.com" className="block text-xs font-heading font-semibold text-[#475569] hover:text-[#F07813] transition-colors">
+                        support@mediondigitalmedia.com
+                      </a>
+                      <a href="mailto:mediondigitalmedia@gmail.com" className="block text-xs font-heading font-semibold text-[#64748B] hover:text-[#F07813] transition-colors">
+                        mediondigitalmedia@gmail.com
+                      </a>
                     </div>
-                  </a>
+                  </div>
 
                   <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex items-start gap-3.5">
                     <div className="w-10 h-10 rounded-xl bg-[#102D65]/8 text-[#102D65] flex items-center justify-center flex-shrink-0 mt-0.5">
                       <MapPin className="w-4 h-4 text-[#F07813]" />
                     </div>
                     <div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#64748B] block">
-                        Office Address
+                      <span className="text-xs font-bold text-[#64748B] block">
+                        कार्यालय का पता
                       </span>
                       <span className="text-xs sm:text-sm font-medium text-[#17233B] leading-relaxed block">
-                        Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008
+                        अदालत रेस्टोरेंट के पास, पीपल डाड़ा, श्री गंगा तिराहा, मोहद्दीपुर, गोरखपुर, उत्तर प्रदेश 273008
                       </span>
                     </div>
                   </div>
@@ -505,7 +482,7 @@ export default function PRManagementPage({
                   className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5b] text-white font-heading font-bold text-sm shadow-md transition-all hover:-translate-y-0.5"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>WhatsApp Us: +91 83035 34063</span>
+                  <span>WhatsApp पर बात करें: +91 83035 34063</span>
                 </a>
               </div>
 
@@ -519,14 +496,14 @@ export default function PRManagementPage({
                       </div>
                       {referenceId && (
                         <span className="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-xs font-bold">
-                          Reference ID: {referenceId}
+                          रेफरेंस आईडी: {referenceId}
                         </span>
                       )}
                       <h3 className="text-2xl font-heading font-extrabold text-[#102D65]">
-                        Inquiry Received
+                        आपकी जानकारी मिल गई है
                       </h3>
                       <p className="text-sm text-[#64748B] max-w-md mx-auto">
-                        Thank you, <span className="font-semibold text-[#102D65]">{formData.name}</span>. Our PR &amp; Media Management team will review your requirements and contact you shortly.
+                        धन्यवाद, <span className="font-semibold text-[#102D65]">{formData.name}</span> जी। हमारी पीआर एवं मीडिया टीम आपकी आवश्यकता देखकर जल्द ही आपसे संपर्क करेगी।
                       </p>
                       <button
                         type="button"
@@ -537,23 +514,23 @@ export default function PRManagementPage({
                             phone: '',
                             email: '',
                             organization: '',
-                            serviceFocus: 'Media & Press Relations',
+                            serviceFocus: PR_SERVICES[0].title,
                             message: ''
                           });
                         }}
                         className="btn-primary text-xs !px-6"
                       >
-                        Send Another Inquiry
+                        नई पूछताछ भेजें
                       </button>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="pb-2 border-b border-slate-100">
                         <h3 className="text-lg sm:text-xl font-heading font-extrabold text-[#102D65]">
-                          Discuss Your PR &amp; Media Requirements
+                          अपनी पीआर और मीडिया आवश्यकता बताएं
                         </h3>
                         <p className="text-xs text-[#64748B] mt-0.5">
-                          Fill in your details and our team will get in touch with a clear plan.
+                          नीचे अपनी जानकारी भरें, हमारी टीम जल्द ही आपसे संपर्क करेगी।
                         </p>
                       </div>
 
@@ -561,7 +538,7 @@ export default function PRManagementPage({
                         <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1.5">
                           <div className="flex items-center gap-1.5 font-bold">
                             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
-                            <span>Submission Notice</span>
+                            <span>सबमिशन सूचना</span>
                           </div>
                           <p>{submitError}</p>
                           <a
@@ -571,7 +548,7 @@ export default function PRManagementPage({
                             className="inline-flex items-center gap-1 font-bold text-emerald-700 underline"
                           >
                             <MessageCircle className="w-3.5 h-3.5" />
-                            <span>Send via WhatsApp instead &rarr;</span>
+                            <span>इसके बजाय WhatsApp से भेजें &rarr;</span>
                           </a>
                         </div>
                       )}
@@ -579,21 +556,21 @@ export default function PRManagementPage({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-heading font-bold text-[#102D65] mb-1">
-                            Full Name *
+                            पूरा नाम *
                           </label>
                           <input
                             type="text"
                             required
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            placeholder="Your name or representative name"
+                            placeholder="अपना या प्रतिनिधि का नाम लिखें"
                             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F7F8FC] text-sm text-[#17233B] focus:outline-none focus:border-[#102D65] focus:bg-white transition-colors"
                           />
                         </div>
 
                         <div>
                           <label className="block text-xs font-heading font-bold text-[#102D65] mb-1">
-                            Phone / WhatsApp Number *
+                            फोन / WhatsApp नंबर *
                           </label>
                           <input
                             type="tel"
@@ -609,7 +586,7 @@ export default function PRManagementPage({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-heading font-bold text-[#102D65] mb-1">
-                            Email Address
+                            ईमेल पता
                           </label>
                           <input
                             type="email"
@@ -622,13 +599,13 @@ export default function PRManagementPage({
 
                         <div>
                           <label className="block text-xs font-heading font-bold text-[#102D65] mb-1">
-                            Office / Constituency / Organization
+                            कार्यालय / क्षेत्र / संस्था का नाम
                           </label>
                           <input
                             type="text"
                             value={formData.organization}
                             onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
-                            placeholder="Office or Organization name"
+                            placeholder="कार्यालय या क्षेत्र का नाम"
                             className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F7F8FC] text-sm text-[#17233B] focus:outline-none focus:border-[#102D65] focus:bg-white transition-colors"
                           />
                         </div>
@@ -636,7 +613,7 @@ export default function PRManagementPage({
 
                       <div>
                         <label className="block text-xs font-heading font-bold text-[#102D65] mb-1">
-                          Primary Service Requirement
+                          मुख्य सेवा चुनें
                         </label>
                         <select
                           value={formData.serviceFocus}
@@ -648,21 +625,21 @@ export default function PRManagementPage({
                               {srv.title}
                             </option>
                           ))}
-                          <option value="Complete PR & Media Management">
-                            Complete PR &amp; Media Management
+                          <option value="संपूर्ण पीआर एवं मीडिया मैनेजमेंट">
+                            संपूर्ण पीआर एवं मीडिया मैनेजमेंट
                           </option>
                         </select>
                       </div>
 
                       <div>
                         <label className="block text-xs font-heading font-bold text-[#102D65] mb-1">
-                          Requirements &amp; Notes
+                          आवश्यकता और विवरण
                         </label>
                         <textarea
                           rows={4}
                           value={formData.message}
                           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          placeholder="Share details about media coverage, social media management, event shoots, or digital support..."
+                          placeholder="मीडिया कवरेज, सोशल मीडिया, वीडियो शूट या वेबसाइट से जुड़ी अपनी आवश्यकता लिखें..."
                           className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#F7F8FC] text-sm text-[#17233B] focus:outline-none focus:border-[#102D65] focus:bg-white transition-colors resize-y"
                         />
                       </div>
@@ -675,12 +652,12 @@ export default function PRManagementPage({
                         {isSubmitting ? (
                           <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Submitting Request...</span>
+                            <span>भेजा जा रहा है...</span>
                           </>
                         ) : (
                           <>
                             <Send className="w-4 h-4" />
-                            <span>Submit PR Inquiry</span>
+                            <span>जानकारी भेजें</span>
                           </>
                         )}
                       </button>

@@ -31,7 +31,7 @@ export default function Footer({ onOpenQuote, onSelectService, onOpenPortfolio }
       setEmail('');
       setTimeout(() => setSubscribed(false), 6000);
     } else {
-      setSubscribeError(result.error || 'Subscription failed. Please contact us directly at info@clickonmedia.in.');
+      setSubscribeError(result.error || 'Subscription failed. Please contact us directly at info@mediondigitalmedia.com.');
       setTimeout(() => setSubscribeError(null), 6000);
     }
   };
@@ -71,21 +71,27 @@ export default function Footer({ onOpenQuote, onSelectService, onOpenPortfolio }
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <a 
-                  href="mailto:info@clickonmedia.in" 
+                  href="mailto:info@mediondigitalmedia.com" 
                   className="flex items-center gap-3 text-slate-700 hover:text-[var(--primary-blue)] transition-colors group"
                 >
                   <div className="w-9 h-9 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center text-[var(--brand-orange)] group-hover:scale-105 transition-transform flex-shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <span className="font-medium text-slate-900">info@clickonmedia.in</span>
+                  <span className="font-medium text-slate-900">info@mediondigitalmedia.com</span>
                 </a>
                 <a 
-                  href="mailto:clickonmedia3@gmail.com" 
-                  className="flex items-center gap-3 text-slate-700 hover:text-[var(--primary-blue)] transition-colors group text-xs sm:text-sm pl-12"
+                  href="mailto:support@mediondigitalmedia.com" 
+                  className="block text-xs sm:text-sm text-slate-600 hover:text-[var(--primary-blue)] transition-colors pl-12"
                 >
-                  <span className="text-slate-500 hover:text-[var(--primary-blue)] transition-colors">clickonmedia3@gmail.com</span>
+                  support@mediondigitalmedia.com
+                </a>
+                <a 
+                  href="mailto:mediondigitalmedia@gmail.com" 
+                  className="block text-xs sm:text-sm text-slate-500 hover:text-[var(--primary-blue)] transition-colors pl-12"
+                >
+                  mediondigitalmedia@gmail.com
                 </a>
               </div>
 
@@ -96,7 +102,7 @@ export default function Footer({ onOpenQuote, onSelectService, onOpenPortfolio }
                 <div>
                   <span className="font-semibold text-slate-900 block">Gorakhpur Headquarters:</span>
                   <a
-                    href="https://www.google.com/maps/place/Click+On+Media+-Digital+Marketing+Agency/@26.7483214,83.4117146,17z"
+                    href="https://www.google.com/maps/search/?api=1&query=26.7483214,83.4117146"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs text-slate-500 hover:text-[var(--primary-blue)] transition-colors leading-relaxed block group"
@@ -243,10 +249,10 @@ export default function Footer({ onOpenQuote, onSelectService, onOpenPortfolio }
               <div className="flex items-center gap-2">
                 {[
                   { icon: MessageCircle, href: 'https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20I%20would%20like%20to%20discuss%20a%20digital%20project.', label: 'WhatsApp' },
-                  { icon: Instagram, href: 'https://www.instagram.com/clickonmedia', label: 'Instagram' },
-                  { icon: Linkedin, href: 'https://www.linkedin.com/company/clickonmedia', label: 'LinkedIn' },
-                  { icon: Twitter, href: 'https://twitter.com/clickonmedia', label: 'Twitter' },
-                  { icon: Youtube, href: 'https://youtube.com/@clickonmedia', label: 'YouTube' },
+                  { icon: Instagram, href: 'https://www.instagram.com/mediondigitalmedia', label: 'Instagram' },
+                  { icon: Linkedin, href: 'https://www.linkedin.com/company/mediondigitalmedia', label: 'LinkedIn' },
+                  { icon: Twitter, href: 'https://twitter.com/mediondigitalmedia', label: 'Twitter' },
+                  { icon: Youtube, href: 'https://youtube.com/@mediondigitalmedia', label: 'YouTube' },
                 ].map((social, i) => {
                   const SIcon = social.icon;
                   const isWhatsApp = social.label === 'WhatsApp';

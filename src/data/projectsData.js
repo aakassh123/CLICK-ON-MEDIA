@@ -21,43 +21,6 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   // 1. WEBSITE DEVELOPMENT (Business, Hotel, Restaurant, Corporate)
   // --------------------------------------------------------------------------
-  'shree-krishna-inn': {
-    id: 'shree-krishna-inn',
-    number: '01',
-    categoryKey: 'websites',
-    category: 'Website Development',
-    categoryLabel: 'Luxury Hospitality & Direct Reservation Engine',
-    title: 'Shree Krishna Inn — Best Hotel In Gorakhpur',
-    client: 'Hotel Shree Krishna Inn',
-    year: '2024',
-    duration: '6 Weeks Sprint',
-    liveUrl: 'https://www.shreekrishnainn.com/',
-    image: '/projects/shree-krishna-inn.jpg',
-    summary: 'Direct room booking engine, banquet inquiry funnels, and local SEO domination near Nauka Vihar & Ramgarh Tal.',
-    description: 'Complete digital brand architecture, direct reservation platform, and local SEO dominance for Shree Krishna Inn — celebrated as the best hotel in Gorakhpur. Located near Nauka Vihar and Ramgarh Tal Lake on Taramandal Road, the platform eliminates high OTA commissions with instant room bookings, fine-dining multi-cuisine menus, banquet lawns booking, and top Google Map Pack local search rankings.',
-    tags: ['Best Hotel Gorakhpur', 'Nauka Vihar Ramgarh Tal', 'Direct Room Booking', 'Banquets & Lawns', '0.6s Speed'],
-    metrics: '+260% Direct Bookings',
-    results: '+260% Direct Bookings, #1 Hotel Near Ramgarh Tal Gorakhpur',
-    accentColor: 'from-amber-500 to-orange-600',
-    stats: [
-      { label: 'Direct Bookings', value: '+260%', desc: 'Bypassing high OTA commissions' },
-      { label: 'Google Map Pack', value: '#1 Rank', desc: 'Across Gorakhpur & Nauka Vihar' },
-      { label: 'Mobile Page Speed', value: '0.6s', desc: 'Lighthouse 98/100 score' },
-      { label: 'Commission Saved', value: '₹16.5L+', desc: 'Retained annual net revenue' }
-    ],
-    challenge: 'Shree Krishna Inn was paying up to 22% in heavy commissions to third-party travel aggregators (OTAs) for every room reservation. Their legacy web presence was slow, non-responsive on budget Android phones, and completely invisible on Google Local Search for travelers arriving in Gorakhpur and Ramgarh Tal.',
-    strategy: 'Medion Digital Media engineered a high-performance direct reservation engine with instant UPI/card payment verification and automated WhatsApp booking confirmations. Simultaneously, we executed a dominant local SEO sprint targeting 45+ high-intent commercial travel keywords in Gorakhpur.',
-    deliverables: [
-      'Custom React & Next.js reservation engine with 0% OTA commission leakage',
-      'Google Business Profile overhaul & local map pack domination (#1 in 90 days)',
-      'Sub-second page load times on 4G/5G mobile networks',
-      'Automated WhatsApp booking confirmations, invoices & QR code room check-in',
-      'Complete brand identity refinement with luxury typography & photography',
-      'Targeted hyper-local Meta & Google Ads capturing high-intent holiday bookings'
-    ],
-    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Razorpay', 'WhatsApp Business API', 'Google Search Console']
-  },
-
   'hotel-adalat': {
     id: 'hotel-adalat',
     number: '02',
@@ -240,6 +203,582 @@ export const PROJECTS_DATA = {
     technologies: ['React', 'Next.js', 'Tailwind CSS', 'WhatsApp Business API', 'Local SEO', 'Google Search Console']
   },
 
+  'maulana-suhail-academy': {
+    id: 'maulana-suhail-academy',
+    number: '23',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'EdTech & Global Academy',
+    title: 'Maulana Suhail Ahmad Online Quran Academy — Global EdTech Platform',
+    client: 'Maulana Suhail Ahmad Online Quran Academy',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://www.suhailahmedonlinequranacademy.com/',
+    image: 'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Global online Islamic education academy delivering 1-on-1 private lessons in Noorani Qaida, Nazra, Hifz-e-Quran, and Aalim courses with multilingual support.',
+    description: 'Global online Islamic education academy delivering 1-on-1 private lessons in Noorani Qaida, Nazra, Hifz-e-Quran, and Aalim courses. Built with multilingual accessibility, structured course tracks, free trial registration funnels, and direct WhatsApp inquiry integration.',
+    tags: ['EdTech', 'Online Academy', 'Global Education', 'Quran Classes', 'Free Trial Funnel', 'Multilingual'],
+    metrics: 'Live Production',
+    results: 'Live Global EdTech Platform with 1-on-1 Trial Booking & Multilingual UX',
+    accentColor: 'from-emerald-700 to-teal-900',
+    stats: [
+      { label: 'Course Tracks', value: '4 Core', desc: 'Noorani Qaida, Nazra, Hifz & Aalim' },
+      { label: 'Learning Format', value: '1-on-1', desc: 'Private live online classes worldwide' },
+      { label: 'Onboarding', value: 'Free Trial', desc: 'Direct admission & WhatsApp desk' },
+      { label: 'Platform Status', value: 'Live', desc: 'Responsive global web portal' }
+    ],
+    challenge: 'International students needed an organized, trustworthy portal to explore structured Quran learning tracks and book trial classes seamlessly across time zones.',
+    strategy: 'Engineered a serene, multilingual web platform with clear course overviews, instant free trial registration, and direct WhatsApp admission support.',
+    deliverables: [
+      'Global EdTech website showcasing Noorani Qaida, Nazra, Hifz-e-Quran & Aalim programs',
+      '1-click Free Trial Class & Admission inquiry workflow via WhatsApp',
+      'Multilingual, mobile-responsive interface for worldwide families'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'WhatsApp Integration']
+  },
+
+  'the-inner-compass-23': {
+    id: 'the-inner-compass-23',
+    number: '24',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Mental Wellness & Peer Support',
+    title: 'The Inner Compass 23 — Human Emotional Support & Peer Listening Platform',
+    client: 'The Inner Compass 23',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://www.theinnercompass23.com/',
+    image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Global confidential human emotional support and compassionate peer listening platform featuring empathetic listener matching and 24/7 WhatsApp care.',
+    description: 'Global confidential human emotional support and compassionate peer listening platform designed to offer non-judgmental listening, supportive topics, empathetic listener matching, and 24/7 WhatsApp integration.',
+    tags: ['Mental Wellness', 'Peer Listening', 'Emotional Support', 'Anonymous Care', 'WhatsApp Integration', 'Global Support'],
+    metrics: 'Live Production',
+    results: 'Confidential Global Wellness & Peer Listening Platform with 24/7 WhatsApp Routing',
+    accentColor: 'from-stone-600 to-emerald-700',
+    stats: [
+      { label: 'Care Model', value: 'Peer Support', desc: 'Empathetic human listening' },
+      { label: 'Privacy', value: 'Confidential', desc: 'Anonymous & non-judgmental' },
+      { label: 'Availability', value: '24/7 Care', desc: 'WhatsApp direct connection' },
+      { label: 'Scope', value: 'Global', desc: 'Accessible across countries' }
+    ],
+    challenge: 'Visitors seeking emotional support require a calm, approachable, and confidential digital space with frictionless access to active listeners.',
+    strategy: 'Designed a minimal, calming editorial interface highlighting core support topics, listener categories, and direct 1-tap WhatsApp conversation routing.',
+    deliverables: [
+      'Compassionate wellness portal with support topics and listener matching',
+      '24/7 confidential WhatsApp & direct contact integration',
+      'Calm typography and responsive cross-device layout'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'WhatsApp Integration']
+  },
+
+  'dhan-kamao': {
+    id: 'dhan-kamao',
+    number: '25',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Fintech & Web Apps',
+    title: 'Dhan Kamao — Real-Time Bitcoin & Crypto Tracker',
+    client: 'Dhan Kamao',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    image: 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=85',
+    summary: 'High-frequency cryptocurrency market portal and portfolio tracker for Indian investors featuring live INR Bitcoin pricing and interactive charts.',
+    description: 'High-frequency cryptocurrency market portal and portfolio tracker tailored for Indian investors. Features live INR Bitcoin pricing, interactive market charts, portfolio valuation views, and authenticated user login.',
+    tags: ['Fintech', 'Crypto Tracker', 'Live INR Pricing', 'Web App'],
+    metrics: 'Live Production',
+    results: 'Real-Time INR Crypto Market Portal with Interactive Portfolio Valuation',
+    accentColor: 'from-amber-500 to-slate-900',
+    stats: [
+      { label: 'Pricing Feed', value: 'Live INR', desc: 'Real-time Bitcoin & crypto rates' },
+      { label: 'Interface', value: 'Dark UI', desc: 'High-contrast market terminal look' },
+      { label: 'Analytics', value: 'Interactive', desc: 'Portfolio valuation & price charts' },
+      { label: 'Auth', value: 'Secure Login', desc: 'User account & Google sign-in' }
+    ],
+    challenge: 'Indian crypto investors needed a fast, clutter-free INR market tracker and portfolio valuation interface accessible across mobile and desktop.',
+    strategy: 'Engineered a dark-mode fintech web application with live INR price tracking, interactive chart modules, and streamlined sign-in flows.',
+    deliverables: [
+      'Real-time Bitcoin & crypto market tracker web application',
+      'Live INR valuation widgets and interactive chart views',
+      'Responsive authentication & dashboard UI'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Crypto Market APIs']
+  },
+
+  'vinay-ji-advisory': {
+    id: 'vinay-ji-advisory',
+    number: '26',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Fintech & Advisory',
+    title: 'Vinay Ji — Financial Guide & LIC Development Officer',
+    client: 'Vinay Ji Financial Advisory',
+    year: '2024',
+    duration: '3 Weeks Sprint',
+    liveUrl: 'https://www.vinayji.com/',
+    image: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Personal brand and financial planning portal for senior LIC Development Officer featuring retirement planning modules and life insurance policy guides.',
+    description: 'Authoritative personal brand and financial advisory portal built for a senior LIC Development Officer. Includes structured retirement planning modules, life insurance policy breakdowns, and direct consultation scheduling.',
+    tags: ['Fintech Advisory', 'LIC Officer', 'Personal Brand', 'Retirement Planning'],
+    metrics: 'Live Production',
+    results: 'Personal Financial Advisory Portal with Policy Modules & Direct Consultation',
+    accentColor: 'from-blue-900 to-amber-500',
+    stats: [
+      { label: 'Focus Area', value: 'LIC & Wealth', desc: 'Life insurance & retirement plans' },
+      { label: 'Brand Type', value: 'Executive', desc: 'Senior Development Officer profile' },
+      { label: 'Lead Capture', value: 'Direct Form', desc: 'Call & consultation booking' },
+      { label: 'Status', value: 'Live', desc: 'Mobile-friendly advisory site' }
+    ],
+    challenge: 'Families and prospective LIC agents needed a clear, trustworthy personal advisory platform explaining insurance and retirement options without confusion.',
+    strategy: 'Created a dignified navy-and-gold personal brand flagship highlighting credentials, policy planning modules, and instant advisor contact.',
+    deliverables: [
+      'Executive personal brand portal for senior LIC Development Officer',
+      'Retirement planning & life insurance policy information sections',
+      'Direct phone & inquiry lead routing'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Responsive UI']
+  },
+
+  'rts-travel-hub': {
+    id: 'rts-travel-hub',
+    number: '27',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Transportation & Fleet',
+    title: 'RTS Travel Hub — Corporate Cab & Luxury Fleet',
+    client: 'RTS Travel Hub',
+    year: '2024',
+    duration: '3 Weeks Sprint',
+    liveUrl: 'https://gulshan8285.github.io/rts-travel-hub/',
+    image: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Govt-registered MSME corporate transportation portal operating in Gurugram & Delhi NCR since 2002 for employee transport and luxury fleet bookings.',
+    description: 'Corporate transportation and fleet booking portal for RTS Travel Hub, a govt-registered MSME operating in Gurugram & Delhi NCR since 2002. Built for corporate cab schedules, outstation trips, and employee transport fleet inquiries.',
+    tags: ['Corporate Fleet', 'Delhi NCR', 'MSME Registered', 'Booking UI'],
+    metrics: 'Since 2002 • NCR',
+    results: 'Corporate Cab & Luxury Fleet Booking Portal Serving Gurugram & Delhi NCR',
+    accentColor: 'from-sky-600 to-blue-800',
+    stats: [
+      { label: 'Track Record', value: 'Since 2002', desc: 'Govt-registered MSME fleet operator' },
+      { label: 'Coverage', value: 'Delhi NCR', desc: 'Gurugram & corporate corridors' },
+      { label: 'Booking UI', value: 'Multi-Trip', desc: 'Outstation, full-day & airport cabs' },
+      { label: 'Clients', value: 'Corporate', desc: 'Employee transport & luxury fleet' }
+    ],
+    challenge: 'Corporate travel managers needed a structured portal to book outstation, airport, and employee shuttle fleets quickly without back-and-forth calls.',
+    strategy: 'Designed a crisp trip-finder booking interface highlighting outstation, full-day, and airport transfer options alongside MSME trust credentials.',
+    deliverables: [
+      'Corporate mobility portal with interactive cab booking bar',
+      'Dedicated sections for employee transport & luxury fleet options',
+      'Mobile-responsive inquiry & instant booking flow'
+    ],
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Fleet UI']
+  },
+
+  'clean-canvash': {
+    id: 'clean-canvash',
+    number: '28',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'On-Demand & E-Commerce',
+    title: 'Clean Canvash — Premium Online Laundry & Dry Cleaning',
+    client: 'Clean Canvash',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://cleancanvash.com/',
+    image: 'https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Doorstep online laundry, dry cleaning, and steam ironing booking platform across Delhi NCR with service tier selectors and automated scheduling.',
+    description: 'Doorstep online laundry, dry cleaning, and steam ironing booking platform serving Delhi NCR. Engineered with transparent service tier selectors, automated pickup scheduling, and clear pricing tables.',
+    tags: ['On-Demand Service', 'Laundry & Dry Clean', 'Delhi NCR', 'Pickup Booking'],
+    metrics: 'Live Production',
+    results: 'On-Demand Doorstep Laundry & Dry Cleaning Portal Across Delhi NCR',
+    accentColor: 'from-emerald-600 to-green-800',
+    stats: [
+      { label: 'Service Area', value: 'Delhi NCR', desc: 'Doorstep pickup & delivery' },
+      { label: 'Services', value: 'Full Care', desc: 'Wash, dry clean & steam iron' },
+      { label: 'Booking', value: 'Online UI', desc: 'Service tier & price list' },
+      { label: 'Status', value: 'Live', desc: 'Production e-commerce workflow' }
+    ],
+    challenge: 'Busy urban households needed a transparent way to view garment care rates and book doorstep laundry pickups in seconds.',
+    strategy: 'Built a clean, trust-focused storefront with clear price list access, service tiers, and streamlined pickup booking.',
+    deliverables: [
+      'Online laundry & dry cleaning service portal with pricing guides',
+      'Doorstep pickup & delivery booking journey',
+      'Mobile-first UX for Delhi NCR customers'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Booking Workflow']
+  },
+
+  'goyal-collections': {
+    id: 'goyal-collections',
+    number: '29',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Luxury Fashion & E-Commerce',
+    title: 'GOYAL COLLECTIONS — Haute Couture Fashion & Footwear Atelier',
+    client: 'Goyal Collections',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://www.goyalcollections.shop/',
+    image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Luxury fashion and mastercrafted footwear atelier engineered with a minimalist monochrome aesthetic and curated online storefront.',
+    description: 'Luxury haute couture fashion and mastercrafted footwear atelier storefront. Engineered with a refined monochrome aesthetic, editorial lookbooks, and smooth e-commerce shopping navigation.',
+    tags: ['Luxury Fashion', 'E-Commerce', 'Monochrome UI', 'Footwear Atelier'],
+    metrics: 'Live Production',
+    results: 'Minimalist Monochrome Luxury Fashion & Footwear Storefront',
+    accentColor: 'from-neutral-800 to-stone-950',
+    stats: [
+      { label: 'Aesthetic', value: 'Monochrome', desc: 'Editorial haute couture styling' },
+      { label: 'Catalog', value: 'Curated', desc: 'Apparel & mastercrafted footwear' },
+      { label: 'Storefront', value: 'E-Commerce', desc: 'Direct online shopping experience' },
+      { label: 'Status', value: 'Live', desc: 'goyalcollections.shop' }
+    ],
+    challenge: 'A luxury couture and footwear label required an understated monochrome digital flagship that elevated product craftsmanship.',
+    strategy: 'Crafted a high-contrast editorial storefront pairing serif display headings with uncluttered collection browsing.',
+    deliverables: [
+      'Minimalist monochrome couture & footwear e-commerce platform',
+      'Editorial archive layout and curated product showcase',
+      'Responsive mobile shopping flow'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'E-Commerce Storefront']
+  },
+
+  'christopher-health-hub': {
+    id: 'christopher-health-hub',
+    number: '30',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Healthcare & Clinical Tech',
+    title: 'Christopher Health Hub — Clinical Practice & Patient Care Platform',
+    client: 'Christopher Health Hub',
+    year: '2024',
+    duration: '5 Weeks Sprint',
+    liveUrl: 'https://christopherhealthhub.org/',
+    image: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Production-ready clinical practice management platform featuring doctor portals, digital prescription generation, and diagnostic lab coordination.',
+    description: 'Clinical practice management and patient care web application featuring secure doctor portal access, digital prescription workflows, and streamlined diagnostic lab testing coordination.',
+    tags: ['Healthcare Tech', 'Doctor Portal', 'Patient Care', 'Digital Rx'],
+    metrics: 'Live Production',
+    results: 'Clinical Practice & Patient Care Platform with Secure Doctor Portal',
+    accentColor: 'from-teal-600 to-emerald-700',
+    stats: [
+      { label: 'Portal Access', value: 'Doctor Sign-In', desc: 'Role-based clinical access' },
+      { label: 'Workflows', value: 'Digital Rx', desc: 'Prescriptions & lab coordination' },
+      { label: 'Focus', value: 'Patient Care', desc: 'Organized clinical records' },
+      { label: 'Status', value: 'Live', desc: 'christopherhealthhub.org' }
+    ],
+    challenge: 'Clinicians needed a clean, reliable web portal to sign in, manage patient workflows, and coordinate prescriptions and lab diagnostics.',
+    strategy: 'Built a focused clinical web platform with clean teal medical UI, secure doctor login gateway, and streamlined care coordination.',
+    deliverables: [
+      'Clinical practice portal with authenticated doctor sign-in',
+      'Digital prescription & diagnostic coordination architecture',
+      'Clean responsive healthcare UI'
+    ],
+    technologies: ['React', 'Web App', 'Tailwind CSS', 'Clinical Auth']
+  },
+
+  'seo-agency-mumbai': {
+    id: 'seo-agency-mumbai',
+    number: '31',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Marketing Tech & SEO',
+    title: 'seomarketingagencyinmumbai – SEO & Web Agency Mumbai',
+    client: 'SEO Marketing Agency Mumbai',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Digital agency platform based in BKC, Mumbai engineered for Search Engine Optimization (SEO) and high-speed Next.js SSR website development.',
+    description: 'Performance-focused digital marketing and SEO agency flagship based in BKC, Mumbai. Engineered for technical Search Engine Optimization (SEO), high-speed Next.js SSR web development, and conversion-focused lead intake.',
+    tags: ['SEO Agency Mumbai', 'Website Development', 'Next.js SSR', 'BKC Mumbai'],
+    metrics: 'Live Production',
+    results: 'High-Speed Next.js SSR SEO & Web Agency Flagship in BKC, Mumbai',
+    accentColor: 'from-red-600 to-slate-900',
+    stats: [
+      { label: 'Location', value: 'BKC Mumbai', desc: 'Commercial digital agency hub' },
+      { label: 'Architecture', value: 'Next.js SSR', desc: 'Built for technical SEO speed' },
+      { label: 'Core Focus', value: 'SEO & Web', desc: 'Search growth & web engineering' },
+      { label: 'Design', value: 'Bold Dark', desc: 'High-impact agency aesthetic' }
+    ],
+    challenge: 'A Mumbai SEO and web engineering agency needed a bold, ultra-fast showcase proving technical performance and search architecture first-hand.',
+    strategy: 'Built a high-contrast dark agency flagship using Next.js SSR, clear proposal CTAs, and structured service capability showcases.',
+    deliverables: [
+      'Next.js SSR agency platform engineered for Core Web Vitals & SEO',
+      'Proposal request & discovery call conversion workflows',
+      'Modern dark UI with interactive analytics visuals'
+    ],
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Technical SEO']
+  },
+
+  'qube-tech-systems': {
+    id: 'qube-tech-systems',
+    number: '32',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Marketing Tech & Web Apps',
+    title: 'Qube Tech Systems — Digital Growth Studio',
+    client: 'Qube Tech Systems',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://www.qubeetechsystems.in/',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Growth engineering and performance marketing platform based in Jaipur integrated with Google Ads & Meta Ads tracking and client readiness views.',
+    description: 'Growth engineering and performance marketing studio platform based in Jaipur. Combines websites, apps, SEO, Google Ads & Meta Ads tracking, and client performance showcase dashboards.',
+    tags: ['Google Ads Tested', 'Meta Ads', 'Web Apps', 'Jaipur Studio'],
+    metrics: 'Live Production',
+    results: 'Jaipur Digital Growth Studio Platform with Web, Ads & SEO Funnels',
+    accentColor: 'from-slate-800 to-emerald-600',
+    stats: [
+      { label: 'Base', value: 'Jaipur', desc: 'Digital marketing & tech studio' },
+      { label: 'Capabilities', value: 'Full-Stack', desc: 'Websites, apps, ads & SEO' },
+      { label: 'Tracking', value: 'Ads Ready', desc: 'Google Ads & Meta Ads tracking' },
+      { label: 'Status', value: 'Live', desc: 'qubeetechsystems.in' }
+    ],
+    challenge: 'A Jaipur digital growth studio wanted a modern conversion-oriented site demonstrating lead readiness, analytics clarity, and fast project onboarding.',
+    strategy: 'Developed a sharp dark-mode tech studio experience featuring live analytics visual cards, WhatsApp/call quick triggers, and project scoping.',
+    deliverables: [
+      'Full-stack digital growth studio website with portfolio showcase',
+      'Google Ads & Meta Ads tracking readiness presentation',
+      'Direct WhatsApp & phone consultation triggers'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Google & Meta Tracking']
+  },
+
+  'shophaven-store': {
+    id: 'shophaven-store',
+    number: '33',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'E-Commerce',
+    title: 'Shophaven — Direct Artisan Collective & D2C Store',
+    client: 'Shophaven',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://ecom-store-lyart.vercel.app/',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Direct-to-consumer e-commerce shopping platform connecting verified Indian artisan collectives with online shoppers with fast catalog browsing.',
+    description: 'High-volume direct-to-consumer (D2C) e-commerce storefront connecting verified Indian artisan collectives directly with online shoppers, featuring curated category navigation and rapid catalog filtering.',
+    tags: ['E-Commerce', 'D2C Store', 'Next.js', 'Artisan Catalog'],
+    metrics: 'Live Production',
+    results: 'Direct Artisan Collective & D2C E-Commerce Storefront on Next.js',
+    accentColor: 'from-amber-700 to-stone-900',
+    stats: [
+      { label: 'Commerce Type', value: 'D2C Store', desc: 'Direct artisan-to-buyer catalog' },
+      { label: 'Stack', value: 'Next.js', desc: 'Fast catalog & category browsing' },
+      { label: 'Collections', value: 'Curated', desc: 'Heritage & handcrafted collections' },
+      { label: 'Status', value: 'Live', desc: 'Deployed D2C storefront' }
+    ],
+    challenge: 'Artisan collectives needed a modern, high-speed D2C storefront that communicates craft heritage while delivering smooth e-commerce browsing.',
+    strategy: 'Engineered a Next.js D2C store featuring category quick-filters, heritage banner storytelling, and streamlined product discovery.',
+    deliverables: [
+      'D2C e-commerce web storefront connecting artisans & shoppers',
+      'Fast category browsing and curated product collection grids',
+      'Responsive mobile shopping experience'
+    ],
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'Vercel Edge']
+  },
+
+  'harshita-dagha': {
+    id: 'harshita-dagha',
+    number: '34',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Websites & Media',
+    title: 'Harshita Dagha — PR Strategist & GEO Portfolio',
+    client: 'Harshita Dagha',
+    year: '2024',
+    duration: '3 Weeks Sprint',
+    liveUrl: 'https://www.harshitadagha.in/',
+    image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Authority personal branding & PR media platform for Indian podcast host, TEDx speaker & GEO expert built with Next.js SSR and press media features.',
+    description: 'Authority personal branding & PR media portfolio for podcast host, TEDx speaker & GEO strategist Harshita Dagha. Built with Next.js SSR, GEO optimization, press media highlights, and executive contact channels.',
+    tags: ['Next.js', 'Personal Brand', 'GEO Optimization', 'PR & Media', 'ChatGPT Citations'],
+    metrics: 'Live Production',
+    results: 'Personal Branding, Podcast & GEO Authority Platform on Next.js SSR',
+    accentColor: 'from-slate-900 to-rose-700',
+    stats: [
+      { label: 'Profile', value: 'TEDx & PR', desc: 'Podcast host & GEO strategist' },
+      { label: 'SEO / GEO', value: 'AI Ready', desc: 'Structured for ChatGPT & search' },
+      { label: 'Stack', value: 'Next.js SSR', desc: 'Fast authoritative media site' },
+      { label: 'Status', value: 'Live', desc: 'harshitadagha.in' }
+    ],
+    challenge: 'A public speaker, podcast host, and GEO expert needed a refined personal media hub highlighting press appearances and AI search authority.',
+    strategy: 'Designed an editorial dark personal brand portfolio built on Next.js SSR with structured GEO metadata and media links.',
+    deliverables: [
+      'Authoritative personal branding & PR strategist portfolio',
+      'Podcast, TEDx & press media feature integration',
+      'GEO & search-structured Next.js SSR architecture'
+    ],
+    technologies: ['Next.js SSR', 'React', 'Tailwind CSS', 'GEO Schema']
+  },
+
+  'sobhavi-travel': {
+    id: 'sobhavi-travel',
+    number: '35',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Websites & Travel',
+    title: 'Sobhavi Luxury Tour & Travel Booking Portal',
+    client: 'Sobhavi Travels',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://www.sobhavitravel.com/',
+    image: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1200&q=85',
+    summary: 'International holiday and experiential travel booking platform featuring curated itineraries, high-speed SSR, and automated WhatsApp inquiry routing.',
+    description: 'Luxury holiday and experiential tour booking portal featuring curated domestic and international travel itineraries, high-speed Next.js SSR performance, SEO structure, and automated WhatsApp inquiry routing.',
+    tags: ['Next.js', 'Travel & Tourism', 'Google Ads Tested', 'WhatsApp Leads', 'SEO'],
+    metrics: 'Live Production',
+    results: 'Experiential Holiday & Tour Booking Portal with WhatsApp Lead Routing',
+    accentColor: 'from-amber-600 to-stone-800',
+    stats: [
+      { label: 'Focus', value: 'Luxury Tours', desc: 'Curated holiday & desert itineraries' },
+      { label: 'Stack', value: 'Next.js SSR', desc: 'Fast image-rich travel browsing' },
+      { label: 'Leads', value: 'WhatsApp', desc: 'Instant tour inquiry routing' },
+      { label: 'Status', value: 'Live', desc: 'sobhavitravel.com' }
+    ],
+    challenge: 'Travelers planning luxury tours wanted inspiring itinerary previews paired with quick human WhatsApp consultation for custom quotes.',
+    strategy: 'Built a visually rich travel portal showcasing curated itineraries, fast SSR loading, and seamless WhatsApp & Ads lead capture.',
+    deliverables: [
+      'Experiential holiday & luxury tour booking portal',
+      'Curated itinerary showcases with instant WhatsApp inquiry routing',
+      'SEO & Google Ads-ready landing architecture'
+    ],
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'WhatsApp Leads', 'SEO']
+  },
+
+  'ambitions-institute': {
+    id: 'ambitions-institute',
+    number: '36',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'EdTech & Coaching',
+    title: 'Ambitions Institute — IIT JEE & NEET Academy',
+    client: 'Ambitions Institute Gurgaon',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://ambitionsinstitute.com/',
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Academic coaching portal for Gurgaon’s competitive exam institute (Class 9–12, IIT JEE & NEET) with batch timetables and admission funnels.',
+    description: 'Academic coaching portal for Gurgaon’s IIT JEE, NEET, and CBSE/ICSE board exam institute (Class 9–12). Features structured batch timetables, faculty highlights, admission alert popups, and student inquiry funnels.',
+    tags: ['Education', 'IIT JEE / NEET', 'Coaching Institute', 'Admission Funnel', 'Gurgaon'],
+    metrics: 'Live Production',
+    results: 'Coaching Institute Portal with Batch Schedules & Student Admission Funnel',
+    accentColor: 'from-blue-800 to-red-700',
+    stats: [
+      { label: 'Programs', value: 'JEE & NEET', desc: 'Class 9–12, CBSE & ICSE coaching' },
+      { label: 'Location', value: 'Gurgaon', desc: 'Academic coaching portal' },
+      { label: 'Features', value: 'Admissions', desc: 'Batch timetables & inquiry modal' },
+      { label: 'Status', value: 'Live', desc: 'ambitionsinstitute.com' }
+    ],
+    challenge: 'Students and parents comparing IIT JEE & NEET coaching batches needed instant clarity on schedules, board coverage, and admissions.',
+    strategy: 'Structured an academic portal highlighting JEE, NEET & board tracks alongside immediate admission alert modals and inquiry forms.',
+    deliverables: [
+      'Coaching institute website covering Class 9–12, IIT JEE & NEET',
+      'Batch timetable presentation & admission inquiry modal funnel',
+      'Mobile-responsive design for parents & students'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Admission Funnel']
+  },
+
+  'taxoras-advisory': {
+    id: 'taxoras-advisory',
+    number: '37',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Fintech & Compliance',
+    title: 'Taxoras Advisory — Accounting & GST Compliance',
+    client: 'Taxoras Advisory',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://www.taxoras.online/',
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Financial and legal compliance platform for Indian startups & MSMEs engineered for GST registration, return filing, and TDS compliance.',
+    description: 'Full-service financial and legal compliance web platform tailored for Indian startups & MSMEs. Engineered for GST registration, return filing, TDS compliance, and corporate accounting services.',
+    tags: ['Fintech', 'GST Compliance', 'Tax Advisory', 'Accounting', 'Startup Services'],
+    metrics: 'Live Production',
+    results: 'Startup & MSME Accounting, GST & Tax Compliance Platform',
+    accentColor: 'from-slate-900 to-amber-600',
+    stats: [
+      { label: 'Audience', value: 'MSMEs', desc: 'Indian startups & businesses' },
+      { label: 'Services', value: 'GST & TDS', desc: 'Registration, filing & accounting' },
+      { label: 'UI Style', value: 'Executive Dark', desc: 'Modern compliance dashboard aesthetic' },
+      { label: 'Status', value: 'Live', desc: 'taxoras.online' }
+    ],
+    challenge: 'Startups and MSMEs wanted transparent, affordable access to GST filing, TDS, and accounting advisors without complex jargon.',
+    strategy: 'Built a crisp dark-mode compliance platform organizing GST, tax, and startup registration services with direct consultation CTAs.',
+    deliverables: [
+      'Full-service accounting, GST & tax compliance web platform',
+      'Structured startup & MSME service categories',
+      'Direct advisor consultation & lead intake flow'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Fintech UI']
+  },
+
+  'vr-healthcare': {
+    id: 'vr-healthcare',
+    number: '38',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Healthcare',
+    title: 'VR Healthcare — Compassionate Home Care & Support',
+    client: 'VR Healthcare',
+    year: '2024',
+    duration: '3 Weeks Sprint',
+    liveUrl: 'https://www.vrhealthcare.space/',
+    image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=85',
+    summary: 'High-trust healthcare coordination portal providing trained patient attendants, elderly care, post-hospitalization nursing, and emergency support.',
+    description: 'High-trust home healthcare coordination portal serving Delhi NCR families with trained patient attendants, elderly care, post-hospitalization nursing, and rapid WhatsApp/phone care dispatch.',
+    tags: ['Healthcare', 'Patient Care', 'Elderly Support', 'Emergency Dispatch', 'Delhi NCR'],
+    metrics: 'Live Production',
+    results: 'Home Nursing & Elderly Care Coordination Portal Serving Delhi NCR',
+    accentColor: 'from-emerald-700 to-teal-800',
+    stats: [
+      { label: 'Services', value: 'Home Care', desc: 'Attendants, nursing & elderly care' },
+      { label: 'Region', value: 'Delhi NCR', desc: 'Rapid family care dispatch' },
+      { label: 'Connect', value: 'Call & WA', desc: '24/7 emergency enquiry actions' },
+      { label: 'Status', value: 'Live', desc: 'vrhealthcare.space' }
+    ],
+    challenge: 'Families needing urgent post-hospitalization nursing or elderly care attendants require immediate trust and 1-tap phone/WhatsApp contact.',
+    strategy: 'Designed a reassuring, easy-to-navigate healthcare portal with prominent 24/7 Call, WhatsApp, and Enquire Now triggers.',
+    deliverables: [
+      'Home healthcare & elderly support coordination website',
+      '1-tap WhatsApp, Call 24/7 & Enquire Now patient funnels',
+      'Mobile-first accessible layout for families'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'WhatsApp & Call CTAs']
+  },
+
+  'sharp-elevators': {
+    id: 'sharp-elevators',
+    number: '39',
+    categoryKey: 'websites',
+    category: 'Website Development',
+    categoryLabel: 'Industrial & Corporate',
+    title: 'Sharp Elevators — Corporate Portal',
+    client: 'Sharp Elevators',
+    year: '2024',
+    duration: '4 Weeks Sprint',
+    liveUrl: 'https://sharpelevators.in/',
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+    summary: 'Enterprise industrial manufacturing portal for commercial, passenger, and high-speed elevator engineering solutions.',
+    description: 'Enterprise industrial manufacturing and B2B corporate web portal for Sharp Elevators, showcasing commercial, passenger, and high-speed elevator engineering products with direct project inquiry routing.',
+    tags: ['Industrial B2B', 'Elevators', 'Corporate Web', 'Engineering'],
+    metrics: 'Live Production',
+    results: 'Industrial B2B & Commercial Elevator Engineering Corporate Portal',
+    accentColor: 'from-amber-700 to-slate-900',
+    stats: [
+      { label: 'Sector', value: 'Industrial B2B', desc: 'Elevator & lift manufacturing' },
+      { label: 'Solutions', value: 'Multi-Type', desc: 'Commercial & passenger elevators' },
+      { label: 'Purpose', value: 'Corporate', desc: 'Product specs & B2B inquiries' },
+      { label: 'Status', value: 'Live', desc: 'sharpelevators.in' }
+    ],
+    challenge: 'Commercial builders and architects needed a credible corporate portal to evaluate passenger and commercial elevator capabilities.',
+    strategy: 'Engineered a structured industrial corporate showcase with clear engineering categories and B2B project quotation routing.',
+    deliverables: [
+      'Industrial B2B corporate portal for Sharp Elevators',
+      'Commercial & passenger elevator solution showcases',
+      'Responsive desktop & mobile inquiry workflows'
+    ],
+    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Corporate B2B UI']
+  },
+
   // --------------------------------------------------------------------------
   // 2. VIDEO EDITING & REELS (Promotional, Reels, Cinematic, Commercials)
   // --------------------------------------------------------------------------
@@ -250,11 +789,12 @@ export const PROJECTS_DATA = {
     category: 'Video Editing & Reels',
     categoryLabel: 'Viral 9:16 Restaurant Reels Series',
     title: 'Viral Food & Hospitality Reels',
-    client: 'Spice & Grill Lounge',
+    client: 'Hotel Devki Inn & Gourmet',
     year: '2024',
     duration: 'Ongoing Sprint',
-    liveUrl: 'https://instagram.com/clickonmedia',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85',
+    liveUrl: 'https://instagram.com/mediondigitalmedia',
+    videoUrl: '/projects/hotel-devki-inn-video.mp4',
+    image: '/projects/thumb-hotel-devki-inn.jpg',
     summary: 'Cinematic 9:16 vertical reels edited with psychological 3-second hooks, sound design, and viral pacing.',
     description: 'We directed, scripted, and edited a viral 12-episode 9:16 Instagram Reels campaign for a premier dining brand, utilizing ASMR food audio, fast retention jump-cuts, and animated typography to capture over 2.4 million views.',
     tags: ['9:16 Reels', 'Sound FX', 'Viral Hooks', 'Auto-Captions'],
@@ -278,55 +818,21 @@ export const PROJECTS_DATA = {
     technologies: ['Adobe Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Logic Pro Audio']
   },
 
-  'cinematic-commercial': {
-    id: 'cinematic-commercial',
-    number: '08',
-    categoryKey: 'video-editing',
-    category: 'Video Editing & Reels',
-    categoryLabel: 'Cinematic Brand Film & 4K Commercial',
-    title: '4K Cinematic Resort Commercial',
-    client: 'Shree Krishna Inn',
-    year: '2024',
-    duration: '3 Weeks Production',
-    liveUrl: 'https://www.shreekrishnainn.com/',
-    image: '/projects/shree-krishna-inn-front.jpg',
-    summary: 'Luxury commercial with 4K drone cinematography, DaVinci Resolve color grading, and custom sound design.',
-    description: 'Produced a cinematic 90-second flagship commercial film combining sweeping 4K drone shots, warm cinematic color grading, orchestral audio mastering, and evocative voiceover storytelling for Shree Krishna Inn Gorakhpur.',
-    tags: ['4K Commercial', 'DaVinci Resolve', 'Color Grading', 'Sound Design'],
-    metrics: '88% Watch Retention',
-    results: '88% Average Completion Rate, Broadcast Quality',
-    accentColor: 'from-amber-500 to-yellow-600',
-    stats: [
-      { label: 'Watch Retention', value: '88%', desc: 'High completion rate across YouTube' },
-      { label: 'Resolution', value: '4K DCI', desc: 'Mastered for cinema & TV screens' },
-      { label: 'Color Grade', value: 'ACES 3D', desc: 'Hollywood cinematic color grading' },
-      { label: 'Brand Recall', value: '+310%', desc: 'Post-campaign survey rating' }
-    ],
-    challenge: 'Shree Krishna Inn needed a flagship video asset to pitch corporate retreats, destination travelers visiting Ramgarh Tal, and wedding planners that positioned them far above regional competition.',
-    strategy: 'Structured a three-act narrative: Morning Tranquility, Daytime Adventure & Poolside Luxury, and Evening Royal Dining under the stars.',
-    deliverables: [
-      '90-second Master 4K Cinema cut for YouTube and website hero banner',
-      '30-second and 15-second high-energy cuts optimized for Instagram & TV ads',
-      'Full Dolby-mastered audio soundscape with original musical score',
-      'Custom motion graphic title sequences and logo animation'
-    ],
-    technologies: ['Blackmagic DaVinci Resolve Studio', 'Sony FX3 Cinema', 'DJI Mavic 3 Cine', 'Pro Tools']
-  },
-
   'flash-sale-promo': {
     id: 'flash-sale-promo',
     number: '09',
     categoryKey: 'video-editing',
     category: 'Video Editing & Reels',
-    categoryLabel: 'Motion Graphics & E-Commerce Video Ad',
-    title: 'E-Commerce Flash Sale Video Ad',
-    client: 'Urban Fit Apparel',
+    categoryLabel: 'Showroom & Product Commercial Video Ad',
+    title: 'Showroom Promo & Furniture Reel',
+    client: 'Shri Ganga Furniture',
     year: '2024',
     duration: '2 Weeks Sprint',
-    liveUrl: 'https://urbanfit.in',
-    image: '/services/service-short-reels.jpg',
-    summary: 'High-energy video ad combining 3D product renders, kinetic typography, and direct-response CTAs.',
-    description: 'Created an adrenaline-pumping 20-second paid performance video ad featuring 3D sneaker and apparel rotations, fast beat-synced typography, and countdown timer motion graphics.',
+    liveUrl: 'https://mediondigitalmedia.in',
+    videoUrl: '/projects/shri-ganga-furniture-video.mp4',
+    image: '/projects/thumb-shri-ganga-furniture.jpg',
+    summary: 'High-energy showroom video ad showcasing luxury home & temple furniture collections with crisp hooks.',
+    description: 'Produced an engaging 9:16 & 16:9 showroom promotional video reel for Shri Ganga Furniture & Sleepwell Shoppe in Gorakhpur featuring dynamic lighting cuts, voiceover highlights, and clear product showcases.',
     tags: ['Motion Graphics', 'Paid Ad Creative', 'Fast Pacing', '3D Motion'],
     metrics: '4.6x Ad ROAS',
     results: '4.6x ROAS on Meta Ads, 48,000+ Click-Throughs',
@@ -352,15 +858,16 @@ export const PROJECTS_DATA = {
     number: '10',
     categoryKey: 'video-editing',
     category: 'Video Editing & Reels',
-    categoryLabel: 'Multi-Cam YouTube Podcast Production',
-    title: 'Founder Stories Corporate Podcast',
-    client: 'UP Business Founders Pod',
+    categoryLabel: 'Cinematic Banquet & Event Highlights Reel',
+    title: 'Luxury Banquet & Event Video Film',
+    client: 'Hotel Devki Inn Banquet',
     year: '2024',
-    duration: 'Weekly Episodic',
-    liveUrl: 'https://youtube.com',
-    image: 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Multi-camera 4K podcast edit with automated angle switching, audio denoiser, and chapters.',
-    description: 'Complete post-production for a premier business leadership podcast: 3-camera 4K angle switching, studio voice clarity enhancement, dynamic slide overlays, YouTube chapter markers, and viral short clips.',
+    duration: 'Event Production',
+    liveUrl: 'https://mediondigitalmedia.in',
+    videoUrl: '/projects/devki-inn-banquet-video.mp4',
+    image: '/projects/thumb-devki-inn-banquet.jpg',
+    summary: 'Multi-angle luxury banquet and celebration reel with cinematic color grading, sound design, and crisp pacing.',
+    description: 'Complete video shoot and post-production showcase for Hotel Devki Inn Luxury Banquet in Gorakhpur: sweeping venue reveals, crisp ambient mastering, and social-ready event highlights.',
     tags: ['YouTube 4K', 'Multi-Cam', 'Audio Mastering', 'Viral Shorts'],
     metrics: '650K+ Channel Views',
     results: '650,000+ Views, 45,000 Watch Hours in 6 Months',
@@ -420,109 +927,6 @@ export const PROJECTS_DATA = {
     technologies: ['React', 'Next.js', 'Tailwind CSS', 'ERP Integration', 'Cloudflare CDN', 'PostgreSQL']
   },
 
-  'era-of-education': {
-    id: 'era-of-education',
-    number: '12',
-    categoryKey: 'software',
-    category: 'Software Development',
-    categoryLabel: 'EdTech Portal & Admissions Engine',
-    title: 'Era of Education Cloud LMS',
-    client: 'Era Global EdTech',
-    year: '2023-2024',
-    duration: '12 Weeks Sprint',
-    liveUrl: 'https://eraofeducation.com',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Multi-tier educational portal supporting 12,000+ concurrent students, live exams, and admission CRM.',
-    description: 'Architected an interactive, multi-tier learning management portal and student admission funnels for Era of Education, connecting tens of thousands of learners across North India with high-quality educational programs.',
-    tags: ['Cloud LMS', 'Live Exams', '99.98% Uptime', 'Scalable Cloud'],
-    metrics: '12,000+ Active Students',
-    results: '+310% Enrolment Rate, 12,000+ Active Students',
-    accentColor: 'from-blue-600 to-cyan-500',
-    stats: [
-      { label: 'Enrolment Growth', value: '+310%', desc: 'Year-over-year student admissions' },
-      { label: 'Active Students', value: '12,000+', desc: 'Enrolled across North India' },
-      { label: 'Platform Uptime', value: '99.98%', desc: 'Zero downtime during exam peaks' },
-      { label: 'Lead-to-Admit Rate', value: '28.4%', desc: 'Automated qualification pipeline' }
-    ],
-    challenge: 'Era of Education was scaling rapidly but their legacy website collapsed under peak admission traffic. Prospective students abandoned lengthy application forms.',
-    strategy: 'We architected a scalable, multi-tier learning management and admission portal with self-service student dashboards, frictionless one-click registration, and automated SMS/WhatsApp admission reminders.',
-    deliverables: [
-      'Scalable cloud-hosted student portal supporting 10,000+ concurrent users',
-      'Interactive course catalog with syllabus preview and faculty profiles',
-      'Automated admissions pipeline with instant lead verification and CRM sync',
-      'Real-time student progress tracking, video lectures & automated quiz grading'
-    ],
-    technologies: ['React', 'Node.js', 'PostgreSQL', 'AWS Cloud', 'Razorpay Subscriptions']
-  },
-
-  'medix-hospital-pms': {
-    id: 'medix-hospital-pms',
-    number: '13',
-    categoryKey: 'software',
-    category: 'Software Development',
-    categoryLabel: 'Hospital Management & Patient EHR System',
-    title: 'Medix Hospital Patient Management',
-    client: 'Medix Multi-Speciality Clinic',
-    year: '2024',
-    duration: '8 Weeks Sprint',
-    liveUrl: 'https://clickonmedia.in',
-    image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Digital hospital system with smart OPD token queue management, e-prescriptions, and WhatsApp billing.',
-    description: 'Engineered an intuitive, secure cloud-based clinic management system for Medix Hospital: live OPD patient queue display on waiting room TVs, electronic medical records (EMR), doctor schedule calendars, and automated WhatsApp appointment reminders.',
-    tags: ['Healthcare SaaS', 'OPD Token', 'EHR System', 'WhatsApp API'],
-    metrics: '70% Faster OPD Flow',
-    results: '70% Reduction in Waiting Room Congestion, 1,200+ Daily Patients',
-    accentColor: 'from-emerald-500 to-teal-700',
-    stats: [
-      { label: 'Waiting Time', value: '-70%', desc: 'Reduced from 45 mins to 12 mins' },
-      { label: 'Daily Patients', value: '1,200+', desc: 'Handled effortlessly across 14 doctors' },
-      { label: 'Paper Cost Saved', value: '₹45,000/mo', desc: '100% digital prescription records' },
-      { label: 'No-Show Rate', value: '4.2%', desc: 'Automated WhatsApp reminder engine' }
-    ],
-    challenge: 'Crowded waiting rooms, lost paper prescription slips, and patient disputes over appointment turns created chaotic hospital reception bottlenecks.',
-    strategy: 'Deployed a real-time web socket queue manager with TV display screens, barcode prescription scanners, and encrypted cloud patient history lookup.',
-    deliverables: [
-      'Smart digital token screen system with multilingual audio announcements',
-      'Doctor portal for rapid 2-click digital diagnosis and Rx generation',
-      'Automated WhatsApp appointment confirmations, lab reports & billing receipts'
-    ],
-    technologies: ['React', 'Node.js', 'Socket.io', 'MongoDB', 'WhatsApp Cloud API']
-  },
-
-  'smart-inventory-pos': {
-    id: 'smart-inventory-pos',
-    number: '14',
-    categoryKey: 'software',
-    category: 'Software Development',
-    categoryLabel: 'Retail Cloud POS & Barcode Scanner Engine',
-    title: 'Smart Cloud POS & Inventory SaaS',
-    client: 'RetailPlus Superstores',
-    year: '2024',
-    duration: '7 Weeks Sprint',
-    liveUrl: 'https://clickonmedia.in',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Fast billing POS with low-stock SMS alerts, barcode printing, GST invoicing, and multi-outlet sync.',
-    description: 'A blazing-fast cloud POS system with barcode scanner integration, offline billing cache, automatic GST compliance invoice generation, and real-time inventory synchronization across multi-branch retail outlets.',
-    tags: ['Cloud POS', 'GST Invoicing', 'Inventory Sync', 'Offline Mode'],
-    metrics: '₹2.5Cr+ GMV Handled',
-    results: '₹2.5Cr+ Monthly Processed GMV, 0.4s Fast Checkout',
-    accentColor: 'from-indigo-600 to-purple-600',
-    stats: [
-      { label: 'Processed GMV', value: '₹2.5Cr+', desc: 'Monthly processed checkout volume' },
-      { label: 'Checkout Speed', value: '0.4s', desc: 'Sub-second barcode scan to receipt' },
-      { label: 'Inventory Shrink', value: '-85%', desc: 'Real-time stock audit tracking' },
-      { label: 'Active Outlets', value: '18 Stores', desc: 'Centralized live cloud dashboard' }
-    ],
-    challenge: 'Retailers were using slow legacy desktop software that crashed frequently, couldn’t operate during internet outages, and lacked real-time stock sync between warehouse and stores.',
-    strategy: 'Developed a progressive web app (PWA) with IndexedDB offline capability, sub-second barcode matching, and instant automated GST return reports.',
-    deliverables: [
-      'High-speed touch and barcode retail checkout interface',
-      'Automated supplier reorder alerts via SMS & WhatsApp when stock drops below minimum',
-      'Multi-branch profit, tax, and sales performance analytics dashboard'
-    ],
-    technologies: ['React', 'PWA', 'IndexedDB', 'PostgreSQL', 'Express', 'Tailwind CSS']
-  },
-
   // --------------------------------------------------------------------------
   // 4. GRAPHIC DESIGN (Posters, Banners, Branding, Logos, Creatives)
   // --------------------------------------------------------------------------
@@ -536,7 +940,7 @@ export const PROJECTS_DATA = {
     client: 'Heritage Gold & Diamonds',
     year: '2024',
     duration: '3 Weeks Sprint',
-    liveUrl: 'https://clickonmedia.in',
+    liveUrl: 'https://mediondigitalmedia.in',
     image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85',
     summary: 'Complete brand overhaul with trademark-ready 3D logo, luxury typography, packaging, and brand book.',
     description: 'Engineered an iconic luxury brand identity for a multi-generational jewellery showroom: bespoke 3D & 2D logo insignia, custom royal gold color tokens, premium jewellery box packaging vectors, and brand identity guidelines.',
@@ -560,74 +964,6 @@ export const PROJECTS_DATA = {
     technologies: ['Adobe Illustrator', 'Photoshop', 'Blender 3D', 'InDesign']
   },
 
-  'festival-social-posters': {
-    id: 'festival-social-posters',
-    number: '16',
-    categoryKey: 'graphic-design',
-    category: 'Graphic Design',
-    categoryLabel: 'Festival Campaigns & Promotional Poster Suite',
-    title: 'Festive Marketing Poster Suite',
-    client: 'Eastern UP Retail Network',
-    year: '2024',
-    duration: 'Continuous',
-    liveUrl: 'https://clickonmedia.in',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Eye-catching promotional social media posters, festival banners, and story ads for retail blitz.',
-    description: 'Designed over 500 high-converting promotional banners, festive social media posters, and WhatsApp broadcast graphics for Diwali, Eid, New Year, and seasonal wedding shopping campaigns.',
-    tags: ['Promo Posters', 'Festival Creatives', 'Instagram Feed', 'HD Graphics'],
-    metrics: '500+ Assets Delivered',
-    results: '500+ High-Impact Creatives, +340% Higher Ad Engagement',
-    accentColor: 'from-rose-500 to-amber-600',
-    stats: [
-      { label: 'Creatives Designed', value: '500+ Designs', desc: 'Delivered with 24-hr turnaround' },
-      { label: 'Average CTR', value: '3.6%', desc: 'Significantly above 1.1% benchmark' },
-      { label: 'Print Resolutions', value: '300 DPI', desc: 'Crystal-clear vector quality' },
-      { label: 'Client Retention', value: '98%', desc: 'Ongoing monthly retainer brands' }
-    ],
-    challenge: 'Retail businesses struggled with last-minute festival graphic requests, blurry downloaded images from Google, and mismatched brand colors that damaged brand credibility.',
-    strategy: 'Created an agile on-demand design pipeline with custom 3D festive elements, cohesive brand typography, and pre-scheduled holiday campaign packs delivered weeks in advance.',
-    deliverables: [
-      'Multi-size creative packs (1:1 Square, 9:16 Story, 16:9 Banner, WhatsApp status)',
-      'High-impact festive offer banners with clear commercial discount callouts',
-      'Print-ready shop front standees and newspaper display ad inserts'
-    ],
-    technologies: ['Adobe Illustrator', 'Photoshop', 'Figma', 'Lightroom']
-  },
-
-  'real-estate-billboards': {
-    id: 'real-estate-billboards',
-    number: '17',
-    categoryKey: 'graphic-design',
-    category: 'Graphic Design',
-    categoryLabel: 'Large Format Print, Hoardings & Brochure Design',
-    title: 'Grand Vista Luxury Billboards',
-    client: 'Grand Vista Residencies',
-    year: '2024',
-    duration: '4 Weeks Production',
-    liveUrl: 'https://clickonmedia.in',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Ultra-high-definition print graphics including roadside highway billboards, standees, and brochures.',
-    description: 'Architected large-scale visual collateral for a 50-acre luxury residential township: 40ft x 20ft highway hoardings, showroom wall murals, site office entrance standees, and hardbound foiled brochures.',
-    tags: ['Large Format', '300 DPI Print', 'Brochures', 'Billboards'],
-    metrics: '100% Print Precision',
-    results: '100% Print Color Calibration, 12 Highway Hoardings Placed',
-    accentColor: 'from-blue-600 to-emerald-600',
-    stats: [
-      { label: 'Hoardings Installed', value: '12 Locations', desc: 'High-traffic highway visibility' },
-      { label: 'Brochure Distribution', value: '5,000 Copies', desc: 'Hardbound gold-foiled books' },
-      { label: 'Walk-In Inquiries', value: '+350/mo', desc: 'Directly attributed to billboard QR' },
-      { label: 'Print Resolution', value: '12,000px', desc: 'Zero pixelation at 40 feet width' }
-    ],
-    challenge: 'Large highway billboards often suffer from color distortion when printed at massive scale, while text can be illegible for drivers passing at 60 km/h.',
-    strategy: 'Engineered high-contrast CMYK color-calibrated typography and minimal 3-second reading hierarchy: Hero 3D Villa Render, Landmark Location, and a bold Phone/WhatsApp CTA.',
-    deliverables: [
-      '12 massive highway billboard print files with exact printer spot color codes',
-      '32-page luxury hardbound property brochure with floor plans and architectural renders',
-      'On-site directional signage and project milestone banners'
-    ],
-    technologies: ['Adobe InDesign', 'Photoshop', 'Illustrator', 'CMYK Pre-Press']
-  },
-
   'instagram-brand-kit': {
     id: 'instagram-brand-kit',
     number: '18',
@@ -638,7 +974,7 @@ export const PROJECTS_DATA = {
     client: 'Dr. Neha Clinic & Aesthetics',
     year: '2024',
     duration: '2 Weeks Sprint',
-    liveUrl: 'https://clickonmedia.in',
+    liveUrl: 'https://mediondigitalmedia.in',
     image: 'https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=1200&q=85',
     summary: 'Aesthetic Instagram carousel templates, icon sets, and story templates for medical authority.',
     description: 'Designed a clinical yet warm, aesthetic social media branding kit for a high-end dermatology and wellness clinic: seamless 10-slide educational carousels, custom line-art icons, and branded story highlights.',
@@ -665,106 +1001,76 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   // 5. SOCIAL MEDIA MARKETING (Campaigns, IG Management, Ads, Outreach)
   // --------------------------------------------------------------------------
-  'banquet-meta-ads': {
-    id: 'banquet-meta-ads',
-    number: '19',
-    categoryKey: 'social-media',
-    category: 'Social Media Marketing',
-    categoryLabel: 'High-ROAS Meta Wedding Ads Campaign',
-    title: 'Krishna Inn Banquet Meta Ads',
-    client: 'Krishna Hospitality Group',
-    year: '2024',
-    duration: 'Ongoing 6-Month Sprint',
-    liveUrl: 'https://krishnainn.in',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Hyper-targeted Meta ad campaigns generating 180+ verified high-budget banquet wedding bookings.',
-    description: 'Conceived, launched, and managed high-ROAS Facebook and Instagram direct-response video campaigns targeting families planning weddings within 200km of Gorakhpur, integrated with instant WhatsApp lead capture.',
-    tags: ['Meta Ads', 'WhatsApp Funnel', '3.8x ROAS', 'Wedding Leads'],
-    metrics: '3.8x Verified ROAS',
-    results: '3.8x Verified ROAS, 180+ High-Value Wedding Inquiries',
-    accentColor: 'from-orange-500 to-rose-600',
-    stats: [
-      { label: 'ROAS Delivered', value: '3.8x', desc: 'Over ₹65L in banquet contracts' },
-      { label: 'Cost Per Lead', value: '₹62', desc: 'Verified phone & wedding date' },
-      { label: 'Inquiries Generated', value: '180+/mo', desc: 'Peak wedding season inquiries' },
-      { label: 'Lead Response Time', value: '< 2 Mins', desc: 'Instant WhatsApp automated routing' }
-    ],
-    challenge: 'Generic boost-post spending generated tire-kicker comments ("price?") with zero genuine high-budget wedding inquiries.',
-    strategy: 'Deployed custom video ad funnels featuring real wedding testimonials, coupled with instant WhatsApp click-to-chat automation that collects guest count and event date automatically.',
-    deliverables: [
-      'Comprehensive Meta Ads Manager structure with Custom & Lookalike Audiences',
-      'Automated WhatsApp bot qualifying guest count and budget before alerting sales team',
-      'Weekly performance analytics reporting CPL, conversion rates, and revenue'
-    ],
-    technologies: ['Meta Ads Manager', 'WhatsApp Business API', 'Google Analytics 4', 'HubSpot CRM']
-  },
-
-  'fashion-boutique-growth': {
-    id: 'fashion-boutique-growth',
+  'adalat-restaurant-social': {
+    id: 'adalat-restaurant-social',
     number: '20',
     categoryKey: 'social-media',
     category: 'Social Media Marketing',
-    categoryLabel: 'Instagram Brand Growth & Viral Reach Blitz',
-    title: 'Zivaya Fashion Instagram Growth',
-    client: 'Zivaya Luxury Pret',
+    categoryLabel: 'Instagram Page Management & Restaurant Reels',
+    title: 'Adalat Restaurant Social Media & Reels',
+    client: 'Adalat Restaurant Gorakhpur',
     year: '2024',
-    duration: '4-Month Campaign',
-    liveUrl: 'https://instagram.com/clickonmedia',
-    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Daily aesthetic content, viral trend capture, and active DM-to-WhatsApp funnels growing reach by +340%.',
-    description: 'Turned a luxury designer boutique into a recognized regional fashion powerhouse through aesthetic daily feed curation, influencer styling collaborations, and automated direct message (DM) sales routing.',
-    tags: ['Organic Growth', 'DM Funnels', 'Viral Reels', '+340% Reach'],
-    metrics: '+340% Real Reach',
-    results: '+340% Organic Reach Surge, 24,000+ Engaged Followers',
-    accentColor: 'from-rose-500 to-purple-600',
+    duration: 'Ongoing Retainer',
+    liveUrl: 'https://adalatrestaurant.com',
+    socialUrl: 'https://www.instagram.com/adalatrestaurant.gorakhpur?cnvx=MTNnNDhkZ2swbzFyOQ==',
+    videoUrl: '/projects/mapaz-hotel-video.mp4',
+    image: '/projects/thumb-adalat-restaurant.jpg',
+    summary: 'Full Instagram page management, Handi Mutton viral reels, and direct website + dining traffic growth in Gorakhpur.',
+    description: 'Full-scale Instagram page handling, food videography reels, daily story engagement, and digital brand promotion for Gorakhpur’s renowned Adalat Restaurant, connecting local food lovers directly to their Instagram profile and website.',
+    tags: ['Instagram Page', 'Food Reels', 'Website Funnel', 'Gorakhpur'],
+    metrics: 'Active IG & Web Growth',
+    results: 'Verified Local Restaurant Growth Across Instagram & Direct Website Bookings',
+    accentColor: 'from-amber-600 to-orange-600',
     stats: [
-      { label: 'Organic Reach', value: '+340%', desc: 'Over 850,000 unique monthly accounts' },
-      { label: 'Follower Gain', value: '+24,000', desc: '100% organic without bot followers' },
-      { label: 'DM Inquiries', value: '45/Day', desc: 'Direct order inquiries via Instagram' },
-      { label: 'Online Sales', value: '+190%', desc: 'Out-of-state shipping orders' }
+      { label: 'Social Channel', value: 'Instagram', desc: '@adalatrestaurant.gorakhpur' },
+      { label: 'Reels Format', value: '9:16 HD', desc: 'Wood-fire Handi Meat & dining reels' },
+      { label: 'Web Integration', value: 'Direct Link', desc: 'adalatrestaurant.com booking funnel' },
+      { label: 'Region', value: 'Gorakhpur', desc: 'Kunraghat & Eastern UP food lovers' }
     ],
-    challenge: 'The boutique had stunning physical collections but an inactive, inconsistent Instagram profile with low engagement and zero sales conversion.',
-    strategy: 'Curated a cohesive warm aesthetic feed grid, scheduled 5 high-fashion reels per week with viral styling tips, and set up automated ManyChat DM reply funnels.',
+    challenge: 'Adalat Restaurant needed an active, high-retention Instagram feed and crisp short food reels to match their 20+ years of offline dining reputation across Gorakhpur.',
+    strategy: 'Medion Digital Media manages consistent Instagram food reels, engaging local story polls, and direct website/WhatsApp table reservation calls to action.',
     deliverables: [
-      'Full monthly content calendars with professional photoshoot direction',
-      'Automated Instagram Direct Message bot routing inquiries straight to sales reps',
-      'Micro-influencer gifting campaign with 15 prominent UP lifestyle creators'
+      'Complete Instagram page content calendar and visual grid management',
+      '9:16 culinary reels highlighting authentic Handi Meat & biryani',
+      'Cross-channel connection between official website and Instagram page'
     ],
-    technologies: ['Instagram Creator Studio', 'ManyChat Automation', 'Meta Business Suite']
+    technologies: ['Instagram Business', 'Adobe Premiere Pro', 'Meta Business Suite', 'Local SEO']
   },
 
-  'local-seo-gmb-domination': {
-    id: 'local-seo-gmb-domination',
+  'usha-g-tvs-social': {
+    id: 'usha-g-tvs-social',
     number: '21',
     categoryKey: 'social-media',
     category: 'Social Media Marketing',
-    categoryLabel: 'Google My Business Domination & Local Buzz',
-    title: 'Local Business GMB & Social Domination',
-    client: 'Gorakhpur Commercial Hub',
+    categoryLabel: 'Automobile Showroom Instagram & Reels Marketing',
+    title: 'Usha G TVS Showroom Social Media & Reels',
+    client: 'Usha G Automobile (TVS)',
     year: '2024',
-    duration: 'Ongoing Sprint',
-    liveUrl: 'https://clickonmedia.in/#local-seo-hub',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Full Google My Business optimization, review generation, and local buzz dominating local searches.',
-    description: 'Dominated Google Search Map Pack and regional community social channels for local businesses in Mohaddipur and Gorakhpur, driving massive direct phone calls and store walk-ins.',
-    tags: ['Local SEO', 'GMB Domination', 'Review Funnel', 'Map Pack #1'],
-    metrics: '#1 Local Map Rank',
-    results: '#1 Google Map Pack Position for 45+ Commercial Keywords',
-    accentColor: 'from-primary-blue to-cyan-500',
+    duration: 'Ongoing Retainer',
+    liveUrl: 'https://www.instagram.com/ushagautomobile_official?hvrq=MTN6Z3A3OGN5eGE4bg==',
+    socialUrl: 'https://www.instagram.com/ushagautomobile_official?hvrq=MTN6Z3A3OGN5eGE4bg==',
+    videoUrl: '/projects/hotel-adalat-video.mp4',
+    image: '/projects/thumb-usha-tvs.jpg',
+    summary: 'Authorized TVS two-wheeler showroom Instagram page growth, new bike/scooter reels, and showroom walk-in leads.',
+    description: 'End-to-end social media marketing, vehicle launch reels, festive offer creatives, and Instagram community management for Usha G Automobile (Authorized TVS Showroom), driving showroom walk-ins and direct test-ride inquiries.',
+    tags: ['Instagram Page', 'TVS Showroom', 'Auto Reels', 'Showroom Leads'],
+    metrics: 'Authorized TVS Social',
+    results: 'High-Engagement Showroom Reels & Direct Instagram Bike Inquiry Funnel',
+    accentColor: 'from-blue-700 to-indigo-600',
     stats: [
-      { label: 'Map Pack Rank', value: '#1 Position', desc: 'Top 3 ranking across 45+ keywords' },
-      { label: 'Direct Phone Calls', value: '380+/mo', desc: 'Direct calls from Google Maps' },
-      { label: 'Direction Requests', value: '1,400+/mo', desc: 'Footfall navigation triggers' },
-      { label: 'Review Velocity', value: '+45/mo', desc: 'Automated 5-star review collector' }
+      { label: 'Social Channel', value: 'Instagram', desc: '@ushagautomobile_official' },
+      { label: 'Reels Focus', value: '9:16 HD', desc: 'Bike deliveries, offers & reviews' },
+      { label: 'Showroom Brand', value: 'TVS Dealer', desc: 'Authorized two-wheeler dealership' },
+      { label: 'Lead Channel', value: 'IG & Phone', desc: 'Direct inquiry & test ride bookings' }
     ],
-    challenge: 'Local competitors were dominating Google Search because the client lacked localized schema markup, review generation funnels, and consistent local business citations.',
-    strategy: 'Performed complete Google Business Profile optimization with geocoded photos, automated QR code review cards at checkout, and weekly GMB promotional updates.',
+    challenge: 'Modern bike and scooter buyers check Instagram reels and showroom offers before visiting dealerships, requiring fresh delivery reels and crisp launch creatives.',
+    strategy: 'Medion Digital Media produces high-clarity TVS bike & scooter showcase reels, happy customer delivery moments, and festive finance scheme posts on @ushagautomobile_official.',
     deliverables: [
-      'Google Business Profile verification, category optimization, and keyword tags',
-      'Near Me search domination sprint across Gorakhpur, Deoria & Basti',
-      'Smart NFC and QR review cards for counter checkout collection'
+      'Official Instagram account (@ushagautomobile_official) daily posts & reels',
+      'On-location dealership shoot, customer delivery reels & offer graphics',
+      'Direct inquiry CTAs for new two-wheeler bookings & test rides'
     ],
-    technologies: ['Google Business Profile API', 'SEMrush Local', 'BrightLocal', 'WhatsApp Automation']
+    technologies: ['Instagram Reels', 'Meta Ads Manager', 'Premiere Pro', 'Canva & Photoshop']
   },
 
   'barkat-welfare': {
@@ -807,13 +1113,6 @@ export const PROJECTS_DATA = {
 Object.defineProperty(PROJECTS_DATA, 'royal-awadh', {
   get() {
     return PROJECTS_DATA['hotel-adalat'];
-  },
-  enumerable: false
-});
-
-Object.defineProperty(PROJECTS_DATA, 'mapaz-hotel', {
-  get() {
-    return PROJECTS_DATA['shree-krishna-inn'];
   },
   enumerable: false
 });
