@@ -154,7 +154,13 @@ export default function ProjectDetailPage({ projectId, onBack, onOpenQuote, onSe
 
             {/* Visual Showcase Banner */}
             <div className="space-y-4">
-              <div className="relative aspect-[16/10] sm:aspect-[21/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 bg-slate-900 group">
+              <div
+                className={`relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-slate-200/90 bg-slate-900 group ${
+                  project.categoryKey === 'graphic-design'
+                    ? 'py-6 sm:py-10 px-4 sm:px-8 flex items-center justify-center'
+                    : 'aspect-[16/10] sm:aspect-[21/9]'
+                }`}
+              >
                 {project.videoUrl && (project.categoryKey === 'video-editing' || project.categoryKey === 'social-media') ? (
                   <video
                     src={project.videoUrl}
@@ -167,23 +173,37 @@ export default function ProjectDetailPage({ projectId, onBack, onOpenQuote, onSe
                     preload="metadata"
                     className="w-full h-full object-cover"
                   />
+                ) : project.categoryKey === 'graphic-design' ? (
+                  <>
+                    <img
+                      src={toWebpUrl(project.image)}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-55 pointer-events-none"
+                    />
+                    <picture className="relative z-10 flex items-center justify-center w-full">
+                      <source srcSet={toWebpUrl(project.image)} type="image/webp" />
+                      <img
+                        src={project.image}
+                        alt={`${project.title} - ${project.category} by Medion Digital Media Pvt. Ltd.`}
+                        onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
+                        className="max-h-[440px] sm:max-h-[540px] w-auto max-w-full object-contain rounded-xl sm:rounded-2xl shadow-2xl ring-1 ring-white/25 transition-transform duration-500 group-hover:scale-[1.02]"
+                        loading="eager"
+                        decoding="async"
+                        width="1200"
+                        height="1500"
+                      />
+                    </picture>
+                  </>
                 ) : (
                   <>
-                    {project.categoryKey === 'graphic-design' && (
-                      <img
-                        src={toWebpUrl(project.image)}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-55 pointer-events-none"
-                      />
-                    )}
                     <picture className="relative z-10 w-full h-full block">
                       <source srcSet={toWebpUrl(project.image)} type="image/webp" />
                       <img
                         src={project.image}
                         alt={`${project.title} - ${project.category} by Medion Digital Media Pvt. Ltd.`}
                         onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
-                        className={`w-full h-full ${project.categoryKey === 'graphic-design' ? 'object-contain p-3 sm:p-6' : 'object-cover'}`}
+                        className="w-full h-full object-cover"
                         loading="eager"
                         decoding="async"
                         width="1200"
