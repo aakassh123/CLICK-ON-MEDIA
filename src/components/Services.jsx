@@ -556,25 +556,32 @@ export default function Services({ onSelectService, onOpenQuote }) {
       </div>
 
       {/* 3. BOTTOM SECTION: Large High-Resolution Rounded Image */}
-      <div className="relative w-full aspect-[16/10] sm:aspect-[16/10.5] rounded-2xl sm:rounded-[22px] overflow-hidden bg-[#F7F8FC] border border-slate-200/80 shadow-sm mt-auto flex-shrink-0">
-        <picture className="w-full h-full block">
+      <div className="relative w-full aspect-[4/3] rounded-2xl sm:rounded-[22px] overflow-hidden bg-[#F7F8FC] border border-slate-200/80 shadow-sm mt-auto flex-shrink-0">
+        <img
+          src={toWebpUrl(service.image)}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45 pointer-events-none"
+          loading="lazy"
+        />
+        <picture className="relative z-10 w-full h-full flex items-center justify-center">
           <source srcSet={toWebpUrl(service.image)} type="image/webp" />
           <img
             src={service.image}
-            alt={`${service.title} in Gorakhpur - Medion Digital Media Pvt. Ltd.`}
+            alt={`${service.title} in Uttar Pradesh - Medion Digital Media Pvt. Ltd.`}
             onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
-            className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-106"
+            className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
             loading="lazy"
             decoding="async"
             width="600"
-            height="375"
+            height="450"
           />
         </picture>
-        {/* Soft Vignette Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+        {/* Subtle Vignette Overlay */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
 
         {/* Subtle Category Pill Tag on Image Bottom */}
-        <div className="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[9px] font-heading font-bold text-[#102D65] shadow-sm flex items-center gap-1.5">
+        <div className="absolute bottom-2 left-2.5 z-20 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur-md text-[9px] font-heading font-bold text-[#102D65] shadow-sm flex items-center gap-1.5">
           <service.icon className="w-3 h-3 text-[#F07813]" />
           <span>{service.badge}</span>
         </div>

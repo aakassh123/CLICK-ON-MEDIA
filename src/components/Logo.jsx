@@ -16,15 +16,15 @@ export default function Logo({
   const sizeMap = {
     sm: {
       icon: 'w-7 h-7 sm:w-8 sm:h-8',
-      logo: 'h-9 sm:h-10 md:h-11',
+      logo: 'h-8 sm:h-10 md:h-11 max-w-[165px] sm:max-w-[210px] md:max-w-none',
     },
     md: {
       icon: 'w-8 h-8 sm:w-9 sm:h-9 md:w-10 md:h-10',
-      logo: 'h-10 sm:h-11 lg:h-[50px]',
+      logo: 'h-9 sm:h-11 lg:h-[52px] max-w-[175px] sm:max-w-[220px] lg:max-w-none',
     },
     lg: {
       icon: 'w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14',
-      logo: 'h-12 sm:h-14 md:h-16',
+      logo: 'h-12 sm:h-14 md:h-16 max-w-[240px] sm:max-w-none',
     }
   };
 
@@ -55,9 +55,9 @@ export default function Logo({
           <source srcSet="/medion-logo-trans.webp" type="image/webp" />
           <img
             src="/medion-logo-trans.png"
-            alt="Medion Digital Media Pvt. Ltd. - Digital Agency in Gorakhpur"
-            width="666"
-            height="216"
+            alt="Medion Digital Media Pvt. Ltd. - Digital Agency in Uttar Pradesh"
+            width="1022"
+            height="283"
             className={`${currentSize.logo} w-auto flex-shrink-0 object-contain`}
             loading="eager"
             decoding="sync"
