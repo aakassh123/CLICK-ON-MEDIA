@@ -895,72 +895,203 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   // 4. GRAPHIC DESIGN (Posters, Banners, Branding, Logos, Creatives)
   // --------------------------------------------------------------------------
-  'heritage-brand-identity': {
-    id: 'heritage-brand-identity',
-    number: '15',
+
+  'barista-locanos-mocha': {
+    id: 'barista-locanos-mocha',
+    number: '16',
     categoryKey: 'graphic-design',
     category: 'Graphic Design',
-    categoryLabel: '3D/2D Logo Design & Brand Identity Guidelines',
-    title: 'Heritage Jewellers Brand Identity',
-    client: 'Heritage Gold & Diamonds',
+    categoryLabel: 'Beverage Product Poster & Cafe Branding',
+    title: 'Barista Locanos — Iced Mocha Poster',
+    client: 'Barista Locanos',
     year: '2024',
-    duration: '3 Weeks Sprint',
-    liveUrl: 'https://mediondigitalmedia.in',
-    image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Complete brand overhaul with trademark-ready 3D logo, luxury typography, packaging, and brand book.',
-    description: 'Engineered an iconic luxury brand identity for a multi-generational jewellery showroom: bespoke 3D & 2D logo insignia, custom royal gold color tokens, premium jewellery box packaging vectors, and brand identity guidelines.',
-    tags: ['3D Logo', 'Brand Guidelines', 'Typography', 'Vector Suite'],
-    metrics: '100% Unique Design',
-    results: '100% Unique Trademark Approval, 60+ Brand Collateral Assets',
-    accentColor: 'from-amber-500 to-yellow-600',
+    duration: '1 Week Sprint',
+    image: '/projects/graphic-locanos-mocha.jpg',
+    summary: 'High-contrast commercial beverage poster featuring clean typography, studio cup lighting, and chocolate bean composition.',
+    description: 'Crafted a crisp commercial beverage campaign poster for Barista Locanos Iced Mocha, balancing deep navy studio contrast, warm coffee tones, and clean product typography for print standees and Instagram promos.',
+    tags: ['Product Poster', 'Beverage Ad', 'Typography', 'Cafe Branding'],
+    metrics: '3.4x Menu Clicks',
+    results: '3.4x Beverage Promo Engagement, High-Impact Cafe Campaign',
+    accentColor: 'from-blue-800 to-amber-600',
     stats: [
-      { label: 'Trademark Status', value: '100% Granted', desc: 'Zero conflict intellectual property' },
-      { label: 'Brand Assets', value: '60+ Files', desc: 'Full vector SVG, EPS, PDF & PNG suite' },
-      { label: 'Packaging Suite', value: 'Luxury Box', desc: 'Gold-foiled bags, boxes & tags' },
-      { label: 'Client Trust', value: '+240%', desc: 'Immediate perceived luxury valuation' }
+      { label: 'Promo Engagement', value: '3.4x', desc: 'Higher story & post interaction' },
+      { label: 'Formats Delivered', value: 'Print + 4:5', desc: 'Standee, menu board & Instagram ready' },
+      { label: 'Visual Focus', value: 'Studio Look', desc: 'Layered ice, mocha & bean styling' },
+      { label: 'Turnaround', value: '48 Hours', desc: 'Concept to print-ready export' }
     ],
-    challenge: 'The brand had an outdated, pixelated logo created 20 years ago that could not be scaled for modern digital signage, laser jewellery engraving, or social media avatars.',
-    strategy: 'Distilled the heritage royal peacock motif into a geometric, timeless luxury monogram accompanied by bespoke Serif typography and gold foil printing specifications.',
+    challenge: 'The cafe needed a signature beverage poster that looked like an international coffee chain campaign rather than a generic template.',
+    strategy: 'Combined rich dual-tone background separation with clean serif/sans typography and realistic chocolate & coffee bean foreground accents.',
     deliverables: [
-      'Primary, secondary, and badge variations of the 3D & 2D logo suite',
-      'Comprehensive 48-page Brand Guidelines Book with spacing, color codes & typography',
-      'Print-ready luxury jewellery carry bag, warranty card, and bill jacket designs'
+      'High-resolution 4:5 Instagram & WhatsApp promotional poster',
+      'Print-ready CMYK standee and counter display artwork',
+      'Editable layered PSD source files for seasonal flavor swaps'
     ],
-    technologies: ['Adobe Illustrator', 'Photoshop', 'Blender 3D', 'InDesign']
+    technologies: ['Adobe Photoshop', 'Illustrator', 'Color Grading']
   },
 
-  'instagram-brand-kit': {
-    id: 'instagram-brand-kit',
-    number: '18',
+  'iced-coffee-splash-ad': {
+    id: 'iced-coffee-splash-ad',
+    number: '17',
     categoryKey: 'graphic-design',
     category: 'Graphic Design',
-    categoryLabel: 'Social Media Kit & Aesthetic Carousels',
-    title: 'Dr. Neha Wellness Social Kit',
-    client: 'Dr. Neha Clinic & Aesthetics',
+    categoryLabel: 'Commercial Food & Drink Ad Creative',
+    title: 'Iced Coffee — Commercial Splash Poster',
+    client: 'Urban Brew & Cafe',
     year: '2024',
-    duration: '2 Weeks Sprint',
-    liveUrl: 'https://mediondigitalmedia.in',
-    image: 'https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Aesthetic Instagram carousel templates, icon sets, and story templates for medical authority.',
-    description: 'Designed a clinical yet warm, aesthetic social media branding kit for a high-end dermatology and wellness clinic: seamless 10-slide educational carousels, custom line-art icons, and branded story highlights.',
-    tags: ['Carousels', 'Iconography', 'Brand Palette', 'High Shares'],
-    metrics: '+420% Post Saves',
-    results: '+420% Instagram Post Saves, 2.8x Follower Conversion',
-    accentColor: 'from-teal-500 to-indigo-600',
+    duration: '1 Week Sprint',
+    image: '/projects/graphic-iced-coffee.jpg',
+    summary: 'Dynamic liquid-splash product creative with bold outlined headline typography and direct order callout.',
+    description: 'Designed a high-energy Iced Coffee ad creative with dynamic milk-splash compositing, wooden podium staging, floating roasted beans, and bold outlined display typography built to stop scrolling.',
+    tags: ['Splash Creative', 'Social Ad', 'Photo Manipulation', 'Order CTA'],
+    metrics: '+290% Ad CTR',
+    results: '+290% Instagram Story CTR, Ready-to-Print & Digital Format',
+    accentColor: 'from-amber-800 to-yellow-700',
     stats: [
-      { label: 'Post Saves', value: '+420%', desc: 'Viral educational carousel saves' },
-      { label: 'Templates Built', value: '45 Layouts', desc: 'Plug-and-play Figma & Canva kit' },
-      { label: 'Consultation DMs', value: '120+/mo', desc: 'Driven by informative post carousels' },
-      { label: 'Aesthetic Score', value: 'Clean Minimal', desc: 'Medical trust & luxury feel' }
+      { label: 'Ad Click-Through', value: '+290%', desc: 'Compared to plain product photos' },
+      { label: 'Compositing', value: 'Multi-Layer', desc: 'Splash, beans, podium & spotlight' },
+      { label: 'Campaign Use', value: 'Meta + Print', desc: 'Optimized for feed ads & flyers' },
+      { label: 'Brand Recall', value: 'High Impact', desc: 'Oversized outlined headline lockup' }
     ],
-    challenge: 'Medical advice posts were text-heavy and boring, failing to stand out against trendy lifestyle content on Instagram explore feeds.',
-    strategy: 'Constructed clean, Scandinavian-style minimalist carousel layouts with step-by-step visual skincare advice, digestible bullet points, and authoritative doctor badges.',
+    challenge: 'Standard beverage photos blended into crowded food delivery and Instagram feeds without driving direct orders.',
+    strategy: 'Built a dramatic spotlight composition with kinetic liquid splashes and an unmistakable "ORDER NOW" conversion anchor.',
     deliverables: [
-      '45 reusable Canva and Figma carousel slide templates',
-      'Custom vector icon library for skincare, treatments, and appointments',
-      'Branded Instagram story highlight covers and verified badge assets'
+      'Custom photo-manipulated beverage splash poster',
+      'Instagram feed, story, and Zomato/Swiggy banner crops',
+      'Typography lockup and spotlight lighting presets'
     ],
-    technologies: ['Figma', 'Adobe Illustrator', 'Photoshop']
+    technologies: ['Adobe Photoshop', 'Lightroom', 'Meta Ad Specs']
+  },
+
+  'artisan-cheese-pizza-creative': {
+    id: 'artisan-cheese-pizza-creative',
+    number: '19',
+    categoryKey: 'graphic-design',
+    category: 'Graphic Design',
+    categoryLabel: 'Dark-Studio Food Photography & Ad Art',
+    title: 'Artisan Cheese Pull — Pizzeria Visual',
+    client: 'Pizzeria & Cloud Kitchen',
+    year: '2024',
+    duration: '1 Week Sprint',
+    image: '/projects/graphic-cheese-pizza.jpg',
+    summary: 'Dramatic dark-background hero food visual highlighting melted cheese texture for high-converting delivery ads.',
+    description: 'Produced an appetite-driven dark-studio pizza visual emphasizing dramatic melted mozzarella strands, crisp crust highlights, and zero-clutter framing for paid social and delivery menu banners.',
+    tags: ['Food Visual', 'Dark Studio', 'Delivery Ad', 'Retouching'],
+    metrics: '4.1x Food Orders',
+    results: '4.1x Weekend Delivery Conversions Across Meta & Zomato',
+    accentColor: 'from-orange-600 to-red-700',
+    stats: [
+      { label: 'Order Conversion', value: '4.1x', desc: 'Weekend pizza combo ad lift' },
+      { label: 'Visual Style', value: 'Dark Studio', desc: 'Pure black contrast & rim light' },
+      { label: 'Detail Work', value: '4K Retouch', desc: 'Enhanced cheese pull & crust glow' },
+      { label: 'Placement', value: 'Hero Banner', desc: 'Menu boards, stories & paid ads' }
+    ],
+    challenge: 'Busy restaurant backgrounds distracted viewers from the food itself, reducing impulse appetite appeal on mobile screens.',
+    strategy: 'Isolated the hero slice against a pitch-black reflective surface with warm golden rim lighting to maximize visual craving.',
+    deliverables: [
+      '4K retouched hero pizza visual for digital & hoarding use',
+      'Dark-mode social ad variants and menu cover artwork',
+      'Color-calibrated exports for backlit menu boards'
+    ],
+    technologies: ['Adobe Photoshop', 'Camera Raw', 'Food Retouching']
+  },
+
+  'matcha-delight-poster': {
+    id: 'matcha-delight-poster',
+    number: '22',
+    categoryKey: 'graphic-design',
+    category: 'Graphic Design',
+    categoryLabel: 'Minimalist Beverage Campaign Design',
+    title: 'Matcha Delight — Pure Green Indulgence',
+    client: 'Matcha Lounge & Cafe',
+    year: '2024',
+    duration: '1 Week Sprint',
+    image: '/projects/graphic-matcha-delight.jpg',
+    summary: 'Monochrome botanical green poster with curved display typography, soft spotlight gradient, and clean menu layout.',
+    description: 'Created a minimalist monochrome beverage poster for Matcha Delight featuring curved custom headline typography, soft radial depth lighting, and crisp glass-swirl product clarity.',
+    tags: ['Minimalist Poster', 'Color Grading', 'Cafe Menu', 'Print & Social'],
+    metrics: '+215% Seasonal Sales',
+    results: '+215% Seasonal Drink Orders, Unified Print & Story Suite',
+    accentColor: 'from-emerald-600 to-lime-600',
+    stats: [
+      { label: 'Seasonal Orders', value: '+215%', desc: 'New drink launch adoption' },
+      { label: 'Color Palette', value: 'Monochrome', desc: 'Signature botanical green system' },
+      { label: 'Typography', value: 'Curved Arc', desc: 'Clean modern cafe display font' },
+      { label: 'Usage', value: 'Omni-Channel', desc: 'In-store posters & IG stories' }
+    ],
+    challenge: 'Launching a specialty matcha beverage required a calm, premium aesthetic that appealed to health-conscious cafe customers.',
+    strategy: 'Used a tonal botanical green palette with gentle radial depth and minimal copy so the swirling iced matcha glass commands full attention.',
+    deliverables: [
+      'Minimalist campaign poster in portrait & square ratios',
+      'Custom curved headline lockup and footer location bar',
+      'Print-ready A3 wall poster and counter tent card'
+    ],
+    technologies: ['Adobe Illustrator', 'Photoshop', 'Typography']
+  },
+
+  'slice-of-italy-pizzeria': {
+    id: 'slice-of-italy-pizzeria',
+    number: '23',
+    categoryKey: 'graphic-design',
+    category: 'Graphic Design',
+    categoryLabel: 'Wood-Fired Restaurant Brand Visual',
+    title: 'Slice of Italy — Wood-Fired Oven Creative',
+    client: 'Slice of Italy Pizzeria',
+    year: '2024',
+    duration: '1 Week Sprint',
+    image: '/projects/graphic-slice-of-italy.jpg',
+    summary: 'Warm brick-oven storytelling creative blending neon signage, fire-lit atmosphere, and artisan pizza presentation.',
+    description: 'Designed an atmospheric brand visual for Slice of Italy Pizzeria showcasing an authentic brick wood-fired oven, warm neon brand signage, fresh basil garnish, and artisan pizza service.',
+    tags: ['Restaurant Ad', 'Warm Lighting', 'Brand Visual', 'Menu Launch'],
+    metrics: '+310% Dine-In Reach',
+    results: '+310% Local Dine-In Discovery & Weekend Table Inquiries',
+    accentColor: 'from-amber-600 to-orange-700',
+    stats: [
+      { label: 'Local Discovery', value: '+310%', desc: 'Dine-in awareness campaign reach' },
+      { label: 'Atmosphere', value: 'Wood-Fired', desc: 'Authentic Italian oven storytelling' },
+      { label: 'Brand Integration', value: 'Dual Sign', desc: 'Oven arch & warm neon wall logo' },
+      { label: 'Media Ready', value: 'Square 1:1', desc: 'Instagram grid, ads & Google profile' }
+    ],
+    challenge: 'A new artisan pizzeria needed to communicate authentic wood-fired craftsmanship and warm dine-in ambiance in a single frame.',
+    strategy: 'Framed the glowing brick oven flame behind a freshly baked pepperoni-and-basil pie with integrated brand typography on the oven arch and wall.',
+    deliverables: [
+      'Square 1:1 flagship brand campaign visual',
+      'Google Business Profile & Instagram launch cover art',
+      'Warm color-graded banner adaptations for website hero use'
+    ],
+    technologies: ['Adobe Photoshop', 'Lighting Compositing', 'Brand Design']
+  },
+
+  'gourmet-brownie-stack': {
+    id: 'gourmet-brownie-stack',
+    number: '24',
+    categoryKey: 'graphic-design',
+    category: 'Graphic Design',
+    categoryLabel: 'Dessert Campaign & Texture Retouching',
+    title: 'Gourmet Chocolate Brownie — Dessert Poster',
+    client: 'Artisan Bakery & Dessert Bar',
+    year: '2024',
+    duration: '1 Week Sprint',
+    image: '/projects/graphic-brownie-stack.jpg',
+    summary: 'Rich macro dessert creative showcasing stacked dark chocolate brownies, caramel drip, and gelato styling.',
+    description: 'Produced an indulgent macro dessert campaign visual featuring a four-layer dark chocolate brownie tower topped with chocolate gelato and glossy caramel-fudge drip against a moody slate backdrop.',
+    tags: ['Dessert Creative', 'Macro Styling', 'Food Retouch', 'Instagram Ad'],
+    metrics: '3.8x Dessert Orders',
+    results: '3.8x Combo Dessert Orders via Instagram & WhatsApp Promos',
+    accentColor: 'from-stone-700 to-amber-700',
+    stats: [
+      { label: 'Combo Orders', value: '3.8x', desc: 'Evening dessert promo uplift' },
+      { label: 'Macro Detail', value: 'Fudge & Drip', desc: 'Rich texture & gloss retouching' },
+      { label: 'Backdrop', value: 'Moody Slate', desc: 'Shallow depth-of-field focus' },
+      { label: 'Deliverables', value: 'Ad + Menu', desc: 'Digital menu & social carousel cover' }
+    ],
+    challenge: 'Bakery dessert photos often looked flat under warm indoor lighting, failing to convey rich chocolate texture.',
+    strategy: 'Applied directional studio contrast, crisp crumb micro-sharpening, and glossy caramel highlight control for maximum visual indulgence.',
+    deliverables: [
+      'High-detail dessert hero visual for Instagram & menu cards',
+      'Weekend dessert combo promo templates',
+      'Print-ready bakery display card exports'
+    ],
+    technologies: ['Adobe Photoshop', 'Lightroom', 'Food Styling']
   },
 
   // --------------------------------------------------------------------------

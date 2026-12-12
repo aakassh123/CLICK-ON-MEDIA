@@ -456,6 +456,29 @@ export default function PortfolioPage({
                               )}
                             </button>
                           </>
+                        ) : project.categoryKey === 'graphic-design' ? (
+                          <>
+                            <img
+                              src={toWebpUrl(project.image)}
+                              alt=""
+                              aria-hidden="true"
+                              className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-55 pointer-events-none"
+                              loading="lazy"
+                            />
+                            <picture className="relative z-10 w-full h-full flex items-center justify-center p-1.5">
+                              <source srcSet={toWebpUrl(project.image)} type="image/webp" />
+                              <img
+                                src={project.image}
+                                alt={`${project.title} - ${project.category} case study by Medion Digital Media Pvt. Ltd.`}
+                                onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
+                                className="w-full h-full object-contain object-center drop-shadow-lg group-hover:scale-105 transition-transform duration-500"
+                                loading="lazy"
+                                decoding="async"
+                                width="1200"
+                                height="1500"
+                              />
+                            </picture>
+                          </>
                         ) : (
                           <picture className="w-full h-full block">
                             <source srcSet={toWebpUrl(project.image)} type="image/webp" />

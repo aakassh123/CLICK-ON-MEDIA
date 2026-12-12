@@ -169,13 +169,21 @@ export default function ProjectDetailPage({ projectId, onBack, onOpenQuote, onSe
                   />
                 ) : (
                   <>
-                    <picture className="w-full h-full block">
+                    {project.categoryKey === 'graphic-design' && (
+                      <img
+                        src={toWebpUrl(project.image)}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-55 pointer-events-none"
+                      />
+                    )}
+                    <picture className="relative z-10 w-full h-full block">
                       <source srcSet={toWebpUrl(project.image)} type="image/webp" />
                       <img
                         src={project.image}
-                        alt={`${project.title} - ${project.category} by Medion Digital Media Pvt. Ltd. Gorakhpur`}
+                        alt={`${project.title} - ${project.category} by Medion Digital Media Pvt. Ltd.`}
                         onError={(e) => applyImageFallback(e, '/services/service-web-dev.jpg')}
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full ${project.categoryKey === 'graphic-design' ? 'object-contain p-3 sm:p-6' : 'object-cover'}`}
                         loading="eager"
                         decoding="async"
                         width="1200"
