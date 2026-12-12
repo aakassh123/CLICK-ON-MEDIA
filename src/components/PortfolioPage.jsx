@@ -203,7 +203,7 @@ export default function PortfolioPage({
             </div>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-[#102D65] tracking-tight leading-tight">
-              Gorakhpur Web, Software &amp;{' '}
+              Uttar Pradesh Web, Software &amp;{' '}
               <span className="text-[#F07813]">
                 Digital Growth Portfolio.
               </span>

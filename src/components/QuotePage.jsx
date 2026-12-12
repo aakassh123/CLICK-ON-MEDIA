@@ -283,7 +283,7 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
                   >
                     <MapPin className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5 group-hover:scale-110 transition-transform" />
                     <span className="text-xs text-slate-600 group-hover:text-[var(--primary-blue)] leading-snug">
-                      Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008
+                      Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Near RKBK Car Showroom, Mohaddipur, Gorakhpur, Uttar Pradesh 273008
                       <span className="text-[var(--brand-orange)] text-[10px] font-bold block mt-0.5">View on Google Maps ↗</span>
                     </span>
                   </a>

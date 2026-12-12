@@ -42,7 +42,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
     },
     {
       q: 'Where is the Medion Digital Media Pvt. Ltd. head office located in Gorakhpur?',
-      a: 'Our office is located at Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008. Open Monday to Saturday from 9:00 AM to 8:00 PM. Call +91 83035 34063 or email info@mediondigitalmedia.com or support@mediondigitalmedia.com.'
+      a: 'Our office is located at Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Near RKBK Car Showroom, Mohaddipur, Gorakhpur, Uttar Pradesh 273008. Open Monday to Saturday from 9:00 AM to 8:00 PM. Call +91 83035 34063 or email info@mediondigitalmedia.com or support@mediondigitalmedia.com.'
     }
   ];
 
@@ -157,10 +157,10 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
                     <div>
                       <div className="text-xs font-heading font-bold text-slate-900">Registered Office Address</div>
                       <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
-                        Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008
+                        Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Near RKBK Car Showroom, Mohaddipur, Gorakhpur, Uttar Pradesh 273008
                       </p>
                       <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-1.5 font-medium">
-                        <span>📍 Landmark: Opposite Adalat Restaurant • Near Shri Ganga Tiraha</span>
+                        <span>📍 Landmark: Opposite Adalat Restaurant • Near Shri Ganga Tiraha • Near RKBK Car Showroom</span>
                       </div>
                     </div>
                   </div>

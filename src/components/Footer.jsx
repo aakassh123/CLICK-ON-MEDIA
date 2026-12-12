@@ -108,7 +108,7 @@ export default function Footer({ onOpenQuote, onSelectService, onOpenPortfolio }
                     className="text-xs text-slate-500 hover:text-[var(--primary-blue)] transition-colors leading-relaxed block group"
                     title="View Medion Digital Media Pvt. Ltd. location on Google Maps"
                   >
-                    <span>Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Mohaddipur, Gorakhpur, Uttar Pradesh 273008</span>
+                    <span>Near Adalat Restaurant, Pipal Dada, Shri Ganga Tiraha, Near RKBK Car Showroom, Mohaddipur, Gorakhpur, Uttar Pradesh 273008</span>
                     <span className="inline-flex items-center gap-1 text-[var(--brand-orange)] text-[11px] font-bold ml-1.5 group-hover:underline">
                       View on Google Maps ↗
                     </span>

@@ -106,7 +106,7 @@ export const SEO_METADATA = {
     pageType: 'CollectionPage'
   },
   work: {
-    title: 'Gorakhpur Web, Software & Reels Portfolio | Medion',
+    title: 'Uttar Pradesh Web, Software & Reels Portfolio | Medion',
     description:
       'View verified website development, custom software, branding, and Instagram reels case studies delivered by Medion Digital Media in Gorakhpur, UP.',
     keywords:
@@ -142,7 +142,7 @@ export const SEO_METADATA = {
     pageType: 'Service'
   },
   portfolio: {
-    title: 'Gorakhpur Web, Software & Reels Portfolio | Medion',
+    title: 'Uttar Pradesh Web, Software & Reels Portfolio | Medion',
     description:
       'Explore 23+ website, custom software, branding & Instagram reel case studies by Medion Digital Media Pvt. Ltd. across Gorakhpur & Uttar Pradesh.',
     keywords:

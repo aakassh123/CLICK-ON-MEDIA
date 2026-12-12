@@ -891,41 +891,6 @@ export const PROJECTS_DATA = {
   // --------------------------------------------------------------------------
   // 3. SOFTWARE DEVELOPMENT (Web Apps, Dashboards, Management Systems, SaaS)
   // --------------------------------------------------------------------------
-  'shivoy-distributors': {
-    id: 'shivoy-distributors',
-    number: '11',
-    categoryKey: 'software',
-    category: 'Software Development',
-    categoryLabel: 'B2B Enterprise Distribution & ERP Portal',
-    title: 'Shivoy B2B Distribution & ERP',
-    client: 'Shivoy National Distributors',
-    year: '2024',
-    duration: '9 Weeks Sprint',
-    liveUrl: 'https://shivoydistributors.com',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Cloud-based B2B ordering portal with 3,000+ SKUs, dealer-specific pricing tiers, and automated ERP dispatch.',
-    description: 'Designed a modern B2B enterprise distribution portal, digital wholesale catalog, and automated bulk-order inquiry system for Shivoy National Distributors, streamlining multi-state supply chain interactions.',
-    tags: ['React SaaS', 'ERP Sync', 'B2B Wholesale', 'Zero Downtime'],
-    metrics: '+180% Wholesale Inquiries',
-    results: '+180% Wholesale Inquiries, Zero System Downtime',
-    accentColor: 'from-blue-700 to-indigo-600',
-    stats: [
-      { label: 'Wholesale Inquiries', value: '+180%', desc: 'Verified retailer applications' },
-      { label: 'Dealer Network', value: '850+ Stores', desc: 'Connected across 4 Northern states' },
-      { label: 'Catalog Efficiency', value: '65% Faster', desc: 'Real-time SKU lookup & order drafting' },
-      { label: 'Order Processing', value: 'Same-Day', desc: 'Automated ERP dispatch routing' }
-    ],
-    challenge: 'Shivoy Distributors managed over 3,000 SKUs across hundreds of retail dealers. Orders were collected manually via chaotic phone calls and paper notes, causing shipping errors and slow inventory dispatch.',
-    strategy: 'Medion Digital Media built a private B2B dealer ordering portal with real-time stock levels, volume tiered discounts, and an automated invoice generator linked directly to their dispatch warehouse.',
-    deliverables: [
-      'Enterprise digital catalog featuring 3,000+ searchable SKUs with live stock status',
-      'Role-based dealer login with customized tiered pricing and bulk discounts',
-      'One-click WhatsApp order confirmation and PDF quotation generator',
-      'Comprehensive brand modernization and corporate identity guidelines',
-      'Automated credit term checks and ledger statement downloads for dealers'
-    ],
-    technologies: ['React', 'Next.js', 'Tailwind CSS', 'ERP Integration', 'Cloudflare CDN', 'PostgreSQL']
-  },
 
   // --------------------------------------------------------------------------
   // 4. GRAPHIC DESIGN (Posters, Banners, Branding, Logos, Creatives)
@@ -1071,41 +1036,6 @@ export const PROJECTS_DATA = {
       'Direct inquiry CTAs for new two-wheeler bookings & test rides'
     ],
     technologies: ['Instagram Reels', 'Meta Ads Manager', 'Premiere Pro', 'Canva & Photoshop']
-  },
-
-  'barkat-welfare': {
-    id: 'barkat-welfare',
-    number: '22',
-    categoryKey: 'social-media',
-    category: 'Social Media Marketing',
-    categoryLabel: 'NGO & Humanitarian Storytelling Funnel',
-    title: 'Barkat Welfare Humanitarian Outreach',
-    client: 'Barkat Welfare Trust',
-    year: '2023-2024',
-    duration: '6 Weeks Sprint',
-    liveUrl: 'https://barkatwelfare.org',
-    image: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=85',
-    summary: 'Grassroots video storytelling and digital outreach campaigns driving direct online donations.',
-    description: 'Built an inspiring humanitarian storytelling platform with instant multi-currency donation gateways and real-time project milestone tracking for Barkat Welfare Society.',
-    tags: ['Social Impact', 'Donation Growth', 'Storytelling', '4.5x Donations'],
-    metrics: '4.5x Online Donations',
-    results: '4.5x Online Contributions, 50,000+ Beneficiaries Reached',
-    accentColor: 'from-emerald-600 to-teal-500',
-    stats: [
-      { label: 'Online Donations', value: '4.5x Growth', desc: 'Direct digital contributions' },
-      { label: 'Beneficiaries', value: '50,000+', desc: 'Direct relief & medical aid recipients' },
-      { label: 'Transparency Rating', value: '100%', desc: 'Public fund audit reports' },
-      { label: 'Recurring Donors', value: '+320%', desc: 'Monthly recurring supporters' }
-    ],
-    challenge: 'Barkat Welfare Society did impactful grassroots work but relied on cash donations that were difficult to track and report. Potential donors lacked a transparent digital donation platform.',
-    strategy: 'We built a transparent, story-driven humanitarian platform with instant multi-currency donation gateways, live project progress counters, and automatic 80G tax exemption certificate generation.',
-    deliverables: [
-      'Emotional, high-impact storytelling web platform with verified field photography',
-      'Instant UPI, debit/credit card, and international net-banking payment gateway',
-      'Automated instant 80G tax deduction receipt generation via PDF download',
-      'Live campaign tracker showing funds raised vs relief materials dispatched'
-    ],
-    technologies: ['React', 'Next.js', 'Tailwind CSS', 'Stripe & Razorpay', 'PDFKit']
   }
 };
 

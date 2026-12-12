@@ -23,7 +23,9 @@ import {
   Zap,
   Award,
   X,
-  ChevronRight
+  ChevronRight,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import Logo from './Logo';
 import { SERVICES_CATALOG } from '../data/servicesCatalog';
@@ -66,6 +68,7 @@ export default function ServiceDetailPage({
 
   // Single active expanded card ID (null by default so it shows the clean 3-column cards grid)
   const [expandedCardId, setExpandedCardId] = useState(initialTypeId || null);
+  const [unmutedVideos, setUnmutedVideos] = useState({});
 
   // Sync expandedCardId on mount or when serviceId/initialTypeId changes
   useEffect(() => {
@@ -482,21 +485,55 @@ export default function ServiceDetailPage({
                       onClick={() => handleCardClick(cat)}
                       className="group relative rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200/90 hover:border-[var(--brand-orange)] hover:ring-2 hover:ring-[var(--brand-orange)]/40 hover:shadow-2xl bg-white hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
                     >
-                      {/* Top Visual Card Image with Fallback */}
-                      <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-100">
-                        <picture className="w-full h-full block">
-                          <source srcSet={toWebpUrl(cat.image)} type="image/webp" />
-                          <img
-                            src={cat.image}
-                            alt={`${cat.title} - ${currentService.title} in Gorakhpur by Medion Digital Media Pvt. Ltd.`}
-                            onError={(e) => applyImageFallback(e, currentService.fallbackImage)}
-                            className="w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-500"
-                            loading="lazy"
-                            decoding="async"
-                            width="600"
-                            height="375"
-                          />
-                        </picture>
+                      {/* Top Visual Card Media (Plays Reference Video when available, Image otherwise) */}
+                      <div className="relative w-full aspect-[16/10] overflow-hidden bg-slate-900">
+                        {cat.videoUrl ? (
+                          <>
+                            <video
+                              src={cat.videoUrl}
+                              poster={cat.image}
+                              autoPlay
+                              loop
+                              muted={!unmutedVideos[cat.id]}
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover object-center"
+                            />
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setUnmutedVideos((prev) => ({
+                                  ...prev,
+                                  [cat.id]: !prev[cat.id]
+                                }));
+                              }}
+                              title={unmutedVideos[cat.id] ? 'Mute video' : 'Unmute video'}
+                              aria-label={unmutedVideos[cat.id] ? 'Mute video' : 'Unmute video'}
+                              className="absolute bottom-2.5 right-2.5 z-20 w-8 h-8 rounded-full bg-black/70 hover:bg-[#F07813] text-white flex items-center justify-center backdrop-blur-md border border-white/25 transition-colors cursor-pointer"
+                            >
+                              {unmutedVideos[cat.id] ? (
+                                <Volume2 className="w-4 h-4" />
+                              ) : (
+                                <VolumeX className="w-4 h-4" />
+                              )}
+                            </button>
+                          </>
+                        ) : (
+                          <picture className="w-full h-full block">
+                            <source srcSet={toWebpUrl(cat.image)} type="image/webp" />
+                            <img
+                              src={cat.image}
+                              alt={`${cat.title} - ${currentService.title} in Gorakhpur by Medion Digital Media Pvt. Ltd.`}
+                              onError={(e) => applyImageFallback(e, currentService.fallbackImage)}
+                              className="w-full h-full object-cover object-center group-hover:scale-106 transition-transform duration-500"
+                              loading="lazy"
+                              decoding="async"
+                              width="600"
+                              height="375"
+                            />
+                          </picture>
+                        )}
                         {/* Gradient Vignette */}
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
 
