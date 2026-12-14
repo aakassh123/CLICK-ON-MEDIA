@@ -286,7 +286,7 @@ export default function ClientVideoShowcase() {
                     playsInline
                     webkit-playsinline="true"
                     loop
-                    preload="metadata"
+                    preload="none"
                     onTimeUpdate={() => handleTimeUpdate(story.id)}
                     onWaiting={() => setBufferingCardId(story.id)}
                     onPlaying={() => setBufferingCardId(null)}
@@ -302,7 +302,9 @@ export default function ClientVideoShowcase() {
                       setBufferingCardId(null);
                     }}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 pointer-events-none"
-                  />
+                  >
+                    <track kind="captions" src="data:text/vtt,WEBVTT" srcLang="en" label="English" />
+                  </video>
 
                   {/* Gradient Overlays for Readability */}
                   <div className={`absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 pointer-events-none transition-opacity duration-300 ${isPlayingThis ? 'opacity-40 hover:opacity-60' : 'opacity-80'}`} />

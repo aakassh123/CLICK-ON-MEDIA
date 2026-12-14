@@ -3,6 +3,21 @@ import React, { useRef, useState, useEffect } from 'react';
 export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
   const videoRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+
+  useEffect(() => {
+    const activate = () => setShouldLoadVideo(true);
+    const timer = setTimeout(activate, 1800);
+    window.addEventListener('scroll', activate, { once: true, passive: true });
+    window.addEventListener('pointerdown', activate, { once: true, passive: true });
+    window.addEventListener('keydown', activate, { once: true, passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', activate);
+      window.removeEventListener('pointerdown', activate);
+      window.removeEventListener('keydown', activate);
+    };
+  }, []);
   const lastScrollYRef = useRef(0);
   const lastTimeRef = useRef(Date.now());
   const velocityTimerRef = useRef(null);
@@ -122,25 +137,27 @@ export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
           willChange: 'transform'
         }}
       >
-        <video
-          ref={videoRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          webkit-playsinline="true"
-          preload="metadata"
-          disablePictureInPicture
-          disableRemotePlayback
-          className="w-full h-full object-cover filter brightness-100 contrast-112 saturate-115 transition-opacity duration-300 pointer-events-none"
-          style={{
-            opacity: videoOpacity,
-            imageRendering: '-webkit-optimize-contrast'
-          }}
-        >
-          <source src="/hero-office-team.mp4" type="video/mp4" />
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
+        {shouldLoadVideo && (
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            webkit-playsinline="true"
+            preload="metadata"
+            disablePictureInPicture
+            disableRemotePlayback
+            className="w-full h-full object-cover filter brightness-100 contrast-112 saturate-115 transition-opacity duration-300 pointer-events-none"
+            style={{
+              opacity: videoOpacity,
+              imageRendering: '-webkit-optimize-contrast'
+            }}
+          >
+            <source src="/hero-office-team.mp4" type="video/mp4" />
+            <source src="/hero-video.mp4" type="video/mp4" />
+          </video>
+        )}
 
         {/* 2. AMBIENT BRAND WALL WATERMARK IN OFFICE BACKGROUND */}
         <div 

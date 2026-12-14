@@ -567,18 +567,23 @@ export default function AboutUs({ onOpenConsultation }) {
             <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
               
               {/* Pagination Dots */}
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 {storyCards.map((_, dotIdx) => (
                   <button
                     key={dotIdx}
+                    type="button"
                     onClick={() => setActiveStoryIndex(dotIdx)}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      dotIdx === activeStoryIndex 
-                        ? 'w-6 bg-[var(--brand-orange)]' 
-                        : 'w-2 bg-slate-200 hover:bg-slate-300'
-                    }`}
+                    className="p-2 min-w-[28px] min-h-[28px] flex items-center justify-center cursor-pointer"
                     aria-label={`Go to story slide ${dotIdx + 1}`}
-                  />
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all block ${
+                        dotIdx === activeStoryIndex
+                          ? 'w-6 bg-[var(--brand-orange)]'
+                          : 'w-2 bg-slate-300 hover:bg-slate-400'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 
