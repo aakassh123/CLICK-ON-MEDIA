@@ -7,14 +7,16 @@ export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
 
   useEffect(() => {
     const activate = () => setShouldLoadVideo(true);
-    const timer = setTimeout(activate, 1800);
+    const timer = setTimeout(activate, 4500);
     window.addEventListener('scroll', activate, { once: true, passive: true });
     window.addEventListener('pointerdown', activate, { once: true, passive: true });
+    window.addEventListener('touchstart', activate, { once: true, passive: true });
     window.addEventListener('keydown', activate, { once: true, passive: true });
     return () => {
       clearTimeout(timer);
       window.removeEventListener('scroll', activate);
       window.removeEventListener('pointerdown', activate);
+      window.removeEventListener('touchstart', activate);
       window.removeEventListener('keydown', activate);
     };
   }, []);
