@@ -766,13 +766,160 @@ export default function PRManagementPage({
               </div>
             </div>
 
-            {/* PDF Viewer Body */}
-            <div className="flex-1 bg-slate-100 h-[68vh] sm:h-[74vh] min-h-[380px]">
-              <iframe
-                src="/pr-package.pdf#view=FitH"
-                title="View PR Package"
-                className="w-full h-full border-0 bg-white"
-              />
+            {/* PR Package Brochure Viewer Body (Works on all Desktop & Mobile browsers without iframe blocking) */}
+            <div className="flex-1 overflow-y-auto bg-slate-200/80 p-3 sm:p-6 space-y-6">
+              {/* Page 1 */}
+              <div className="max-w-3xl mx-auto bg-white rounded-xl shadow-lg border border-slate-200 p-5 sm:p-10 text-slate-800 space-y-5">
+                <div className="text-center space-y-2">
+                  <img
+                    src="/medion-logo-trans.png"
+                    alt="Medion Digital Media Pvt. Ltd."
+                    className="h-12 sm:h-16 w-auto mx-auto object-contain"
+                  />
+                  <h3 className="text-base sm:text-xl font-extrabold text-[#102D65] font-heading">
+                    Medion Digital Media Private Limited
+                  </h3>
+                  <p className="text-xs sm:text-sm font-bold text-[#102D65]/80">
+                    (मीडियन डिजिटल मीडिया प्राइवेट लिमिटेड)
+                  </p>
+                </div>
+
+                <div className="bg-[#102D65] text-white text-center py-3 sm:py-4 px-4 rounded-lg border-b-4 border-[#F07813]">
+                  <div className="text-sm sm:text-lg font-extrabold font-heading">
+                    Political PR Management &amp; Consultancy
+                  </div>
+                  <div className="text-xs sm:text-sm font-semibold text-white/90 mt-0.5">
+                    (पॉलिटिकल पीआर मैनेजमेंट एंड कंसल्टेंसी)
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  किसी भी नेता या जनप्रतिनिधि के काम और मैसेज को लोगों तक अच्छे तरीके से पहुँचाने के लिए हमारा पूरा पैकेज।
+                </p>
+
+                <h4 className="text-sm sm:text-base font-extrabold text-[#C25E00] font-heading">
+                  What You Get in Our Package (हमारे पैकेज में आपको क्या मिलेगा)
+                </h4>
+
+                <div className="space-y-4 text-xs sm:text-sm">
+                  <div className="pb-3 border-b border-slate-200 space-y-1">
+                    <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">1</span>
+                      <span>Personal Cameraman (पर्सनल कैमरामैन)</span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">
+                      एक कैमरामैन सुबह से शाम तक आपके साथ रहेगा। आपकी चौपाल, सराहनीय काम, उद्घाटन, प्रोग्राम और बाकी सभी एक्टिविटी की वीडियोग्राफ़ी करेगा और अच्छे-अच्छे क्लिप्स तैयार करेगा।
+                    </p>
+                  </div>
+
+                  <div className="pb-3 border-b border-slate-200 space-y-1">
+                    <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">2</span>
+                      <span>Poster Designing (पोस्टर डिज़ाइनिंग)</span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">
+                      आपके सराहनीय कामों, चौपाल, प्रोग्राम और उद्घाटन के पोस्टर बनाए जाएँगे। पिछले पाँच सालों में आपके फ़ंड से जो काम हुए हैं, उनके बारे में भी बताया जाएगा कि किन लोगों को फ़ायदा मिला और क्या-क्या बना।
+                    </p>
+                  </div>
+
+                  <div className="pb-3 border-b border-slate-200 space-y-1">
+                    <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">3</span>
+                      <span>Special Social Media Manager (स्पेशल सोशल मीडिया मैनेजर)</span>
+                    </div>
+                    <p className="text-slate-700">आपके लिए खास तौर पर एक इन-हाउस सोशल मीडिया मैनेजर रखा जाएगा, जो:</p>
+                    <ul className="list-disc pl-5 text-slate-700 space-y-0.5">
+                      <li>आपके वीडियो, पोस्टर, डिज़ाइन और कंटेंट स्ट्रैटेजी का पूरा मैनेजमेंट करेगा।</li>
+                      <li>इंस्टाग्राम, फ़ेसबुक, यूट्यूब और व्हाट्सएप पर समय पर सही पोस्टिंग का ध्यान रखेगा।</li>
+                      <li>ऐड्स चलाएगा।</li>
+                    </ul>
+                  </div>
+
+                  <div className="pb-3 border-b border-slate-200 space-y-1">
+                    <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">4</span>
+                      <span>Video Editing Team (वीडियो एडिटिंग टीम)</span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">
+                      आपके लिए खास तौर पर 2 से 3 वीडियो एडिटर होंगे, जो कैमरामैन के वीडियो में से सबसे अच्छे क्लिप्स चुनकर सिनेमैटिक और दूसरे शानदार वीडियो बनाएँगे, जैसे समाज सेवा करते हुए, कहीं जाते हुए या किसी प्रोग्राम में हिस्सा लेते हुए।
+                    </p>
+                  </div>
+
+                  <div className="pb-3 border-b border-slate-200 space-y-1">
+                    <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">5</span>
+                      <span>Podcast (पॉडकास्ट)</span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">
+                      हम अपने चैनल पर आपका पॉडकास्ट करेंगे। इसमें आपकी ज़िंदगी की कहानी होगी: आपकी मेहनत और संघर्ष, आप नीचे से ऊपर इस मुकाम तक कैसे पहुँचे, आपकी पढ़ाई-लिखाई और रोज़ का रूटीन।
+                    </p>
+                  </div>
+
+                  <div className="pb-3 border-b border-slate-200 space-y-1">
+                    <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">6</span>
+                      <span>Newspaper Advertisement (न्यूज़पेपर ऐड)</span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">
+                      हमारे वीकली न्यूज़पेपर में हर हफ़्ते एक बार, यानी महीने में 4 बार, आपकी फ़ोटो के साथ ऐड छपेगा।
+                    </p>
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">7</span>
+                      <span>Scripting &amp; Content Writer (स्क्रिप्टिंग और कंटेंट राइटर)</span>
+                    </div>
+                    <p className="text-slate-700 leading-relaxed">
+                      आपके लिए एक स्पेशल कंटेंट राइटर होगा। चौपाल या किसी प्रोग्राम में क्या बोलना है और कैसे बोलना है, यह पहले से तैयार करके दिया जाएगा। आप चाहें तो अपने हिसाब से भी बोल सकते हैं।
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Page 2 */}
+              <div className="max-w-3xl mx-auto bg-white rounded-xl shadow-lg border border-slate-200 p-5 sm:p-10 text-slate-800 space-y-5 text-xs sm:text-sm">
+                <div className="pb-3 border-b border-slate-200 space-y-1">
+                  <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                    <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">8</span>
+                    <span>Strategy Analyst (स्ट्रैटेजी एनालिस्ट)</span>
+                  </div>
+                  <p className="text-slate-700">एक स्ट्रैटेजी एनालिस्ट आपको बताएगा:</p>
+                  <ul className="list-disc pl-5 text-slate-700 space-y-0.5">
+                    <li>आपके इलाके में कहाँ-कहाँ सभा करनी चाहिए।</li>
+                    <li>कौन-सा एरिया कमज़ोर है और कौन-सा मज़बूत।</li>
+                    <li>उसी हिसाब से ऐड, पोस्टर और चौपाल का प्लान।</li>
+                    <li>वहाँ की मेन समस्याएँ क्या हैं, और इस बार जीतने पर सबसे पहले किन पर काम करना है।</li>
+                  </ul>
+                </div>
+
+                <div className="space-y-1.5">
+                  <div className="font-extrabold text-[#C25E00] flex items-center gap-2">
+                    <span className="w-5 h-5 rounded-full bg-[#F07813] text-white text-[11px] inline-flex items-center justify-center">9</span>
+                    <span>WhatsApp Bulk Messaging (व्हाट्सएप बल्क मैसेजिंग)</span>
+                  </div>
+                  <p className="text-slate-700 leading-relaxed">
+                    आपको API टूल वाला सॉफ़्टवेयर मिलेगा, जो हमारे यहाँ से चलेगा। इससे आप अपनी रील्स, पोस्टर, योजनाएँ या कोई भी मैसेज सीधे अपने इलाके के लोगों के व्हाट्सएप पर भेज सकेंगे।
+                  </p>
+                  <p className="font-bold text-slate-900 pt-1">ये सारी सुविधाएँ आपको इस पैकेज में मिलेंगी।</p>
+                </div>
+
+                <div className="rounded-xl bg-orange-50/80 border border-orange-200 p-4 space-y-1.5">
+                  <div className="font-extrabold text-[#C25E00]">Payment Terms (पेमेंट की शर्तें)</div>
+                  <ul className="list-disc pl-5 text-slate-800 space-y-0.5 font-semibold">
+                    <li>60% एडवांस पेमेंट।</li>
+                    <li>बाकी 40% पेमेंट इलेक्शन से 1 महीना पहले।</li>
+                  </ul>
+                </div>
+
+                <div className="rounded-xl bg-[#102D65] text-white p-4 sm:p-5 space-y-1.5">
+                  <div className="font-extrabold text-white text-sm sm:text-base">Contact Us (संपर्क करें)</div>
+                  <p className="text-white/90 leading-relaxed">
+                    1st Floor, Adalat Restaurant, Pipal Dada Shri Ganga Tiraha, Near RKBK Car Showroom, Mohaddipur, Gorakhpur, Uttar Pradesh – 273008
+                  </p>
+                  <p className="font-bold text-white">Phone: 7905382491</p>
+                </div>
+              </div>
             </div>
 
             {/* Mobile Helper Bar */}
