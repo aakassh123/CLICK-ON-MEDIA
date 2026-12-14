@@ -89,11 +89,30 @@ export default function PRManagementPage({
     `नमस्ते मेडियन डिजिटल मीडिया प्रा. लि., मुझे पॉलिटिकल पीआर एवं मीडिया मैनेजमेंट (${formData.serviceFocus || 'सेवाओं'}) के बारे में जानकारी चाहिए।`
   )}`;
 
+  const buildPRWhatsAppUrl = () => {
+    const lines = [
+      'नमस्ते मेडियन डिजिटल मीडिया प्रा. लि., मुझे पॉलिटिकल पीआर एवं मीडिया मैनेजमेंट के बारे में जानकारी चाहिए।',
+      `नाम: ${formData.name || 'Not provided'}`,
+      `फोन / WhatsApp: ${formData.phone || 'Not provided'}`,
+      `ईमेल: ${formData.email || 'Not provided'}`,
+      `कार्यालय / क्षेत्र / संस्था: ${formData.organization || 'Not provided'}`,
+      `मुख्य सेवा: ${formData.serviceFocus || 'Political PR Management'}`,
+      `आवश्यकता और विवरण: ${formData.message || 'Not specified'}`
+    ];
+    return `https://wa.me/918303534063?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitError(null);
 
+    const whatsappUrl = buildPRWhatsAppUrl();
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = whatsappUrl;
+    }
+
+    setIsSubmitting(true);
     const result = await submitEnquiry({
       name: formData.name,
       phone: formData.phone,
@@ -104,22 +123,14 @@ export default function PRManagementPage({
       timeline: 'Immediate',
       message: formData.message
     });
-
     setIsSubmitting(false);
 
-    if (result.success) {
-      setReferenceId(result.referenceId || '');
-      setSubmitted(true);
-    } else {
-      setSubmitError(
-        result.error ||
-          'सीधा सबमिशन पूरा नहीं हो सका। कृपया WhatsApp या फोन के माध्यम से हमारी टीम से संपर्क करें।'
-      );
-    }
+    setReferenceId(result?.referenceId || '');
+    setSubmitted(true);
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[var(--text-dark)] font-sans selection:bg-[var(--brand-orange)] selection:text-white">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-white text-[var(--text-dark)] font-sans selection:bg-[var(--brand-orange)] selection:text-white">
       {/* Sticky Website Navbar */}
       <Navbar
         onOpenQuote={() => onOpenQuote && onOpenQuote('Political PR & Media Management')}
@@ -359,7 +370,7 @@ export default function PRManagementPage({
                             } ${cornerBgClass} px-4 pt-2.5 pb-1.5 text-[11px] font-heading font-extrabold text-[#102D65]`}
                           >
                             <span className="w-2 h-2 rounded-full bg-[#F07813]" />
-                            <span>सेवा {serviceNum} / 08</span>
+                            <span>सेवा {serviceNum} / {String(PR_SERVICES.length).padStart(2, '0')}</span>
                           </div>
                         </div>
                       </div>
