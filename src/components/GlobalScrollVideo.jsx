@@ -130,7 +130,6 @@ export default function GlobalScrollVideo({ isVideoModalOpen = false }) {
           playsInline
           webkit-playsinline="true"
           preload="metadata"
-          poster="/hero-hand-showcase.webp"
           disablePictureInPicture
           disableRemotePlayback
           className="w-full h-full object-cover filter brightness-100 contrast-112 saturate-115 transition-opacity duration-300 pointer-events-none"

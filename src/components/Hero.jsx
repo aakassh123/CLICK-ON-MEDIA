@@ -1,5 +1,4 @@
 import React, { useRef } from 'react';
-import RevealHeading from './RevealHeading';
 import {
   ArrowRight,
   Zap,
@@ -29,7 +28,6 @@ export default function Hero({ onOpenQuote, onOpenVideo, onSelectService }) {
       ref={sectionRef}
       id="home"
       className="relative pt-24 pb-14 md:pt-32 md:pb-18 lg:pt-36 lg:pb-24 overflow-hidden bg-transparent"
-      style={{ contain: 'layout paint' }}
     >
 
       {/* GlobalScrollVideo provides the cinematic full-bleed scroll-driven video canvas behind Hero and all sections */}
@@ -57,17 +55,17 @@ export default function Hero({ onOpenQuote, onOpenVideo, onSelectService }) {
             </div>
 
             {/* Main Single H1 with Strong Navy Hierarchy & Selective Orange Highlight */}
-            <RevealHeading tag="h1" immediate={true} className="text-[26px] xs:text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#102D65] tracking-tight leading-[1.14] font-heading">
+            <h1 className="text-[26px] xs:text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#102D65] tracking-tight leading-[1.14] font-heading">
               Website Development &amp; Digital Marketing Agency in{' '}
               <span className="text-[#F07813]">
                 Gorakhpur.
               </span>
-            </RevealHeading>
+            </h1>
 
             {/* Subtitle with High-Contrast Legibility & Immediate Paint */}
-            <RevealHeading tag="p" immediate={true} className="text-sm sm:text-base md:text-lg text-[#17233B] font-semibold leading-relaxed max-w-2xl drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
+            <p className="text-sm sm:text-base md:text-lg text-[#17233B] font-semibold leading-relaxed max-w-2xl drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)]">
               Medion Digital Media Pvt. Ltd. delivers website designing in Gorakhpur, e-commerce websites, custom software development, SEO, social media marketing, Instagram management &amp; video editing services for local shops, hotels, hospitals, schools &amp; brands.
-            </RevealHeading>
+            </p>
 
             {/* Action Buttons: Primary Orange + WhatsApp Direct Chat */}
             <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-3 sm:gap-4 pt-1">
@@ -143,9 +141,9 @@ export default function Hero({ onOpenQuote, onOpenVideo, onSelectService }) {
                       className="w-full h-full object-cover object-center filter brightness-102 contrast-102 transition-transform duration-700 group-hover:scale-105 pointer-events-none"
                       loading="eager"
                       fetchPriority="high"
-                      decoding="async"
-                      width="597"
-                      height="800"
+                      decoding="sync"
+                      width="796"
+                      height="1024"
                     />
                   </picture>
                 </div>
