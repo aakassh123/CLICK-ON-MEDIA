@@ -14,7 +14,11 @@ import {
   Loader2,
   AlertCircle,
   Sparkles,
-  Megaphone
+  Megaphone,
+  FileText,
+  Download,
+  ExternalLink,
+  X
 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -54,10 +58,20 @@ export default function PRManagementPage({
   const [submitted, setSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState('');
   const [submitError, setSubmitError] = useState(null);
+  const [showPackageModal, setShowPackageModal] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
+
+  useEffect(() => {
+    if (!showPackageModal) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setShowPackageModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showPackageModal]);
 
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
@@ -159,7 +173,7 @@ export default function PRManagementPage({
                   {PR_HERO_DATA.description}
                 </p>
 
-                <div className="flex flex-col xs:flex-row items-stretch xs:items-center gap-3 sm:gap-4 pt-1">
+                <div className="flex flex-col xs:flex-row flex-wrap items-stretch xs:items-center gap-3 sm:gap-4 pt-1">
                   <button
                     type="button"
                     onClick={() => scrollToSection('pr-services')}
@@ -175,6 +189,15 @@ export default function PRManagementPage({
                     className="btn-secondary text-xs sm:text-base !py-3 sm:!py-3.5 !px-6 sm:!px-8 justify-center"
                   >
                     <span>संपर्क करें</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPackageModal(true)}
+                    className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#102D65]/25 bg-white hover:bg-[#102D65] text-[#102D65] hover:text-white font-heading font-bold text-xs sm:text-base py-3 sm:py-3.5 px-5 sm:px-7 shadow-sm transition-all cursor-pointer"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>View PR Package</span>
                   </button>
                 </div>
               </div>
@@ -681,6 +704,92 @@ export default function PRManagementPage({
       <MobileQuickBar
         onOpenQuote={() => onOpenQuote && onOpenQuote('Political PR & Media Management')}
       />
+
+      {/* View PR Package PDF Modal */}
+      {showPackageModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6"
+          onClick={() => setShowPackageModal(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pr-package-modal-title"
+        >
+          <div
+            className="w-full max-w-5xl rounded-2xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-200 bg-slate-50">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-[#102D65]/10 text-[#102D65] flex items-center justify-center">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2
+                    id="pr-package-modal-title"
+                    className="text-base sm:text-lg font-heading font-extrabold text-[#102D65]"
+                  >
+                    View PR Package
+                  </h2>
+                  <p className="text-[11px] sm:text-xs text-slate-500">
+                    Political PR Management &amp; Consultancy — Complete Package Details
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <a
+                  href="/pr-package.pdf"
+                  download="Medion-PR-Package.pdf"
+                  className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-[#F07813] hover:bg-[#d9670c] text-white text-xs sm:text-sm font-heading font-bold shadow-sm transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Download PDF</span>
+                </a>
+                <a
+                  href="/pr-package.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-white hover:bg-slate-100 text-[#102D65] border border-slate-300 text-xs sm:text-sm font-heading font-bold transition-colors"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Open Full</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowPackageModal(false)}
+                  aria-label="Close modal"
+                  className="w-9 h-9 rounded-full bg-white hover:bg-slate-200 border border-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* PDF Viewer Body */}
+            <div className="flex-1 bg-slate-100 h-[68vh] sm:h-[74vh] min-h-[380px]">
+              <iframe
+                src="/pr-package.pdf#view=FitH"
+                title="View PR Package"
+                className="w-full h-full border-0 bg-white"
+              />
+            </div>
+
+            {/* Mobile Helper Bar */}
+            <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-600">
+              <span>PDF cleanly view karne ke liye scroll karein ya Download button dabayein.</span>
+              <a
+                href="/pr-package.pdf"
+                download="Medion-PR-Package.pdf"
+                className="font-bold text-[#F07813] hover:underline inline-flex items-center gap-1"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Medion-PR-Package.pdf</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -87,11 +87,43 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
     }
   };
 
+  const buildWhatsAppUrl = () => {
+    const cleanName = sanitizeInput(formData.name) || 'Client';
+    const cleanPhone = sanitizeInput(formData.phone) || 'Not provided';
+    const cleanEmail = sanitizeInput(formData.email) || 'Not provided';
+    const cleanCompany = sanitizeInput(formData.company) || 'Not provided';
+    const cleanMessage = sanitizeInput(formData.message) || 'Not specified';
+    const selectedServices =
+      formData.services && formData.services.length > 0
+        ? formData.services.join(', ')
+        : 'General Inquiry';
+
+    const lines = [
+      'Hi Medion Digital Media,',
+      `Name: ${cleanName}`,
+      `Phone: ${cleanPhone}`,
+      `Email: ${cleanEmail}`,
+      `Company: ${cleanCompany}`,
+      `Services Wanted: ${selectedServices}`,
+      `Timeline: ${formData.timeline || 'Not specified'}`,
+      `Budget: ${formData.budget || 'Not specified'}`,
+      `Project Details: ${cleanMessage}`
+    ];
+
+    return `https://wa.me/918303534063?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitError(null);
 
+    const whatsappUrl = buildWhatsAppUrl();
+    const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = whatsappUrl;
+    }
+
+    setIsSubmitting(true);
     const result = await submitEnquiry({
       ...formData,
       name: sanitizeInput(formData.name),
@@ -100,19 +132,14 @@ export default function QuotePage({ onBack, preselectedService = '' }) {
       company: sanitizeInput(formData.company),
       message: sanitizeInput(formData.message)
     });
-
     setIsSubmitting(false);
 
-    if (result.success) {
-      setReferenceId(result.referenceId || '');
-      setSubmitted(true);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      setSubmitError(result.error || 'Direct transmission failed. Please connect with our team directly via WhatsApp or Call.');
-    }
+    setReferenceId(result?.referenceId || '');
+    setSubmitted(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const whatsappFallbackUrl = `https://wa.me/918303534063?text=Hi%20Medion%20Digital%20Media,%20my%20name%20is%20${encodeURIComponent(formData.name || 'Client')}.%20I%20am%20looking%20for%20${encodeURIComponent((formData.services || []).join(', '))}%20services.%20Budget:%20${encodeURIComponent(formData.budget)}.%20Phone:%20${encodeURIComponent(formData.phone)}.%20Email:%20${encodeURIComponent(formData.email)}`;
+  const whatsappFallbackUrl = buildWhatsAppUrl();
 
   return (
     <div className="min-h-screen bg-white text-slate-800 font-sans selection:bg-[var(--brand-orange)] selection:text-white relative">
