@@ -149,7 +149,7 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
                 </div>
 
                 {/* Physical Address */}
-                <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2">
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-3.5">
                   <div className="flex items-start gap-3">
                     <div className="w-8 h-8 rounded-xl bg-orange-50 text-[var(--brand-orange)] flex items-center justify-center flex-shrink-0 mt-0.5 border border-orange-200/60">
                       <Navigation className="w-4 h-4" />
@@ -162,6 +162,18 @@ export default function LocalAuthoritySection({ onOpenQuote }) {
                       <div className="text-[11px] text-slate-400 mt-1 flex items-center gap-1.5 font-medium">
                         <span>📍 Landmark: Opposite Adalat Restaurant • Near Shri Ganga Tiraha • Near RKBK Car Showroom</span>
                       </div>
+                    </div>
+                  </div>
+
+                  <div className="pt-3 border-t border-slate-100 flex items-start gap-3">
+                    <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#102D65] flex items-center justify-center flex-shrink-0 mt-0.5 border border-[#102D65]/15">
+                      <MapPin className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-heading font-bold text-slate-900">Head Office in Lucknow</div>
+                      <p className="text-xs text-slate-600 leading-relaxed mt-0.5">
+                        First Floor, Police Chowki, B/MIG-19, Kanpur Road Sec-L, LDA Colony Bangla Bazar, Ashiyana, Lucknow, Uttar Pradesh 226012
+                      </p>
                     </div>
                   </div>
                 </div>
