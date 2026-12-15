@@ -79,9 +79,9 @@ function clampText(text, maxLen) {
 
 export const SEO_METADATA = {
   default: {
-    title: 'Website Development & Digital Marketing Agency Gorakhpur',
+    title: 'Medion Digital Media | Web, Software & Marketing Gorakhpur',
     description:
-      'Website development company & digital marketing agency in Gorakhpur for website designing, software development, social media, SEO & video editing.',
+      'Medion Digital Media Pvt. Ltd. is a digital agency in Gorakhpur offering website development, software solutions, SEO, social media, and graphic design.',
     keywords:
       'Website Development Company in Gorakhpur, Digital Marketing Agency in Gorakhpur, Website Designing in Gorakhpur, Social Media Marketing Gorakhpur, Software Development Gorakhpur, Instagram Management Gorakhpur, Video Editing Services Gorakhpur, SEO Company in Gorakhpur, E-commerce Website Gorakhpur, Medion Digital Media Pvt. Ltd.',
     canonical: `${SITE_URL}/`,
