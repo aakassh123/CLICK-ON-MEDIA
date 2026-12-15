@@ -350,69 +350,10 @@ export default function Services({ onSelectService, onOpenQuote }) {
   );
 
   const autoPlayTimerRef = useRef(null);
-  const sectionRef = useRef(null);
   const touchStartXRef = useRef(0);
   const touchStartYRef = useRef(0);
   const touchEndXRef = useRef(0);
   const touchEndYRef = useRef(0);
-  const wheelLockRef = useRef(0);
-
-  // Scroll-driven automatic card rotation: as the user scrolls the website,
-  // the cards rotate and progress smoothly in 3D!
-  // Uses IntersectionObserver to completely ELIMINATE getBoundingClientRect forced reflows!
-  const isSectionInViewRef = useRef(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof window === 'undefined') return;
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          isSectionInViewRef.current = entry.isIntersecting;
-        },
-        { rootMargin: '20% 0px 20% 0px' }
-      );
-      observer.observe(el);
-      return () => observer.disconnect();
-    } else {
-      isSectionInViewRef.current = true;
-    }
-  }, []);
-
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-    let accumulatedDelta = 0;
-    const scrollThreshold = 40;
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
-          const delta = currentScrollY - lastScrollY;
-          lastScrollY = currentScrollY;
-
-          if (isSectionInViewRef.current && Math.abs(delta) > 1) {
-            accumulatedDelta += delta;
-
-            if (accumulatedDelta > scrollThreshold) {
-              setActiveCardIndex((prev) => (prev + 1) % totalCards);
-              accumulatedDelta = 0;
-            } else if (accumulatedDelta < -scrollThreshold) {
-              setActiveCardIndex((prev) => (prev - 1 + totalCards) % totalCards);
-              accumulatedDelta = 0;
-            }
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [totalCards]);
 
   // Responsive resize listener
   useEffect(() => {
@@ -465,21 +406,6 @@ export default function Services({ onSelectService, onOpenQuote }) {
 
   const handlePrev = () => {
     setActiveCardIndex((prev) => (prev - 1 + totalCards) % totalCards);
-  };
-
-  // Throttled wheel navigation (prevents MacBook trackpads from over-spinning)
-  const handleWheel = (e) => {
-    const now = Date.now();
-    if (now - wheelLockRef.current < 260) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 15) {
-      wheelLockRef.current = now;
-      if (e.deltaX > 0) handleNext();
-      else handlePrev();
-    } else if (Math.abs(e.deltaY) > 25) {
-      wheelLockRef.current = now;
-      if (e.deltaY > 0) handleNext();
-      else handlePrev();
-    }
   };
 
   const jumpToService = (index) => {
@@ -621,7 +547,6 @@ export default function Services({ onSelectService, onOpenQuote }) {
   return (
     <section 
       id="services" 
-      ref={sectionRef}
       className="relative bg-transparent text-[var(--text-dark)] overflow-hidden pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 border-y border-slate-200/60"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -676,7 +601,6 @@ export default function Services({ onSelectService, onOpenQuote }) {
 
           {/* Holographic 3D Perspective Scene Container (Compact Height) */}
           <div 
-            onWheel={handleWheel}
             onTouchStart={handleTouchStart}
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
@@ -772,8 +696,8 @@ export default function Services({ onSelectService, onOpenQuote }) {
             {/* Bottom Visual Rotation Cue (Responsive on Small Mobile Screens) */}
             <div className="absolute bottom-1 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-slate-600 bg-white/95 backdrop-blur-md px-3 sm:px-3.5 py-1 rounded-full border border-slate-200/90 shadow-sm pointer-events-none max-w-[94vw] whitespace-nowrap">
               <RotateCw className="w-3 h-3 text-[var(--brand-orange)] animate-spin flex-shrink-0" />
-              <span className="hidden sm:inline">Scroll website to rotate cards automatically • Drag or click to explore</span>
-              <span className="sm:hidden">Scroll or drag to rotate 3D cards</span>
+              <span className="hidden sm:inline">Use arrows, drag, or click any card to explore</span>
+              <span className="sm:hidden">Swipe or tap arrows to explore</span>
             </div>
 
           </div>

@@ -83,7 +83,7 @@ export default function AboutUs({ onOpenConsultation }) {
     {
       id: 4,
       badge: 'TODAY & TOMORROW',
-      badgeColor: 'bg-[#102D65]/15 text-white',
+      badgeColor: 'bg-white/20 text-white',
       cardBg: 'bg-gradient-to-br from-[#102D65] via-[#1B428C] to-[#F07813]', // Refined Navy to Orange accent
       textColor: 'text-white',
       title: 'A Full-Service Growth Machine',
@@ -543,11 +543,11 @@ export default function AboutUs({ onOpenConsultation }) {
                           </div>
                         )}
 
-                        <h3 className="text-base sm:text-lg font-heading font-bold tracking-tight leading-snug">
+                        <h3 className={`text-base sm:text-lg font-heading font-bold tracking-tight leading-snug ${card.textColor}`}>
                           {card.title}
                         </h3>
 
-                        <p className="text-xs sm:text-[13px] leading-relaxed opacity-95 line-clamp-4">
+                        <p className={`text-xs sm:text-[13px] leading-relaxed opacity-95 line-clamp-4 ${card.textColor}`}>
                           {card.content}
                         </p>
                       </div>
