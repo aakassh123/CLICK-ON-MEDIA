@@ -1,4 +1,4 @@
-// ============================================================================
+﻿// ============================================================================
 // MEDION DIGITAL MEDIA PVT. LTD. — COMPREHENSIVE PORTFOLIO & CASE STUDIES DATA
 // Across 5 Flagship Agency Verticals:
 // 1. Website Development
@@ -828,7 +828,7 @@ export const PROJECTS_DATA = {
     client: 'Shri Ganga Furniture',
     year: '2024',
     duration: '2 Weeks Sprint',
-    liveUrl: 'https://mediondigitalmedia.in',
+    liveUrl: 'https://mediondigitalmedia.com',
     videoUrl: '/projects/shri-ganga-furniture-video.mp4',
     image: '/projects/thumb-shri-ganga-furniture.jpg',
     summary: 'High-energy showroom video ad showcasing luxury home & temple furniture collections with crisp hooks.',
@@ -863,7 +863,7 @@ export const PROJECTS_DATA = {
     client: 'Hotel Devki Inn Banquet',
     year: '2024',
     duration: 'Event Production',
-    liveUrl: 'https://mediondigitalmedia.in',
+    liveUrl: 'https://mediondigitalmedia.com',
     videoUrl: '/projects/devki-inn-banquet-video.mp4',
     image: '/projects/thumb-devki-inn-banquet.jpg',
     summary: 'Multi-angle luxury banquet and celebration reel with cinematic color grading, sound design, and crisp pacing.',
