@@ -28,7 +28,7 @@ const PRIMARY_SERVICES = [
   'monetization'
 ];
 
-const LASTMOD = '2026-12-07';
+const LASTMOD = '2026-12-15';
 
 function clampText(text, maxLen) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();

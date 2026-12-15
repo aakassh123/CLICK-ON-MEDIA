@@ -1,4 +1,4 @@
-﻿export const SITE_URL = 'https://mediondigitalmedia.com';
+export const SITE_URL = 'https://mediondigitalmedia.com';
 export const BRAND_NAME = 'Medion Digital Media Pvt. Ltd.';
 export const BRAND_SHORT = 'Medion';
 
