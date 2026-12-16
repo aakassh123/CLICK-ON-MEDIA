@@ -12,6 +12,11 @@ export default function Preloader() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
+    const initialPreloader = document.getElementById('initial-preloader');
+    if (initialPreloader) {
+      initialPreloader.remove();
+    }
+
     const prefersReducedMotion =
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
