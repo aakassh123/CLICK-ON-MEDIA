@@ -84,7 +84,7 @@ export default function Navbar({
     { title: 'WhatsApp Bulk Messaging', desc: 'Official API broadcasts with 98% open rates.', id: 'whatsapp-bulk', icon: MessageCircle, color: 'text-emerald-500' },
     { title: 'Graphics Designing', desc: 'Stunning posters, banners, and 3D/2D logo suites.', id: 'graphics-designing', icon: Palette, color: 'text-[var(--primary-blue)]' },
     { title: 'Video Editing', desc: 'Viral 9:16 reels, 4K YouTube videos & podcasts.', id: 'video-editing', icon: Film, color: 'text-[var(--brand-orange)]' },
-    { title: 'SEO - Website + Google My Business', desc: '#1 Google search & local map pack domination.', id: 'seo', icon: Search, color: 'text-[var(--primary-blue)]' },
+    { title: 'SEO - Website + Google My Business', desc: 'Google Search & local map pack visibility.', id: 'seo', icon: Search, color: 'text-[var(--primary-blue)]' },
     { title: 'Ads - Website + Insta, FB, WhatsApp', desc: 'High-ROAS Google, Meta & WhatsApp ad funnels.', id: 'ads', icon: Target, color: 'text-[var(--brand-orange)]' },
     { title: 'Software Development', desc: 'Tailor-made cloud software & mobile apps.', id: 'software-dev', icon: Code2, color: 'text-[var(--primary-blue)]' },
     { title: 'CRM', desc: 'Centralized lead pipeline & automated follow-ups.', id: 'crm', icon: Layout, color: 'text-[var(--primary-blue)]' },
@@ -126,7 +126,7 @@ export default function Navbar({
               <Star className="w-3 h-3 fill-[#E9A52E]" /> 4.9/5 Rating
             </span>
             <span className="text-white/30">•</span>
-            <span className="text-slate-100">#1 Digital Agency in Gorakhpur &amp; UP</span>
+            <span className="text-slate-100">Digital &amp; Web Agency in Gorakhpur &amp; UP</span>
             <span className="text-white/30 hidden md:inline">•</span>
             <span className="text-emerald-300 font-semibold hidden md:flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" /> 100% Code &amp; Asset Ownership

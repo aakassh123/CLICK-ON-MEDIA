@@ -81,7 +81,7 @@ export const SEO_METADATA = {
   default: {
     title: 'Medion Digital Media | Web, Software & Marketing Gorakhpur',
     description:
-      'Medion Digital Media is a leading digital solutions company in Gorakhpur, offering professional website development, custom software development, social media marketing, graphic design, video production, branding and digital marketing services. We help businesses build a strong online presence, grow their brand and reach more customers with creative and technology-driven solutions.',
+      'Medion Digital Media in Gorakhpur offers website development, custom software, SEO, social media marketing, Meta Ads, graphic design & promotional videos.',
     keywords:
       'Website Development Company in Gorakhpur, Digital Marketing Agency in Gorakhpur, Website Designing in Gorakhpur, Social Media Marketing Gorakhpur, Software Development Gorakhpur, Instagram Management Gorakhpur, Video Editing Services Gorakhpur, SEO Company in Gorakhpur, E-commerce Website Gorakhpur, Medion Digital Media Pvt. Ltd.',
     canonical: `${SITE_URL}/`,

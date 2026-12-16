@@ -47,10 +47,10 @@ export default function Hero({ onOpenQuote, onOpenVideo, onSelectService }) {
                 <Zap className="w-3 sm:w-3.5 h-3 sm:h-3.5 fill-[#F07813]" />
               </span>
               <span className="font-heading font-semibold tracking-wide hidden xs:inline">
-                #1 Digital Marketing Agency &amp; Web Development in Gorakhpur
+                Digital Marketing &amp; Web Development Agency in Gorakhpur
               </span>
               <span className="font-heading font-semibold tracking-wide xs:hidden">
-                #1 Digital &amp; Web Agency in Gorakhpur
+                Digital &amp; Web Agency in Gorakhpur
               </span>
             </div>
 
