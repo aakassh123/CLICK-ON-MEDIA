@@ -32,6 +32,7 @@ import { applyRouteSEO, SERVICE_CANONICAL_MAP } from './utils/seo';
 const ConsultationModal = lazy(() => import('./components/ConsultationModal'));
 const VideoModal = lazy(() => import('./components/VideoModal'));
 import RobotCursor from './components/RobotCursor';
+import Preloader from './components/Preloader';
 
 export default function App() {
   const [isQuotePage, setIsQuotePage] = useState(false);
@@ -503,6 +504,9 @@ export default function App() {
 
       {/* Interactive Cursor Robot Companion */}
       <RobotCursor />
+
+      {/* Lightweight Brand Logo Preloader (Auto-clears within <= 2s) */}
+      <Preloader />
 
     </div>
   );
