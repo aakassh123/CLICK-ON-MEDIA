@@ -117,42 +117,7 @@ export default function Navbar({
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
 
-      {/* 1. Corporate Top Utility & Trust Ribbon */}
-      <div className={`bg-[#102D65] text-white px-4 sm:px-6 lg:px-8 text-[11px] font-medium border-b border-white/10 transition-all duration-300 hidden sm:block ${isScrolled ? 'max-h-0 py-0 opacity-0 overflow-hidden' : 'max-h-10 py-1.5 opacity-100'
-        }`}>
-        <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-[#E9A52E] font-bold">
-              <Star className="w-3 h-3 fill-[#E9A52E]" /> 4.9/5 Rating
-            </span>
-            <span className="text-white/30">•</span>
-            <span className="text-slate-100">Digital &amp; Web Agency in Gorakhpur &amp; UP</span>
-            <span className="text-white/30 hidden md:inline">•</span>
-            <span className="text-emerald-300 font-semibold hidden md:flex items-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> 100% Code &amp; Asset Ownership
-            </span>
-          </div>
-          <div className="flex items-center gap-4 text-slate-200">
-            <span className="text-[#E9A52E] font-bold hidden lg:inline">Free 30-Min Strategy Audit</span>
-            <a
-              href="tel:+918303534063"
-              className="hover:text-[#E9A52E] transition-colors flex items-center gap-1.5 text-white font-semibold tabular-nums"
-            >
-              <Phone className="w-3 h-3 text-[#F07813]" /> +91 83035 34063
-            </a>
-            <a
-              href="https://wa.me/918303534063"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-emerald-300 transition-colors flex items-center gap-1.5 text-emerald-300 font-semibold"
-            >
-              <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Main Sticky Navigation Bar */}
+      {/* Main Sticky Navigation Bar */}
       <div
         className={`w-full border-b border-slate-200/90 backdrop-blur-xl transition-all duration-300 relative ${isScrolled ? 'py-2 sm:py-2.5 shadow-[0_8px_30px_rgba(16,45,101,0.08)] bg-white/98' : 'py-2.5 sm:py-3 shadow-[0_2px_16px_rgba(16,45,101,0.05)] bg-white'
           }`}

@@ -6,8 +6,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": "/api/$1" }
   ],
   "headers": [
     {
@@ -53,7 +52,33 @@
       ]
     },
     {
-      "source": "/(medion-.*|favicon.*|apple-touch-icon\\.png|android-chrome-.*|site\\.webmanifest|hero-.*|service-.*|pr-management/.*|pr-package\\.pdf|projects/.*|services/.*|smart-.*|logo\\.mp4)",
+      "source": "/favicon.ico",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/x-icon"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(medion-.*|favicon.*|apple-touch-icon\\.png|android-chrome-.*|og-image\\.png|hero-.*|service-.*|pr-management/.*|pr-package\\.pdf|projects/.*|services/.*|smart-.*|logo\\.mp4)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -330,6 +330,20 @@ function prerenderDistRoutes(routes) {
   }
 
   console.log(`Pre-rendered route SEO HTML for ${count} pages in dist/`);
+
+  // Generate dist/404.html with noindex for true HTTP 404 responses on Vercel
+  let notFoundHtml = baseHtml;
+  notFoundHtml = notFoundHtml.replace(/<title>[\s\S]*?<\/title>/i, '<title>Page Not Found | Medion Digital Media</title>');
+  notFoundHtml = notFoundHtml.replace(
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+    '<meta name="robots" content="noindex, nofollow" />'
+  );
+  notFoundHtml = notFoundHtml.replace(
+    /<meta\s+name="description"[\s\S]*?content="[^"]*"\s*\/?>/i,
+    '<meta name="description" content="The requested page was not found on Medion Digital Media." />'
+  );
+  fs.writeFileSync(path.join(ROOT, 'dist', '404.html'), notFoundHtml, 'utf8');
+  console.log('Generated dist/404.html');
 }
 
 const routes = buildRouteList();

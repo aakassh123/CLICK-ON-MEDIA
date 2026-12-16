@@ -25,6 +25,7 @@ const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage'));
 const QuotePage = lazy(() => import('./components/QuotePage'));
 const PortfolioPage = lazy(() => import('./components/PortfolioPage'));
 const PRManagementPage = lazy(() => import('./components/PRManagementPage'));
+const NotFoundPage = lazy(() => import('./components/NotFoundPage'));
 
 import { applyRouteSEO, SERVICE_CANONICAL_MAP } from './utils/seo';
 
@@ -38,6 +39,7 @@ export default function App() {
   const [isQuotePage, setIsQuotePage] = useState(false);
   const [isPortfolioPage, setIsPortfolioPage] = useState(false);
   const [isPRManagementPage, setIsPRManagementPage] = useState(false);
+  const [isNotFound, setIsNotFound] = useState(false);
   const [portfolioCategoryFilter, setPortfolioCategoryFilter] = useState('all');
   const [portfolioReturnView, setPortfolioReturnView] = useState('home');
   const [isConsultationOpen, setIsConsultationOpen] = useState(false);
@@ -164,7 +166,7 @@ export default function App() {
         return;
       }
 
-      // 6. Homepage & Section Anchors
+      // 6. Homepage & Section Anchors vs 404
       setIsQuotePage(false);
       setIsPortfolioPage(false);
       setIsPRManagementPage(false);
@@ -172,6 +174,14 @@ export default function App() {
       setInitialTypeId(null);
       setSelectedTypeRoute(null);
       setSelectedProjectId(null);
+
+      if (pathname !== '/' && pathname !== '/index.html') {
+        setIsNotFound(true);
+        document.title = 'Page Not Found | Medion Digital Media';
+        return;
+      }
+
+      setIsNotFound(false);
       applyRouteSEO(hash || 'default');
 
       // If an anchor was targeted on home, scroll to it smoothly
@@ -396,6 +406,8 @@ export default function App() {
             onOpenQuote={(serviceTitle) => handleOpenQuote(serviceTitle)}
             onSelectProject={handleSelectProject}
           />
+        ) : isNotFound ? (
+          <NotFoundPage onBackToHome={() => { setIsNotFound(false); handleBackToHome(''); }} />
         ) : (
           /* Complete Main Website */
           <>
