@@ -30,9 +30,9 @@ export default function Preloader() {
     let unmountTimer = null;
     let settled = false;
     const mountTime = Date.now();
-    const MIN_VISIBLE_MS = 850;
-    const MAX_BEFORE_FADE_MS = 1500;
-    const FADE_DURATION_MS = 420;
+    const MIN_VISIBLE_MS = 650;
+    const MAX_BEFORE_FADE_MS = 720;
+    const FADE_DURATION_MS = 320;
 
     const triggerFadeOut = () => {
       if (settled) return;
@@ -72,7 +72,7 @@ export default function Preloader() {
     <div
       aria-hidden="true"
       role="presentation"
-      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-white/98 backdrop-blur-sm transition-all duration-[420ms] ease-out ${
+      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-white/98 backdrop-blur-sm transition-all duration-[320ms] ease-out ${
         isFadingOut
           ? 'opacity-0 scale-[1.02] pointer-events-none'
           : 'opacity-100 scale-100 pointer-events-auto'
